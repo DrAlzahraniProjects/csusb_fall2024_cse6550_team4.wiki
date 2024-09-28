@@ -88,6 +88,9 @@ Announcements for project updates,
 Ideas for brainstorming and suggesting new features,
 Polls to gather feedback from the community.
 It helps facilitate collaboration and communication within the team and the broader community of contributors.
+```bash
+https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/discussions
+```
 
 ## Issue tracking
 Role: Assign tasks, track progress, and communicate.
@@ -95,6 +98,10 @@ Details:
 GitHub Issues allow teams to track bugs, enhancements, and other tasks.
 You can assign tasks to team members, set labels, milestones, and priorities.
 Each issue has its own comment thread, which is ideal for discussing progress, providing updates, and closing out tasks when completed.
+
+```bash
+https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/issues
+```
 
 ## Pull requests
 Role: Review and merge changes.
