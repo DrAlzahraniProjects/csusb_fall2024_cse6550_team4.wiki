@@ -3,8 +3,8 @@
 GitHub is a web-based platform that provides tools for version control and collaborative software development. It allows developers to host their projects, track changes, collaborate with others, and manage code efficiently.<br/>
 
 GitHub is built around Git, a distributed version control system created by Linus Torvalds, the founder of Linux.<br/>
-```[Github link](https://github.com/)```
 
+Link: ```[Github link](https://github.com/)```
 
 [Features](#features)<br/>
 1. [Codespace](#codespace)<br/>
@@ -26,6 +26,7 @@ Details:
 GitHub Codespaces provide a fully-configured development environment directly in your browser, eliminating the need to set up your local environment.
 It supports Visual Studio Code extensions and includes a terminal, allowing you to clone repositories, code, debug, and push changes.
 Ideal for onboarding new team members quickly or for working from any device.
+
 
 ## pages
 Role: Host project website.
