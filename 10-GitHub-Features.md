@@ -3,7 +3,7 @@
 GitHub is a web-based platform that provides tools for version control and collaborative software development. It allows developers to host their projects, track changes, collaborate with others, and manage code efficiently.<br/>
 
 GitHub is built around Git, a distributed version control system created by Linus Torvalds, the founder of Linux.<br/>
-[Github link](https://github.com/)
+```[Github link](https://github.com/)```
 
 
 [Features](#features)<br/>
