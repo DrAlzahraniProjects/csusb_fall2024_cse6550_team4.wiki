@@ -1,6 +1,6 @@
 # Contents
- #  Installation 1
- ## Configuration 2
- ###  Implementation 3 
- # ###  Usage 4
- ### ##  troubleshooting 5
+ # 1. Installation 
+ # 2. Configuration 
+ # 3. Implementation 
+ # 4. Usage 
+ # 5. troubleshooting 
