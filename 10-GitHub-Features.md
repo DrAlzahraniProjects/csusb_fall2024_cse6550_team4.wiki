@@ -5,7 +5,7 @@ GitHub is a web-based platform that provides tools for version control and colla
 GitHub is built around Git, a distributed version control system created by Linus Torvalds, the founder of Linux.<br/>
 
 ```bash
-[Github link](https://github.com/)
+https://github.com/
 ```
 
 [Features](#features)<br/>
