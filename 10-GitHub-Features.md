@@ -1,1 +1,97 @@
-10 GitHub Features
+[Introduction](#introduction)<br/>
+
+GitHub is a web-based platform that provides tools for version control and collaborative software development. It allows developers to host their projects, track changes, collaborate with others, and manage code efficiently.<br/>
+
+GitHub is built around Git, a distributed version control system created by Linus Torvalds, the founder of Linux.<br/>
+[Github link](https://github.com/)
+
+
+[Features](#features)<br/>
+1. [Codespace](#codespace)<br/>
+1. [Pages](#pages)<br/>
+1. [wiki](#wiki)<br/>
+1. [Copilot chat](#copilot-chat)<br/>
+1. [Copilot X](#copilot-X)<br/>
+1. [Actions](#actions)<br/>
+1. [Projects](#projects)<br/>
+1. [Discussions](#discussions)<br/>
+1. [Issue tracking](#issue-tracking)<br/>
+1. [Pull requests](#pull-requests)<br/>
+
+
+## Features
+## Codespace
+Role: Cloud-based development environment.
+Details:
+GitHub Codespaces provide a fully-configured development environment directly in your browser, eliminating the need to set up your local environment.
+It supports Visual Studio Code extensions and includes a terminal, allowing you to clone repositories, code, debug, and push changes.
+Ideal for onboarding new team members quickly or for working from any device.
+
+## pages
+Role: Host project website.
+Details:
+GitHub Pages allows you to create websites for your projects directly from the repository.
+You can use Markdown files or static site generators like Jekyll to build and deploy the site.
+This is typically used for documentation, blogs, or even fully-featured project landing pages, and it’s hosted for free by GitHub.
+
+## wiki
+Role: Project documentation (SRS, overall architecture design, low-fidelity prototype).
+Details:
+The GitHub Wiki is a space within the repository for writing comprehensive documentation.
+It's ideal for sharing information like Software Requirements Specifications (SRS), design documents, and architecture overviews.
+Teams use it for capturing the project’s evolving documentation (e.g., technical decisions, guides, how-tos).
+
+## Copilot chat
+Role: Real-time coding assistance.
+Details:
+GitHub Copilot Chat is an AI-powered tool that integrates directly into your IDE (such as VS Code).
+It helps you in real-time by suggesting code snippets, providing explanations for existing code, and assisting with debugging.
+Think of it as a collaborative coding partner that can answer specific coding questions, generate code based on descriptions, and streamline your workflow.
+
+## Copilot-X
+Role: Code completion.
+Details:
+GitHub Copilot X is a more advanced version of GitHub Copilot, offering AI-powered code completions as you type.
+It understands context from your comments and code, suggesting entire functions or blocks of code.
+This feature helps improve productivity by reducing the amount of repetitive code you need to write and ensuring that the code is contextually accurate.
+
+## Actions
+Role: Workflow automation.
+Details:
+GitHub Actions allow you to automate tasks like testing, building, and deploying your code.
+You define custom workflows using YAML files that trigger based on events like pushing code, making pull requests, or releasing software.
+Common use cases include CI/CD pipelines, automatic testing, deployment to cloud services, and running scheduled maintenance scripts.
+
+## Projects
+Role: Task organization.
+Details:
+GitHub Projects offers Kanban-style boards for tracking tasks and managing project work.
+It allows teams to create, organize, and prioritize tasks, making it easier to manage workflows.
+You can link issues and pull requests to specific tasks to track progress, assign team members, and view overall project timelines.
+
+## Discussions
+Role: Use for 5 tabs (general, Q&A, announcements, ideas, and polls).
+Details:
+GitHub Discussions is a space for open-ended conversations within a repository.
+It provides five tabs:
+General for ongoing conversations,
+Q&A for questions and answers,
+Announcements for project updates,
+Ideas for brainstorming and suggesting new features,
+Polls to gather feedback from the community.
+It helps facilitate collaboration and communication within the team and the broader community of contributors.
+
+## Issue tracking
+Role: Assign tasks, track progress, and communicate.
+Details:
+GitHub Issues allow teams to track bugs, enhancements, and other tasks.
+You can assign tasks to team members, set labels, milestones, and priorities.
+Each issue has its own comment thread, which is ideal for discussing progress, providing updates, and closing out tasks when completed.
+
+## Pull requests
+Role: Review and merge changes.
+Details:
+Pull Requests (PRs) are a critical part of the GitHub workflow for team-based development.
+They allow developers to propose changes, request reviews, and discuss the code before merging it into the main branch.
+PRs support code reviews, inline comments, and approval processes, ensuring that only thoroughly-reviewed code gets merged.
+GitHub also provides CI/CD integration within pull requests to automatically run tests and checks on the proposed changes
