@@ -36,7 +36,7 @@ docker-scout --version
 - If you See the version number then you are good to go
 
 ## Linux
-I have downloaded it on Ubuntu
+Installation steps for Docker Scout on Linux systems, specifically Ubuntu
 - First, make sure your package lists are up to date. Open the Terminal and run.
 ```bash
 sudo apt-get update
@@ -60,10 +60,224 @@ docker-scout --version
 ```
 
 # Configuration
-## 
-### 
+Before configuring Docker Scout, ensure you have the following
+- Docker Scout Installed: Make sure Docker Scout is already installed on your system
+- Docker Engine Running: Docker Scout requires the Docker Engine to be running. Verify by executing using following command in command prompt
+```bash
+docker-scout --version
+```
+## Windows
+- Open Configuration File
+- Docker Scout uses a configuration file located at %APPDATA%\Docker\scout\config.yaml. Open this file with a text editor like Notepad or VS Code.
+- Edit Configuration Settings
+- Modify the config.yaml file to suit your preferences. Here's an example configuration:
+```yaml
+settings:
+  enableTelemetry: true
+  updateFrequency: daily
+  scanOnBuild: true
+authentication:
+  apiKey: YOUR_API_KEY_HERE
+```
+- You can also set environment variables which is totally optional to override configuration settings. Open PowerShell and run:
+```bash
+$env:DOCKER_SCOUT_API_KEY = "YOUR_API_KEY_HERE"
+$env:DOCKER_SCOUT_ENABLE_TELEMETRY = "true"
+```
+- Restart Docker Scout to apply the new settings. You can do this by restarting Docker Desktop or running:
+```bash
+Restart-Service Docker
+```
+
+## macOS
+- Open Configuration File
+- The Docker Scout configuration file is located at ~/Library/Application Support/Docker/scout/config.yaml. Open it using a text editor like TextEdit or VS Code.
+- Update the config.yaml file with your desired settings, below are the settings that i have used
+```yaml
+settings:
+  enableTelemetry: true
+  updateFrequency: daily
+  scanOnBuild: true
+authentication:
+  apiKey: YOUR_API_KEY_HERE
+```
+- To set environment variables, open Terminal and add the following lines to your shell profile (~/.bash_profile, ~/.zshrc, etc.):
+```bash
+export DOCKER_SCOUT_API_KEY="YOUR_API_KEY_HERE"
+export DOCKER_SCOUT_ENABLE_TELEMETRY=true
+```
+Apply the changes by running:
+```bash
+source ~/.zshrc  # or the relevant profile file
+```
+- Restart Docker Scout by quitting and reopening Docker Desktop or running:
+```bash 
+killall Docker && open /Applications/Docker.app
+```
+## Linux
+Configuration steps for Docker Scout on Linux systems, specifically Ubuntu
+- Open Configuration File
+- The configuration file is located at ~/.docker/scout/config.yaml. Open it with your preferred text editor:
+```bash 
+nano ~/.docker/scout/config.yaml
+```
+- Update the config.yaml with your settings:
+```yaml
+settings:
+  enableTelemetry: true
+  updateFrequency: daily
+  scanOnBuild: true
+authentication:
+  apiKey: YOUR_API_KEY_HERE
+```
+- To set environment variables, add the following lines to your shell profile (~/.bashrc, ~/.zshrc, etc.):
+```bash
+export DOCKER_SCOUT_API_KEY="YOUR_API_KEY_HERE"
+export DOCKER_SCOUT_ENABLE_TELEMETRY=true
+```
+- Apply the changes by running:
+```bash
+source ~/.bashrc  # or the relevant profile file
+```
+- Restart Docker Scout by restarting the Docker service:
+```bash
+sudo systemctl restart docker
+```
+
 # Implementation
-##
+## Windows
+- After installation, Docker Scout can be accessed from the Start Menu
+- Customize Docker Scout settings to fit specific needs:
+- Open Configuration File
+- Path: %APPDATA%\Docker\scout\config.yaml
+- Open the file using a text editor like Notepad or Visual Studio Code
+- Update the config.yaml file with the desired settings like the following:
+```yaml
+settings:
+  enableTelemetry: true
+  updateFrequency: weekly
+  scanOnBuild: true
+authentication:
+  apiKey: YOUR_API_KEY_HERE
+```
+- Open PowerShell and set environment variables:
+```bash 
+$env:DOCKER_SCOUT_API_KEY = "YOUR_API_KEY_HERE"
+$env:DOCKER_SCOUT_ENABLE_TELEMETRY = "true"
+```
+- Link Docker Scout to Docker projects by navigating to the project directory and executing, This command scans the Dockerfile and provides insights directly in the terminal:
+```bash 
+docker-scout analyze .
+```
+- Automate Docker Scout scans within CI/CD pipelines by adding a script. For example, in a GitHub Actions workflow:
+```yaml
+steps:
+  - name: Scan Docker Image
+    run: docker-scout scan ${{ secrets.DOCKER_IMAGE }}
+```
+## macOS
+
+- Open Docker Scout from the Applications folder. It works efficiently alongside Docker Desktop, offering a cohesive environment for Docker management.
+
+- Customize Docker Scout settings 
+- Open Configuration File
+- Path: ~/Library/Application Support/Docker/scout/config.yaml
+- Open the file using a text editor like TextEdit or Visual Studio Code
+- Modify the config.yaml file with preferred settings:
+```yaml
+settings:
+  enableTelemetry: true
+  updateFrequency: daily
+  scanOnBuild: true
+authentication:
+  apiKey: YOUR_API_KEY_HERE
+```
+- Open Terminal and add environment variables to the shell profile (~/.zshrc, ~/.bash_profile, etc.):
+```bash
+export DOCKER_SCOUT_API_KEY="YOUR_API_KEY_HERE"
+export DOCKER_SCOUT_ENABLE_TELEMETRY=true
+```
+- Apply the changes:
+```bash
+source ~/.zshrc  # or the relevant profile file
+```
+- Integrate with Docker Projects, In the project directory, run to scan the Dockerfile and to get suggested optimizations:
+```bash
+docker-scout analyze .
+```
+- Incorporate Docker Scout scans into GitHub Actions workflows:
+```yaml 
+steps:
+  - name: Checkout Code
+    uses: actions/checkout@v2
+
+  - name: Scan Docker Image
+    run: docker-scout scan my-docker-image
+```
+## Linux
+Implementation steps for Docker Scout on Linux systems, specifically Ubuntu
+- Update Package Lists
+```bash
+sudo apt-get update
+```
+- Install Docker Engine
+```bash
+sudo apt-get install -y docker.io
+sudo systemctl start docker
+sudo systemctl enable docker
+- Visit the [Docker Scout Releases](https://github.com/docker/scout/releases) page to download the latest .deb package
+- Alternatively, use wget (replace <version> with the actual version number):
+```bash
+wget https://github.com/docker/scout/releases/download/<version>/docker-scout_<version>_amd64.deb
+```
+- Install Docker Scout
+```bash
+sudo dpkg -i docker-scout_<version>_amd64.deb
+sudo apt-get install -f  # Fixes any dependency issues
+```
+- Open Configuration File
+```bash 
+nano ~/.docker/scout/config.yaml
+```
+- Edit Configuration
+```yaml
+settings:
+  enableTelemetry: true
+  updateFrequency: monthly
+  scanOnBuild: false
+authentication:
+  apiKey: YOUR_API_KEY_HERE
+```
+- Set Environment Variables which is optional. Add to shell profile (~/.bashrc, ~/.zshrc):
+```bash
+export DOCKER_SCOUT_API_KEY="YOUR_API_KEY_HERE"
+export DOCKER_SCOUT_ENABLE_TELEMETRY=true
+```
+- Apply the changes:
+```bash 
+source ~/.bashrc
+```
+- Integrate with Docker Projects
+```bash 
+docker-scout analyze .
+```
+- Automate Scans Incorporate Docker Scout into Jenkins pipelines:
+```groovy
+pipeline {
+    stages {
+        stage('Scan Docker Image') {
+            steps {
+                sh 'docker-scout scan my-docker-image'
+            }
+        }
+    }
+}
+```
+
+
+
+
+
 ###
 # Usage
 ##
