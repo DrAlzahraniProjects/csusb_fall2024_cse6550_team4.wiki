@@ -44,6 +44,11 @@ The GitHub Wiki is a space within the repository for writing comprehensive docum
 It's ideal for sharing information like Software Requirements Specifications (SRS), design documents, and architecture overviews.
 Teams use it for capturing the project’s evolving documentation (e.g., technical decisions, guides, how-tos).
 
+```bash
+https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki
+```
+
+
 ## Copilot chat
 Role: Real-time coding assistance.
 Details:
@@ -98,3 +103,6 @@ Pull Requests (PRs) are a critical part of the GitHub workflow for team-based de
 They allow developers to propose changes, request reviews, and discuss the code before merging it into the main branch.
 PRs support code reviews, inline comments, and approval processes, ensuring that only thoroughly-reviewed code gets merged.
 GitHub also provides CI/CD integration within pull requests to automatically run tests and checks on the proposed changes
+```bash
+https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/pulls
+```
