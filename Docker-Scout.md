@@ -1,8 +1,8 @@
-1.[Installation](#Installation)
-2.[Configuration](10GitHubfeatures)<br/>
-3.[Implementation](10GitHubfeatures)<br/>
-4.[Usage](10GitHubfeatures)<br/>
-5.[Troubleshooting](10GitHubfeatures)<br/>
+1. [Installation](#Installation)
+2. [Configuration](#Configuration)
+3. [Implementation](#Implementation)
+4. [Usage](#Usage)
+5. [Troubleshooting](#Troubleshooting)
 # Installation 
 I’ve gone through the process on Windows, macOS, and Linux, and I’m here to share how you can do it too. Let’s get started!
 
