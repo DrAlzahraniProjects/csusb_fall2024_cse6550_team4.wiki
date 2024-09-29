@@ -1,5 +1,5 @@
 # Software Requirements Specification
-for  *Campus IT support chatbot*
+*Campus IT support chatbot*
 
 Prepared by  
 *Group Name:* - [csusb_fall2024_cse6550_team4](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4)  
