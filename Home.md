@@ -10,10 +10,10 @@ You will find instructions, tips, and resources on how to effectively use the ch
 
 ## Important links
 ```  bash 
-https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/10-GitHub-Features<br/>
+https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/10-GitHub-Features
 ```
 ```  bash 
-https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Architecture-diagram<br/>
+https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Architecture-diagram
 ```
 ```  bash 
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/BSCE
