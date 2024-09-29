@@ -275,14 +275,99 @@ pipeline {
 }
 ```
 
+## Usage
 
+Once Docker Scout is installed and configured, here’s how to use it effectively across different platforms.
 
+### General Commands
 
+- To check the installed version of Docker Scout, use: 
+```bash
+docker-scout --version
+```
+- To analyze a Docker project and get insights, navigate to the project directory and run:
+```bash 
+docker-scout analyze .
+```
+- To scan a specific Docker image:
 
-###
-# Usage
-##
-###
+```bash 
+docker-scout scan <image-name>
+```
+### Automating Scans
+- You can automate Docker Scout scans in CI/CD pipelines. Here's an example of how to integrate it into a GitHub Actions workflow:
+```yaml
+steps:
+  - name: Scan Docker Image
+    run: docker-scout scan ${{ secrets.DOCKER_IMAGE }}
+```
+- For Jenkins pipelines:
+```groovy
+pipeline {
+    stages {
+        stage('Scan Docker Image') {
+            steps {
+                sh 'docker-scout scan my-docker-image'
+            }
+        }
+    }
+}
+```
+- Docker Scout provides detailed feedback on vulnerabilities, security risks, and optimizations that can be applied to your Docker images.
+
 # Troubleshooting
-##
-###
+- If you encounter any issues while using Docker Scout, try the following solutions:
+### Common Installation Errors
+1. Docker Scout Command Not Found
+ - If you see an error stating `docker-scout: command not found`:
+ - Ensure Docker Scout is installed correctly by checking its version:
+ ```bash 
+ docker-scout --version
+ ```
+ - Verify that Docker Engine is running:
+ ```bash 
+ docker version
+ ```
+2. Permission Denied
+- If you get a `Permission Denied` error:
+
+- Ensure you have the necessary permissions to execute Docker Scout commands. On Linux, you may need to run the command with `sudo`:
+```bash 
+sudo docker-scout analyze .
+```
+3. Docker Service Not Running
+- If you encounter an issue where Docker Scout reports Docker Engine is not running:
+- Start Docker Engine:
+```bash
+sudo systemctl start docker
+```
+- Enable Docker Engine to run at startup:
+```bash
+sudo systemctl enable docker
+```
+4. Dependency Issues on Linux
+- If you see dependency errors on linux during installation:
+- Fix any missing dependencies using the following command:
+```bash
+sudo apt-get install -f
+```
+### API Key Issues
+- If Docker Scout is not working properly after setting the API key:
+- Double-check the API key in the configuration file to ensure it's correctly placed under `authentication: apiKey`
+- Restart Docker Scout to apply the configuration changes.
+```bash
+sudo systemctl restart docker
+```
+### Logs
+- To get more details on issues, check the Docker logs:
+- On Windows
+```powershell
+Get-EventLog -LogName Application -Source "Docker Desktop"
+```
+- On macOS/Linux:
+```bash
+tail -f /var/log/docker.log
+```
+- These logs can provide helpful details for troubleshooting more complex issues.
+
+
