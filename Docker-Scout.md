@@ -275,7 +275,7 @@ pipeline {
 }
 ```
 
-## Usage
+# Usage
 
 Once Docker Scout is installed and configured, here’s how to use it effectively across different platforms.
 
