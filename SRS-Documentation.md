@@ -21,3 +21,5 @@ Prepared by
 |   Velpula, Jaya Chandu|008769664 |008769664@coyote.csusb.edu |
 |   Settipalli, Aditya| 008782560 | 008782560@coyote.csusb.edu |
 
+*Professor:* - [Dr. Alzahrani](https://www.csusb.edu/profile/alzahran)
+
