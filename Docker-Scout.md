@@ -225,6 +225,7 @@ sudo apt-get update
 sudo apt-get install -y docker.io
 sudo systemctl start docker
 sudo systemctl enable docker
+```
 - Visit the [Docker Scout Releases](https://github.com/docker/scout/releases) page to download the latest .deb package
 - Alternatively, use wget (replace <version> with the actual version number):
 ```bash
