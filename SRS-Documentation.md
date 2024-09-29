@@ -23,3 +23,12 @@ Prepared by
 
 *Professor:* - [Dr. Alzahrani](https://www.csusb.edu/profile/alzahran)
 
+*Course:* CSE 6550: Software Engineer Concepts - Fall 2024 
+## Contents
+- [1 Introduction](#1-introduction)
+- [2 Description](#2-overall-description)
+- [3 Individual Requirements](#3-Individual-requirements)
+- [4 Other Non-functional Requirements](#4-other-non-functional-requirements)
+- [5 Validation and Verification](#5-Validation-and-Verification)
+- [Appendix - Group Log](#appendix---group-log)
+
