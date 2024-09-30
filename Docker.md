@@ -1,4 +1,4 @@
-# Dockerfile Documentation for Miniconda, NGINX, Streamlit, and Jupyter
+## Dockerfile Documentation
 ## Table of Contents
 
   
