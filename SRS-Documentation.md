@@ -36,12 +36,10 @@ Prepared by
 # 1 Introduction
 ### 1.1 Document Purpose
 
-
-This document outlines the software specifications needed to create an IT assistance chatbot for the campus IT department. The chatbot will help users by decreasing manual intervention, increasing support efficiency, and offering automated answers to IT-related queries.
-
+This document outlines the software specifications needed to create a research paper chatbot for the software engineering department. The chatbot will assist users by streamlining the research process, providing automated access to relevant papers and resources, and answering queries related to software engineering topics. By facilitating easier navigation of research materials, the chatbot aims to enhance the efficiency of academic research and support students and faculty in their scholarly endeavors.
 ### 1.2 Product Scope
 
-The goal of the Campus IT Support Chatbot is to give staff and students an easy-to-use interface via which they can ask for help with common software difficulties, reset passwords, and access IT resources. By offering prompt assistance, the chatbot will improve the effectiveness of IT support services, cutting down on wait times and raising customer happiness.
+The goal of the SE Research Paper Chatbot is to provide students and faculty with an intuitive interface for accessing research materials and obtaining assistance with software engineering topics. By delivering quick responses to queries and facilitating easy navigation of relevant resources, the chatbot aims to enhance the research experience, reduce search times, and improve overall satisfaction among users engaged in academic work.
 
 ### 1.3 Intended Audience and Document Overview
 
@@ -57,13 +55,13 @@ The client (university staff) and developers, project managers, and testers are 
 
 # 2 Overall Description
 ### 2.1 Product Overview
-The IT support chatbot will operate as a web-based tool to simplify IT support services for employees and students at universities. Through an interactive chat interface, consumers can utilize it as a self-service tool to handle typical IT issues. For precise and prompt responses, the chatbot will interface with the databases and IT systems already in place at the university.
+The SE Research Paper Chatbot will function as a web-based tool designed to streamline access to research materials for students and faculty in software engineering. Through an interactive chat interface, users can utilize it as a self-service resource to address common queries related to research papers and topics. To provide accurate and timely responses, the chatbot will integrate with existing databases and academic resources available at the university.
 
 ### 2.2 Product Functionality
-- Respond to frequently asked IT support questions.
-- Provide step-by-step troubleshooting guides.
-- Offer links to IT resources and documentation.
-- Escalate complex issues to human IT support staff.
+-Respond to frequently asked questions about software engineering research.
+-Provide step-by-step guides for accessing and utilizing research resources.
+-Offer links to relevant research papers, articles, and documentation.
+-Escalate complex inquiries to faculty or research support staff.
 
 ### 2.3 Design and Implementation Constraints
 
