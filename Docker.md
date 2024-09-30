@@ -1,16 +1,9 @@
 ## Dockerfile Documentation
 ## Table of Contents
-
-  
-
 1. [Installation](#installation)
-
 2. [Configuration](#configuration)
-
 3. [Implementation](#implementation)
-
 4. [Usage](#usage)
-
 5. [Troubleshooting](#troubleshooting)
 
   
@@ -47,7 +40,6 @@ To ensure the latest Conda version is used, we update Conda and install Mamba th
 ```bash  
 
 RUN conda update -n base conda -y
-
 RUN conda install -c conda-forge mamba -y
 ```
 
@@ -65,7 +57,6 @@ Using Mamba, we create a new environment (`team4_env`) with **Python 3.11** and 
  ``` bash 
 
 RUN mamba create -n team4_env python=3.11 -y
-
 ENV PATH="/opt/conda/envs/team4_env/bin:$PATH"
 ```
 
@@ -76,7 +67,6 @@ To ensure the environment is activated upon running the container:
  ```bash 
 
 SHELL ["/bin/bash", "-c"]
-
 RUN echo "source activate team4_env" >> ~/.bashrc
 ```
 
@@ -92,7 +82,6 @@ We copy the `requirements.txt` file to the container and install all dependencie
 ```bash
 
 COPY requirements.txt /app/requirements.txt
-
 RUN source activate team4_env && mamba install --yes --file /app/requirements.txt && mamba clean --all -f -y
 ```
 
@@ -108,7 +97,6 @@ Jupyter Notebook and a corresponding kernel for the new environment are installe
  ```bash
 
 RUN source activate team4_env && mamba install -c conda-forge jupyter ipykernel -y
-
 RUN /opt/conda/envs/team4_env/bin/python -m ipykernel install --name team4_env --display-name "Python (team4_env)"
 ```
 
@@ -132,7 +120,6 @@ We install **NGINX** and configure it by copying the `nginx.conf` file into the 
   ```bash
 
 RUN apt-get update && apt-get install -y nginx && apt-get clean
-
 COPY nginx.conf /etc/nginx/nginx.conf
 ```
 
@@ -148,9 +135,7 @@ We expose the necessary ports for **NGINX**, **Streamlit**, and **Jupyter Notebo
   ```bash
 
 EXPOSE 84
-
 EXPOSE 5004
-
 EXPOSE 6004
 ```
 
@@ -174,9 +159,7 @@ The following commands will run **NGINX**, **Streamlit**, and **Jupyter Notebook
   ```bash
 
 CMD service nginx start && \
-
 streamlit run app.py --server.port=5004 & \
-
 jupyter notebook --ip=0.0.0.0 --port=6004 --no-browser --allow-root
 ```
 
