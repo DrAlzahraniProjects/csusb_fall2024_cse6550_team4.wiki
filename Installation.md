@@ -23,8 +23,11 @@ Steps:
 
 ## 2. Linux Installation:
 ZAP can be installed on Linux either via a package manager (for certain distributions) or manually.
+
 **A. Installing via the Package Manager (for Debian-based distributions):**
 **1.Add ZAP’s repository:**
+sudo add-apt-repository ppa:owasp/zap
+
 
 
 
