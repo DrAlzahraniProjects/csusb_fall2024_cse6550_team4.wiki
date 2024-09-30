@@ -15,7 +15,7 @@
 
   
 
-# Installation
+## Installation
 
 ### Base Image
 
@@ -51,7 +51,7 @@ RUN conda update -n base conda -y
 RUN conda install -c conda-forge mamba -y
 ```
 
-# Configuration
+## Configuration
 
   
 
@@ -118,7 +118,7 @@ RUN /opt/conda/envs/team4_env/bin/python -m ipykernel install --name team4_env -
 
   
 
-# Implementation
+## Implementation
 
   
 
@@ -160,7 +160,7 @@ EXPOSE 6004
 
   
 
-# Usage
+## Usage
 
   
 
@@ -190,7 +190,7 @@ jupyter notebook --ip=0.0.0.0 --port=6004 --no-browser --allow-root
 
   
 
-# Troubleshooting
+## Troubleshooting
 
   
 
