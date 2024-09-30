@@ -15,7 +15,7 @@
 
   
 
-## 1. Installation
+# Installation
 
 ### Base Image
 
@@ -23,7 +23,7 @@ We start by using **Miniconda3** as the base image, avoiding the need to install
 
   
 
-`FROM continuumio/miniconda3`
+```FROM continuumio/miniconda3```
 
 ### Installing System Dependencies
 
@@ -45,7 +45,7 @@ To ensure the latest Conda version is used, we update Conda and install Mamba th
 
 RUN conda install -c conda-forge mamba -y`
 
-## 2. Configuration
+# Configuration
 
   
 
@@ -108,7 +108,7 @@ RUN /opt/conda/envs/team4_env/bin/python -m ipykernel install --name team4_env -
 
   
 
-## 3. Implementation
+# Implementation
 
   
 
@@ -148,7 +148,7 @@ EXPOSE 6004`
 
   
 
-## 4. Usage
+# Usage
 
   
 
@@ -177,7 +177,7 @@ jupyter notebook --ip=0.0.0.0 --port=6004 --no-browser --allow-root`
 
   
 
-## 5. Troubleshooting
+# Troubleshooting
 
   
 
