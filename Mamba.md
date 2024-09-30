@@ -1,4 +1,4 @@
-## Mambafile Documentation
+## Mamba file Documentation
 ## Table of Contents
 1. [Installation](#Installation)
 2. [Basic Usage](#Basic-Usage)<br/>
