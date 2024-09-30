@@ -6,6 +6,7 @@
 4. [Managing_Packages](#Managing Packages)
 5. [Advanced_Features](#Advanced Features)
 6. [Troubleshooting](#Troubleshooting)
+8. [Basic](#Basic)
 7. [Contributing](#Contributing)
  
 ## Installation
@@ -28,17 +29,6 @@ FROM https://github.com/mamba-org/mamba/releases
 2. Add to PATH:
    After installation, ensure that the directory containing the Mamba executable is added to your system's PATH environment variable. This allows you to run Mamba commands directly from the terminal.
 
-## Troubleshooting
-
-If you encounter issues while using Mamba, consider the following troubleshooting steps:
-
-- Check Network Connectivity: Ensure you have a stable internet connection, as Mamba requires access to package repositories.
-- Update Mamba: If you experience slow performance or errors, try updating Mamba to the latest version:
-  mamba update mamba
-
-- Clear Cache: If you suspect caching issues, you can clear the cache with:
-  mamba clean --all
-
 ## Basic
 
 ### Listing Installed Packages
@@ -51,7 +41,7 @@ This command will display a list of all installed packages along with their vers
 
   
 
-## Working_with_Environments
+## Working with Environments
 
 ### Creating a New Environment
 
