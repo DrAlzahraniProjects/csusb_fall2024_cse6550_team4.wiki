@@ -1,5 +1,7 @@
 ## Mambafile Documentation
 ## Table of Contents
+
+[Basic_Usage](#Basic Usage)
 1. [Installation](#Installation)
 2. [Basic_Usage](#Basic Usage)
 3. [Working_with_Environments](#Working with Environments)
