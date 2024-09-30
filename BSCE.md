@@ -1,6 +1,6 @@
-##BSCE
+## BSCE
 
-###Burp Suite Community Edition Documentation
+### Burp Suite Community Edition Documentation
 
 ## Table of Contents
 1. [Installation](#installation)
