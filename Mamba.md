@@ -150,10 +150,15 @@ If you encounter issues while using Mamba, consider the following troubleshootin
 
 - Check Network Connectivity: Ensure you have a stable internet connection, as Mamba requires access to package repositories.
 - Update Mamba: If you experience slow performance or errors, try updating Mamba to the latest version:
+```bash
   mamba update mamba
+```
 
 - Clear Cache: If you suspect caching issues, you can clear the cache with:
+
+```bash
   mamba clean --all
+```
 
 
 ## Contributing
