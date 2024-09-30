@@ -5,21 +5,21 @@ Prepared by
 *Group Name:* - [csusb_fall2024_cse6550_team4](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4)  
 ## Prepared by 
 
-| Name           | Student # | E-mail                  |
-|----------------|-----------|-------------------------|
-|  Shaik,Mohammed Farook | 008437371| 008437371@coyote.csusb.edu|
-| Jerripothula,Saurab Venkat Sai Bhagavath  | 008442740 | 008442740@coyote.csusb.edu|
-|   Shaik, Fiza | 008451294 | 008451294@coyote.csusb.edu|
-|   Shaik, Mohammad Reyaz | 008480557 | 008480557@coyote.csusb.edu |
-|   Yeresi, Manohar Reddy | 008148927 |008148927@coyote.csusb.edu |
-|   Vinjamuri, Sai Krishna |008501565 |008501565@coyote.csusb.edu |
-|  Vangala, Mukesh Siva Subramanyam | 008445808 | 008445808@coyote.csusb.edu |
-|  Vij, Lakshita  |008437670 |008437670@coyote.csusb.edu |
-|  Yalamanchili, Venkat | 008769690 | 008769690@coyote.csusb.edu|
-|   Uppari, Vaishnavi |008448837 | 008448837@coyote.csusb.edu |
-|   Vajja, Lok Sai|008440725| 0008440725@coyote.csusb.edu> |
-|   Velpula, Jaya Chandu|008769664 |008769664@coyote.csusb.edu |
-|   Settipalli, Aditya| 008782560 | 008782560@coyote.csusb.edu |
+| Name           | Student # | E-mail                  | Student GitHub username |
+|----------------|-----------|-------------------------|-------------------------|
+|  Shaik,Mohammed Farook | 008437371| 008437371@coyote.csusb.edu|farook3639|
+| Jerripothula,Saurab Venkat Sai Bhagavath  | 008442740 | 008442740@coyote.csusb.edu|Bhagavath175|
+|   Shaik, Fiza | 008451294 | 008451294@coyote.csusb.edu|Fizashaik12|
+|   Shaik, Mohammad Reyaz | 008480557 | 008480557@coyote.csusb.edu |MohammadReyazT4|
+|   Yeresi, Manohar Reddy | 008148927 |008148927@coyote.csusb.edu |Manohar008148927|
+|   Vinjamuri, Sai Krishna |008501565 |008501565@coyote.csusb.edu |SaiKrishna1565|
+|  Vangala, Mukesh Siva Subramanyam | 008445808 | 008445808@coyote.csusb.edu |Mukesh008759823|
+|  Vij, Lakshita  |008437670 |008437670@coyote.csusb.edu |lakshita470|
+|  Yalamanchili, Venkat | 008769690 | 008769690@coyote.csusb.edu|venkat-coyote|
+|   Uppari, Vaishnavi |008448837 | 008448837@coyote.csusb.edu |Vaishnaviuppari37|
+|   Vajja, Lok Sai|008440725| 0008440725@coyote.csusb.edu> |Lok Sai Vajja|
+|   Velpula, Jaya Chandu|008769664 |008769664@coyote.csusb.edu |Jaya1809|
+|   Settipalli, Aditya| 008782560 | 008782560@coyote.csusb.edu |SAditya0410|
 
 *Professor:* - [Dr. Alzahrani](https://www.csusb.edu/profile/alzahran)
 
