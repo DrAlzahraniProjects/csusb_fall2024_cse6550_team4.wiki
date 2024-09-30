@@ -29,7 +29,7 @@ FROM https://github.com/mamba-org/mamba/releases
 2. Add to PATH:
    After installation, ensure that the directory containing the Mamba executable is added to your system's PATH environment variable. This allows you to run Mamba commands directly from the terminal.
 
-##Basic Usage
+## Basic-Usage
 
 ### Listing Installed Packages
 
@@ -41,7 +41,7 @@ This command will display a list of all installed packages along with their vers
 
   
 
-##Working with Environments
+## Working_with_Environments
 
 ### Creating a New Environment
 
