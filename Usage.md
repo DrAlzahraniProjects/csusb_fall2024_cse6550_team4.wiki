@@ -73,7 +73,7 @@ Below are the usage steps to effectively use ZAP for web application security te
 
 * **Automation Framework:** Leverage ZAP's Automation Framework to run predefined sets of tasks, including scans, using YAML configuration files.
 
-10. Review & Remediate Vulnerabilities
+**10. Review & Remediate Vulnerabilities**
 
 * After the testing, analyze the vulnerabilities detected and take steps to fix them based on the remediation advice provided by ZAP or security best practices.
 
