@@ -41,11 +41,11 @@ To install Burp Suite Community Edition, follow these steps:
    ./burpsuite_community_linux_v*.sh
 Follow the on-screen instructions to complete the installation.
 
-##Configuration
+## Configuration
 
 After installation, you need to configure Burp Suite to effectively use its features.
 
-###Proxy Configuration
+### Proxy Configuration
 - Launch Burp Suite.
 - Go to the Proxy tab and select Options.
 - Ensure the proxy listener is enabled on the default port (usually 8080).
@@ -56,7 +56,7 @@ After installation, you need to configure Burp Suite to effectively use its feat
 set the HTTP proxy to 127.0.0.1 and port 8080.
 ```
 
-###SSL Certificate Installation
+### SSL Certificate Installation
 
 - To intercept HTTPS traffic, you need to install the Burp SSL certificate:
 ```bash
@@ -64,29 +64,29 @@ set the HTTP proxy to 127.0.0.1 and port 8080.
 2. Follow the prompts to download and install the Burp CA certificate.
 ```
 
-##Usage
+## Usage
 
 - Burp Suite provides various features for web application testing. Here are some essential functionalities:
 
- ####Intercepting Requests
+ #### Intercepting Requests
 
 1. Ensure the Proxy is active and your browser is configured.
 2. Use the browser to navigate to a web application.
 3. Burp will intercept the requests, allowing you to analyze and modify them before they reach the server.
 
- ####Spidering a Website
+ #### Spidering a Website
 
 1. Navigate to the Target tab.
 2. Right-click on the target site and select Spider this host.
 3. Burp will start crawling the website to discover additional endpoints.
 
-####Scanning for Vulnerabilities
+#### Scanning for Vulnerabilities
 
 1. Go to the Scanner tab.
 2. Right-click on the target and select Scan.
 3. Review the findings for potential vulnerabilities.
 
-##Troubleshooting
+## Troubleshooting
 
 If you encounter issues while using Burp Suite, consider the following troubleshooting tips:
 
@@ -94,7 +94,7 @@ If you encounter issues while using Burp Suite, consider the following troublesh
 - SSL Errors: If you face SSL certificate errors, confirm that the Burp CA certificate is correctly installed in your browser.
 - Performance Issues: If Burp is slow or unresponsive, check your system resources and consider restarting the application.
 
-##Resources
+## Resources
 
 - Official Burp Suite Documentation:
 ```bash
