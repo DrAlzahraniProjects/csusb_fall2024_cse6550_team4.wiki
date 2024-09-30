@@ -1,4 +1,4 @@
-[1:12 PM, 9/30/2024] Taabu: Burp Suite Community Edition Documentation
+
 
 ## Table of Contents
 1. [Installation](#installation)
