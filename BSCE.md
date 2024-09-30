@@ -1,4 +1,4 @@
-## BSCE
+## BSCE Documentation
 
 ### Burp Suite Community Edition Documentation
 
