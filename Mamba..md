@@ -1,10 +1,10 @@
 ## Mambafile Documentation
 ## Table of Contents
 1. [Installation](#Installation)
-2. [Basic](#Basic)
-3. [Working_with_Environments](#Working with Environments)
-4. [Managing_Packages](#Managing Packages)
-5. [Advanced_Features](#Advanced Features)
+2. [Configuration](#configuration)
+3. [Implementation](#implementation)
+4. [Packages](#Packages)
+5. [Features](#Features)
 6. [Troubleshooting](#Troubleshooting)
 7. [Contributing](#Contributing)
  
@@ -28,7 +28,7 @@ FROM https://github.com/mamba-org/mamba/releases
 2. Add to PATH:
    After installation, ensure that the directory containing the Mamba executable is added to your system's PATH environment variable. This allows you to run Mamba commands directly from the terminal.
 
-## Basic
+## Configuration
 
 ### Listing Installed Packages
 
@@ -40,7 +40,7 @@ This command will display a list of all installed packages along with their vers
 
   
 
-## Working with Environments
+## Implementation
 
 ### Creating a New Environment
 
@@ -82,7 +82,7 @@ RUN mamba env remove -n myenv
 
 This command will completely remove the specified environment and all its packages.
 
-## Managing Packages
+## Packages
 
 ### Installing Packages
 
@@ -117,7 +117,7 @@ mamba remove package_name
 
 This command will uninstall the specified package.
 
-## Advanced Features
+## Features
 
 ### Exporting an Environment
 
