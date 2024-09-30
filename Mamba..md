@@ -32,7 +32,7 @@ FROM https://github.com/mamba-org/mamba/releases
 
 ### Listing Installed Packages
 
-To view the packages installed in your current environment, you can use the command:
+- To view the packages installed in your current environment, you can use the command:
 ```bash
 RUN mamba list
 ```
@@ -44,26 +44,26 @@ This command will display a list of all installed packages along with their vers
 
 ### Creating a New Environment
 
-To create a new environment with Mamba, use the following command:
+- To create a new environment with Mamba, use the following command:
 
 ```bash  
 RUN mamba create -n myenv python=3.9
 ```
-Replace myenv with your desired environment name, and adjust the Python version as needed. This command initializes a new environment with the specified Python version.
+- Replace myenv with your desired environment name, and adjust the Python version as needed. This command initializes a new environment with the specified Python version.
   
 
 ### Activating an Environment
 
-To activate the newly created environment, run:
+- To activate the newly created environment, run:
 
  ```bash  
 RUN mamba activate myenv
 ``` 
-When an environment is activated, all Mamba commands will apply to that environment.
+- When an environment is activated, all Mamba commands will apply to that environment.
 
 ### Listing Environments
 
-To view all the environments you have created, use:
+- To view all the environments you have created, use:
 
 ```bash  
 RUN mamba env list
@@ -73,47 +73,52 @@ This command will list all existing environments along with their paths.
 
 ### Removing an Environment
 
-If you need to delete an environment, you can do so with:
+- If you need to delete an environment, you can do so with:
   
  ``` bash 
-
 RUN mamba env remove -n myenv
 ```
 
-This command will completely remove the specified environment and all its packages.
+- This command will completely remove the specified environment and all its packages.
 
 ## Packages
 
 ### Installing Packages
 
-To install a package in your current environment, use:
+- To install a package in your current environment, use:
 
+```bash
 mamba install package_name
-
+```
 
 For example, to install NumPy, you would run:
 
+```bash
 mamba install numpy
+```
 
 
 ### Updating Packages
 
-To update a package to its latest version, you can use:
+- To update a package to its latest version, you can use:
 
+```bash
 mamba update package_name
-
+```
 
 For example, to update NumPy, run:
 
+```bash
 mamba update numpy
-
+```
 
 ### Removing Packages
 
-To remove a package from your environment, use:
+- To remove a package from your environment, use:
 
+```bash
 mamba remove package_name
-
+```
 
 This command will uninstall the specified package.
 
@@ -121,19 +126,21 @@ This command will uninstall the specified package.
 
 ### Exporting an Environment
 
-Mamba allows you to export your current environment to a YAML file, which is useful for sharing or recreating environments. Use the following command:
+- Mamba allows you to export your current environment to a YAML file, which is useful for sharing or recreating environments. Use the following command:
 
+```bash
 mamba env export > environment.yml
-
+```
 
 This command creates a file called environment.yml that contains all the necessary information to recreate the environment.
 
 ### Creating Environments from YAML
 
-If you have a environment.yml file, you can create an environment from it by running:
+- If you have a environment.yml file, you can create an environment from it by running:
 
+```bash
 mamba env create -f environment.yml
-
+```
 
 This command reads the YAML file and sets up the environment with the specified packages and configurations.
 
@@ -153,7 +160,7 @@ If you encounter issues while using Mamba, consider the following troubleshootin
 
 Contributions to Mamba are welcome! To contribute, please follow these steps:
 
-1. Fork the repository on GitHub.
-2. Create a new branch for your feature or bug fix.
-3. Implement your changes and test thoroughly.
-4. Submit a pull request with a description of your changes.
+ - Fork the repository on GitHub.
+ - Create a new branch for your feature or bug fix.
+ - Implement your changes and test thoroughly.
+ - Submit a pull request with a description of your changes.
