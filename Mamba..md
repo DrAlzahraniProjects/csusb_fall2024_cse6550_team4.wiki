@@ -1,12 +1,11 @@
 ## Mambafile Documentation
 ## Table of Contents
 1. [Installation](#Installation)
-2. [Basic_Usage](#Basic Usage)
+2. [Basic](#Basic)
 3. [Working_with_Environments](#Working with Environments)
 4. [Managing_Packages](#Managing Packages)
 5. [Advanced_Features](#Advanced Features)
 6. [Troubleshooting](#Troubleshooting)
-8. [Basic](#Basic)
 7. [Contributing](#Contributing)
  
 ## Installation
