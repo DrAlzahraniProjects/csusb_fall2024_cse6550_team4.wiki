@@ -230,4 +230,4 @@ docker exec -it <container_name> echo $PATH
 
   
 
-If packages are missing, verify that `requirements.txt` contains all necessary dependencies and was properly
+If packages are missing, verify that `requirements.txt` contains all necessary dependencies and was properly installed during the build
