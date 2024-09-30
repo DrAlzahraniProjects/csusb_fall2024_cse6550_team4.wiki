@@ -1,12 +1,9 @@
-[Installation](Installation)
+1. [Installation](Installation)
+2. [Configuration](Configuration)
+3. [Implementation](Implementation)
+4. [Usage](Usage)
+5. [Troubleshooting](troubleshooting)
 
-[Configuration](Configuration)
-
-[Implementation](Implementation)
-
-[Usage](Usage)
-
-[Troubleshooting](troubleshooting)
 # Security Testing Basics
 Software security testing is the process of assessing and testing a system to discover security risks and vulnerabilities of the system and its data.
 Security testing is often broken out, somewhat arbitrarily, according to either the type of vulnerability being tested or the type of testing being done. A common breakout is:
