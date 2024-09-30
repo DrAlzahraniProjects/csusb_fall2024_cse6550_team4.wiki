@@ -7,8 +7,7 @@
 5. [Advanced Features](#Advanced Features)
 6. [Troubleshooting](#Troubleshooting)
 7. [Contributing](#Contributing)
-
-  
+ 
 ## Installation
 
 ### Standalone Installation
@@ -29,7 +28,8 @@ FROM https://github.com/mamba-org/mamba/releases
 2. Add to PATH:
    After installation, ensure that the directory containing the Mamba executable is added to your system's PATH environment variable. This allows you to run Mamba commands directly from the terminal.
 
-## Basic-Usage
+
+## Basic
 
 ### Listing Installed Packages
 
