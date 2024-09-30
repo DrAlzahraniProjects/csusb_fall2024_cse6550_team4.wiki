@@ -9,7 +9,7 @@
 4. [Troubleshooting](#troubleshooting)
 5. [Resources](#resources)
 
-## 1. Installation
+## Installation
 
 To install Burp Suite Community Edition, follow these steps:
 
@@ -42,42 +42,71 @@ To install Burp Suite Community Edition, follow these steps:
    chmod +x burpsuite_community_linux_v*.sh
    ./burpsuite_community_linux_v*.sh
 Follow the on-screen instructions to complete the installation.
-2. Configuration
+
+##Configuration
+
 After installation, you need to configure Burp Suite to effectively use its features.
 
-Proxy Configuration
-Launch Burp Suite.
-Go to the Proxy tab and select Options.
-Ensure the proxy listener is enabled on the default port (usually 8080).
-Configure your browser to use Burp as a proxy:
-In your browser's network settings, set the HTTP proxy to 127.0.0.1 and port 8080.
-SSL Certificate Installation
-To intercept HTTPS traffic, you need to install the Burp SSL certificate:
+###Proxy Configuration
+- Launch Burp Suite.
+- Go to the Proxy tab and select Options.
+- Ensure the proxy listener is enabled on the default port (usually 8080).
+- Configure your browser to use Burp as a proxy:
 
-Open your browser and navigate to http://burpsuite.
-Follow the prompts to download and install the Burp CA certificate.
-3. Usage
-Burp Suite provides various features for web application testing. Here are some essential functionalities:
+   - In your browser's network settings, 
+```bash
+set the HTTP proxy to 127.0.0.1 and port 8080.
+```
 
-Intercepting Requests
-Ensure the Proxy is active and your browser is configured.
-Use the browser to navigate to a web application.
-Burp will intercept the requests, allowing you to analyze and modify them before they reach the server.
-Spidering a Website
-Navigate to the Target tab.
-Right-click on the target site and select Spider this host.
-Burp will start crawling the website to discover additional endpoints.
-Scanning for Vulnerabilities
-Go to the Scanner tab.
-Right-click on the target and select Scan.
-Review the findings for potential vulnerabilities.
-4. Troubleshooting
+###SSL Certificate Installation
+
+- To intercept HTTPS traffic, you need to install the Burp SSL certificate:
+```bash
+1. Open your browser and navigate to http://burpsuite.
+2. Follow the prompts to download and install the Burp CA certificate.
+```
+
+##Usage
+
+- Burp Suite provides various features for web application testing. Here are some essential functionalities:
+
+ ####Intercepting Requests
+
+1. Ensure the Proxy is active and your browser is configured.
+2. Use the browser to navigate to a web application.
+3. Burp will intercept the requests, allowing you to analyze and modify them before they reach the server.
+
+ ####Spidering a Website
+
+1. Navigate to the Target tab.
+2. Right-click on the target site and select Spider this host.
+3. Burp will start crawling the website to discover additional endpoints.
+
+####Scanning for Vulnerabilities
+
+1. Go to the Scanner tab.
+2. Right-click on the target and select Scan.
+3. Review the findings for potential vulnerabilities.
+
+##Troubleshooting
+
 If you encounter issues while using Burp Suite, consider the following troubleshooting tips:
 
-Proxy Issues: Ensure your browser is correctly configured to route traffic through Burp Suite's proxy.
-SSL Errors: If you face SSL certificate errors, confirm that the Burp CA certificate is correctly installed in your browser.
-Performance Issues: If Burp is slow or unresponsive, check your system resources and consider restarting the application.
-5. Resources
-Official Burp Suite Documentation
-Burp Suite Community Forum
-Burp Suite Tutorials
+- Proxy Issues: Ensure your browser is correctly configured to route traffic through Burp Suite's proxy.
+- SSL Errors: If you face SSL certificate errors, confirm that the Burp CA certificate is correctly installed in your browser.
+- Performance Issues: If Burp is slow or unresponsive, check your system resources and consider restarting the application.
+
+##Resources
+
+- Official Burp Suite Documentation:
+```bash
+(https://portswigger.net/burp/documentation)
+```
+- Burp Suite Community Forum:
+```bash
+(https://community.portswigger.net/)
+```
+- Burp Suite Tutorials:
+```bash
+ (https://portswigger.net/web-security)
+```
