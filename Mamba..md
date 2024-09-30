@@ -1,216 +1,162 @@
-## Dockerfile Documentation
+## Mambafile Documentation
 ## Table of Contents
-1. [Installation](#installation)
-2. [Configuration](#configuration)
-3. [Implementation](#implementation)
-4. [Usage](#usage)
-5. [Troubleshooting](#troubleshooting)
+1. [Installation](#Installation)
+2. [Basic Usage](#Basic Usage)
+3. [Working with Environments](#Working with Environments)
+4. [Managing Packages](#Managing Packages)
+5. [Advanced Features](#Advanced Features)
+6. [Troubleshooting](#Troubleshooting)
+7. [Contributing](#Contributing)
 
   
-
 ## Installation
 
-### Base Image
+### Standalone Installation
 
-We start by using **Miniconda3** as the base image, avoiding the need to install Conda manually.
+To install Mamba as a standalone tool, follow these steps:
+1. Download and Install Mamba:
+   - For users on Linux or macOS, you can use the following command to install Mamba:
 
 ```bash
-FROM continuumio/miniconda3
+FROM curl -L https://github.com/mamba-org/mamba/releases/download/0.25.0/micromamba-linux-$(uname -m).sh | bash
 ```
 
-
-
-### Installing System Dependencies
-
-We install **wget** and any required system dependencies for the application.
+For Windows users, you can download the executable from the Mamba releases page:
 ```bash
-RUN apt-get update && apt-get install -y wget && apt-get clean
-
+FROM https://github.com/mamba-org/mamba/releases
 ```
+
+2. Add to PATH:
+   After installation, ensure that the directory containing the Mamba executable is added to your system's PATH environment variable. This allows you to run Mamba commands directly from the terminal.
+
+
+
+## Basic Usage
+
+### Listing Installed Packages
+
+To view the packages installed in your current environment, you can use the command:
+```bash
+RUN mamba list
+```
+This command will display a list of all installed packages along with their versions and build information.
 
   
 
+## Working with Environments
 
-### Updating Conda and Installing Mamba
+### Creating a New Environment
 
-  
-
-To ensure the latest Conda version is used, we update Conda and install Mamba through Conda.
+To create a new environment with Mamba, use the following command:
 
 ```bash  
-
-RUN conda update -n base conda -y
-RUN conda install -c conda-forge mamba -y
+RUN mamba create -n myenv python=3.9
 ```
-
-## Configuration
-
+Replace myenv with your desired environment name, and adjust the Python version as needed. This command initializes a new environment with the specified Python version.
   
 
-### Create and Activate a New Python Environment
+### Activating an Environment
 
-  
+To activate the newly created environment, run:
 
-Using Mamba, we create a new environment (`team4_env`) with **Python 3.11** and add it to the system PATH.
+ ```bash  
+RUN mamba activate myenv
+``` 
+When an environment is activated, all Mamba commands will apply to that environment.
 
+### Listing Environments
+
+To view all the environments you have created, use:
+
+```bash  
+RUN mamba env list
+```  
+
+This command will list all existing environments along with their paths.
+
+### Removing an Environment
+
+If you need to delete an environment, you can do so with:
   
  ``` bash 
 
-RUN mamba create -n team4_env python=3.11 -y
-ENV PATH="/opt/conda/envs/team4_env/bin:$PATH"
+RUN mamba env remove -n myenv
 ```
 
-  
+This command will completely remove the specified environment and all its packages.
 
-To ensure the environment is activated upon running the container:
+## Managing Packages
 
- ```bash 
+### Installing Packages
 
-SHELL ["/bin/bash", "-c"]
-RUN echo "source activate team4_env" >> ~/.bashrc
-```
+To install a package in your current environment, use:
 
-  
+mamba install package_name
 
-### Install Python Packages
 
-  
+For example, to install NumPy, you would run:
 
-We copy the `requirements.txt` file to the container and install all dependencies listed in the file using Mamba.
+mamba install numpy
 
-  
-```bash
 
-COPY requirements.txt /app/requirements.txt
-RUN source activate team4_env && mamba install --yes --file /app/requirements.txt && mamba clean --all -f -y
-```
+### Updating Packages
 
-  
+To update a package to its latest version, you can use:
 
-### Install Jupyter and Configure Kernel
+mamba update package_name
 
-  
 
-Jupyter Notebook and a corresponding kernel for the new environment are installed and set up.
+For example, to update NumPy, run:
 
-  
- ```bash
+mamba update numpy
 
-RUN source activate team4_env && mamba install -c conda-forge jupyter ipykernel -y
-RUN /opt/conda/envs/team4_env/bin/python -m ipykernel install --name team4_env --display-name "Python (team4_env)"
-```
 
-  
+### Removing Packages
 
-----------
+To remove a package from your environment, use:
 
-  
+mamba remove package_name
 
-## Implementation
 
-  
+This command will uninstall the specified package.
 
-### NGINX Setup
+## Advanced Features
 
-  
+### Exporting an Environment
 
-We install **NGINX** and configure it by copying the `nginx.conf` file into the container.
+Mamba allows you to export your current environment to a YAML file, which is useful for sharing or recreating environments. Use the following command:
 
-  
-  ```bash
+mamba env export > environment.yml
 
-RUN apt-get update && apt-get install -y nginx && apt-get clean
-COPY nginx.conf /etc/nginx/nginx.conf
-```
 
-  
+This command creates a file called environment.yml that contains all the necessary information to recreate the environment.
 
-### Exposing Ports
+### Creating Environments from YAML
 
-  
+If you have a environment.yml file, you can create an environment from it by running:
 
-We expose the necessary ports for **NGINX**, **Streamlit**, and **Jupyter Notebook**.
+mamba env create -f environment.yml
 
-  
-  ```bash
 
-EXPOSE 84
-EXPOSE 5004
-EXPOSE 6004
-```
-
-  
-
-----------
-
-  
-
-## Usage
-
-  
-
-### Running the Application
-
-  
-
-The following commands will run **NGINX**, **Streamlit**, and **Jupyter Notebook** simultaneously:
-
-  
-  ```bash
-
-CMD service nginx start && \
-streamlit run app.py --server.port=5004 & \
-jupyter notebook --ip=0.0.0.0 --port=6004 --no-browser --allow-root
-```
-
-  
-
-**NGINX** runs on port 84, **Streamlit** on port 5004, and **Jupyter Notebook** on port 6004. Access each service via the corresponding port.
-
-  
-
-----------
-
-  
+This command reads the YAML file and sets up the environment with the specified packages and configurations.
 
 ## Troubleshooting
 
-  
+If you encounter issues while using Mamba, consider the following troubleshooting steps:
 
-### NGINX Not Starting
+- Check Network Connectivity: Ensure you have a stable internet connection, as Mamba requires access to package repositories.
+- Update Mamba: If you experience slow performance or errors, try updating Mamba to the latest version:
+  mamba update mamba
 
-  
+- Clear Cache: If you suspect caching issues, you can clear the cache with:
+  mamba clean --all
 
-Ensure that the NGINX configuration file (`nginx.conf`) is properly set up and correctly copied to the container.
 
-  
+## Contributing
 
-Check NGINX logs inside the container:
+Contributions to Mamba are welcome! To contribute, please follow these steps:
 
-  ```bash
-  
-
-docker exec -it <container_name> tail -f /var/log/nginx/error.log
-```
-
-  
-
-### Jupyter or Streamlit Not Loading
-
-  
-
-Verify that the correct ports (5004 for Streamlit, 6004 for Jupyter) are exposed and available.
-
-  
-
-Ensure the Python environment is activated by confirming the environment PATH:
-
-  ```bash
-  
-
-docker exec -it <container_name> echo $PATH
-```
-
-  
-
-If packages are missing, verify that `requirements.txt` contains all necessary dependencies and was properly installed during the build
+1. Fork the repository on GitHub.
+2. Create a new branch for your feature or bug fix.
+3. Implement your changes and test thoroughly.
+4. Submit a pull request with a description of your changes.
