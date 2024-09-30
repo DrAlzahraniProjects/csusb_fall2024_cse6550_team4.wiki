@@ -1,12 +1,11 @@
 ## Mamba Documentation
 ## Table of Contents
 1. [Installation](#Installation)
-2. [Basic Usage](#Basic-Usage)<br/>
-3. [Working with Environments](#Working-with-Environments)<br/>
-4. [Managing Packages](#Managing-Packages)<br/>
-5. [Advanced Features](#Advanced-Features)<br/>
-6. [Troubleshooting](#Troubleshooting)
-7. [Contributing](#Contributing)
+2. [Configuration](#Configuration)
+3. [Implementation](#Implementation)
+4. [Usage](#Usage)
+5. [Troubleshooting](#Troubleshooting)
+
  
 ## Installation
 
@@ -28,7 +27,7 @@ FROM https://github.com/mamba-org/mamba/releases
 2. Add to PATH:
    After installation, ensure that the directory containing the Mamba executable is added to your system's PATH environment variable. This allows you to run Mamba commands directly from the terminal.
 
-## Basic Usage
+## Configuration
 
 ### Listing Installed Packages
 
@@ -40,7 +39,7 @@ This command will display a list of all installed packages along with their vers
 
   
 
-## Working with Environments
+## Implementation
 
 ### Creating a New Environment
 
@@ -81,7 +80,9 @@ RUN mamba env remove -n myenv
 
 - This command will completely remove the specified environment and all its packages.
 
-## Managing Packages
+## Usage
+
+####Usage of packages in this environment.
 
 ### Installing Packages
 
@@ -122,28 +123,6 @@ mamba remove package_name
 
 This command will uninstall the specified package.
 
-## Advanced Features
-
-### Exporting an Environment
-
-- Mamba allows you to export your current environment to a YAML file, which is useful for sharing or recreating environments. Use the following command:
-
-```bash
-mamba env export > environment.yml
-```
-
-This command creates a file called environment.yml that contains all the necessary information to recreate the environment.
-
-### Creating Environments from YAML
-
-- If you have a environment.yml file, you can create an environment from it by running:
-
-```bash
-mamba env create -f environment.yml
-```
-
-This command reads the YAML file and sets up the environment with the specified packages and configurations.
-
 ## Troubleshooting
 
 If you encounter issues while using Mamba, consider the following troubleshooting steps:
@@ -159,13 +138,3 @@ If you encounter issues while using Mamba, consider the following troubleshootin
 ```bash
   mamba clean --all
 ```
-
-
-## Contributing
-
-Contributions to Mamba are welcome! To contribute, please follow these steps:
-
- - Fork the repository on GitHub.
- - Create a new branch for your feature or bug fix.
- - Implement your changes and test thoroughly.
- - Submit a pull request with a description of your changes.
