@@ -1,4 +1,4 @@
-[Installation]
+[Installation](Installation)
 
 # Security Testing Basics
 Software security testing is the process of assessing and testing a system to discover security risks and vulnerabilities of the system and its data.
