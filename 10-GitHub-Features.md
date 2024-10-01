@@ -118,7 +118,7 @@ https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/issues
 Role: Review and merge changes
 
 Details:
-- Pull Requests (PRs) are a critical part of the GitHub workflow for team-based development
+- Pull requests (PRs) are a critical part of the GitHub workflow for team-based development
 - They allow developers to propose changes, request reviews, and discuss the code before merging it into the main branch
 - PRs support code reviews, inline comments, and approval processes, ensuring that only thoroughly-reviewed code gets merged
 - GitHub also provides CI/CD integration within pull requests to automatically run tests and checks on the proposed changes
