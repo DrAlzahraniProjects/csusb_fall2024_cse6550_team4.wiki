@@ -12,7 +12,7 @@ This section covers installing Jupyter Notebook and setting up your environment.
 Before installing Jupyter Notebook, ensure you have the following installed:
 
 Python 3.6 or later is required, along with pip, the Python package manager.
-## 2. Setting Up a Virtual Environment (Optional but Recommended)
+## 2. Setting Up a Virtual Environment 
 Setting up a virtual environment is recommended to avoid conflicts between dependencies.
 
 For Windows:
@@ -79,8 +79,7 @@ jupyter notebook
 Jupyter will start in your default web browser, displaying the Jupyter Notebook dashboard.
 ## 2. Running the Notebook
 To run the notebook, open any ```.ipynb file``` and execute the cells sequentially by pressing Shift + Enter or clicking the Run button. Examine the outputs and modify the code if necessary.
-## 3. Saving and Exporting Notebooks
-To save your work, go to File -> Save. To export the notebook in formats like HTML, PDF, or others, go to File -> Download as.
+
 ## Usage
 Learn how to effectively use Jupyter Notebook for your project.
 
