@@ -4,88 +4,83 @@
 ## 3.[Implementation](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#implementation)
 ## 4.[Usage](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#usage)
 ## 5.[Troubleshooting](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#troubleshooting)
-##  [Additional Resources](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#additional-resources)
+## 6.[Additional Resources](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#additional-resources)
 ## Installation
 This section covers installing Jupyter Notebook and setting up your environment.
 
 ## 1. Prerequisites
 Before installing Jupyter Notebook, ensure you have the following installed:
 
-Python 3.6 or later
-pip (Python package manager)
+Python 3.6 or later is required, along with pip, the Python package manager.
 ## 2. Setting Up a Virtual Environment (Optional but Recommended)
 Setting up a virtual environment is recommended to avoid conflicts between dependencies.
 
 For Windows:
 
-bash
-Copy code
+```bash
 python -m venv paperbot_env
 paperbot_env\Scripts\activate
+```
+
 For macOS/Linux:
 
-bash
-Copy code
+```bash
 python3 -m venv paperbot_env
 source paperbot_env/bin/activate
+```
 ## 3. Install Jupyter Notebook
 Use the following command to install Jupyter Notebook:
 
-bash
-Copy code
-pip install jupyter
+To install Jupyter, you can run the following command in your terminal: ```pip install jupyter```.
 ## 4. Install Project Dependencies
-If your project has a requirements.txt file, install the required dependencies:
+If your project has a ```requirements.txt``` file, install the required dependencies:
 
-bash
-Copy code
-pip install -r requirements.txt
+To install the required packages, run the following command in bash: ```pip install -r requirements.txt```
 ## Configuration
 After installing Jupyter Notebook, configure it for your project needs.
 
 ## 1. Setting Up Jupyter Notebook Configuration File
-You can generate a configuration file to customize Jupyter Notebook settings:
+To customize Jupyter Notebook settings, you can generate a configuration file using the following command:
 
-bash
-Copy code
+```bash
 jupyter notebook --generate-config
+```
 This command will create a configuration file (jupyter_notebook_config.py) in your home directory (~/.jupyter/).
 
 ## 2. Customizing Configuration Options
-Open the configuration file and adjust settings like the default working directory, IP, or port:
+To configure your environment, open the configuration file and modify settings such as the default working directory, IP, or port:
 
-Change default working directory:
+For changing the default working directory:
 
-python
-Copy code
+```python
 c.NotebookApp.notebook_dir = '/path/to/your/notebooks'
-Set a password: To protect your Jupyter Notebook, set a password:
+```
 
-bash
-Copy code
+To set a password and secure your Jupyter Notebook:
+
+```bash
 jupyter notebook password
+```
 ## Implementation
 This section covers implementing the Jupyter Notebook to run your project files.
 
-## 1. Opening a Jupyter Notebook
-Navigate to the directory where your notebooks are stored:
+## 1. To open a Jupyter Notebook, navigate to the directory containing your notebooks:
 
-bash
-Copy code
+```bash
 cd /path/to/your/notebooks
-Run:
+```
 
-bash
-Copy code
+Then, execute the following command:
+
+```bash
 jupyter notebook
-Jupyter will launch in your default web browser. You should see the Jupyter Notebook dashboard.
+```
 
+Jupyter will start in your default web browser, displaying the Jupyter Notebook dashboard.
 ## 2. Running the Notebook
-Open any .ipynb file and run the cells in sequence using Shift + Enter or the Run button.
-Review the outputs and adjust code as needed.
+To run the notebook, open any ```.ipynb file``` and execute the cells sequentially by pressing Shift + Enter or clicking the Run button. Examine the outputs and modify the code if necessary.
 ## 3. Saving and Exporting Notebooks
-Save your changes using File -> Save.
-Export the notebook as HTML, PDF, or other formats using File -> Download as.
+To save your work, go to File -> Save. To export the notebook in formats like HTML, PDF, or others, go to File -> Download as.
 ## Usage
 Learn how to effectively use Jupyter Notebook for your project.
 
@@ -123,7 +118,7 @@ Issue: jupyter: command not found
 Solution: Ensure Jupyter is installed correctly. Try pip install jupyter or use pip3 if you have multiple versions of Python.
 Issue: Jupyter Notebook does not open in the browser.
 
-Solution: Manually open it using the local URL provided in the terminal (e.g., http://localhost:8888).
+Solution: Manually open it using the local URL provided in the terminal (e.g., http://localhost:5004).
 Issue: Kernel Error when running code.
 
 Solution: Check your Python and library versions. You might need to update or reinstall certain packages.
