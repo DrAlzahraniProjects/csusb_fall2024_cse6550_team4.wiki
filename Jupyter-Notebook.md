@@ -3,7 +3,7 @@
 
 ## Installation
 To install Jupyter Notebook, follow these steps:
-# Installation Guide
+   # Installation Guide
 
 This page provides step-by-step instructions for installing and setting up Jupyter Notebook for the Paperbot AI project.
 
