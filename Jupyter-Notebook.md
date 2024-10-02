@@ -1,9 +1,9 @@
 ## Table of Contents
-   [Installation](#Installation)
-   [Configuration](#Configuration)
-   [Implementation](#Implementation)
-   [Usage](#Usage)
-   [Troubleshooting](#Troubleshooting)
+ 1.[Installation](#Installation)
+ 2.[Configuration](#Configuration)
+ 3.[Implementation](#Implementation)
+ 4.[Usage](#Usage)
+ 5.[Troubleshooting](#Troubleshooting)
 
 ## Installation
 To install Jupyter Notebook, follow these steps:
@@ -24,10 +24,15 @@ Creating a virtual environment helps to keep your dependencies isolated.
 1. Open a terminal or command prompt.
 2. Run the following commands:
 
-**For Windows:**
-```bash
+**For Windows:**               
+```bash          
 python -m venv paperbot_env
 paperbot_env\Scripts\activate
+
+
+
+
+
 
 
 
