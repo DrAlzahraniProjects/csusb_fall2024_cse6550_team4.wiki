@@ -23,11 +23,16 @@ Creating a virtual environment helps to keep your dependencies isolated.
 
 1. Open a terminal or command prompt.
 2. Run the following commands:
+        **For MacOS/Linux:**
+      ```bash
+        python3 -m venv paperbot_env
+        source paperbot_env/bin/activate
 
 **For Windows:**               
-```bash          
-python -m venv paperbot_env
-paperbot_env\Scripts\activate
+  ```bash          
+  python -m venv paperbot_env
+  paperbot_env\Scripts\activate
+
 
 
 
