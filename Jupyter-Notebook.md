@@ -1,10 +1,10 @@
 ## Table of Contents
-1.[Installation](#Installation)
-2.[Configuration](#configuration)
-3.[Implementation](#implementation)
-4.[Usage](#usage)
-5.[Troubleshooting](#troubleshooting)
-6.[Additional Resources](#additional-resources)
+1.[Installation](#Installation)<br/>
+2.[Configuration](#configuration)<br/>
+3.[Implementation](#implementation)<br/>
+4.[Usage](#usage)<br/>
+5.[Troubleshooting](#troubleshooting)<br/>
+6.[Additional Resources](#additional-resources)<br/>
 ## Installation
 This section covers installing Jupyter Notebook and setting up your environment.
 
