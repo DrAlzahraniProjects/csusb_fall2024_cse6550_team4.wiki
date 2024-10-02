@@ -1,10 +1,10 @@
 ## Table of Contents
-## 1.[Installation](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#installation)
-## 2.[Configuration](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#configuration)
-## 3.[Implementation](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#implementation)
-## 4.[Usage](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#usage)
-## 5.[Troubleshooting](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#troubleshooting)
-## 6.[Additional Resources](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#additional-resources)
+1.[Installation](#Installation)
+2.[Configuration](#configuration)
+3.[Implementation](#implementation)
+4.[Usage](#usage)
+5.[Troubleshooting](#troubleshooting)
+6.[Additional Resources](#additional-resources)
 ## Installation
 This section covers installing Jupyter Notebook and setting up your environment.
 
