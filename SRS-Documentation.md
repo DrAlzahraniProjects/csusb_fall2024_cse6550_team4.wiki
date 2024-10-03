@@ -122,6 +122,7 @@ In order to gather data and handle user inquiries, the chatbot will establish a 
 | **userLanguage**        | Language preference for chatbot responses      | Enum: ‘English’, ‘Spanish’, ‘French’, etc. | Provides localized responses based on user settings |
 
 
+
 ## Group Log
 Meeting Hours:
 - Every Monday and Friday from 12:00pm(PST) to 1:00pm(PST)
