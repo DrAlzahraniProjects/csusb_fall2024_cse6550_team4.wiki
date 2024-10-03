@@ -121,6 +121,15 @@ serverStatus | Health status of the server | Enum: ‘Running’, ‘Down’, �
 chatWindowState | State of the chat window | Enum: ‘Open’, ‘Closed’ | Monitors if the user is currently engaged in chat
 userLanguage | Language preference for chatbot responses | Enum: ‘English’, ‘Spanish’, ‘French’, etc. | Provides localized responses based on user settings
 
+## Group Log
+Meeting Hours:
+- Every Monday and Friday from 12:00pm(PST) to 1:00pm(PST)
+
+## References
+
+- [GitHub Repository](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4)
+- [Project Documentation](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki)
+
 <!--EndFragment-->
 </body>
 </html>
