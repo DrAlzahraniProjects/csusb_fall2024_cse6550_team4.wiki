@@ -32,11 +32,11 @@ Details:
 
 Setting up Codespace:
 
-- Click on the “Code” button (the green button near the top of your repository’s file view).
-- In the dropdown menu, select the Codespaces tab.
-- You will see an option to "Create codespace on main" (or the default branch). If you want to create a Codespace for a specific branch, select the appropriate branch from the dropdown.
-- Click “Create codespace on [branch]” to start creating your Codespace.
-- GitHub will then spin up the cloud development environment. This may take a few seconds or minutes depending on your environment configuration.
+- Click on the “Code” button (the green button near the top of your repository’s file view)
+- In the dropdown menu, select the Codespaces tab
+- You will see an option to "Create codespace on main" (or the default branch). If you want to create a Codespace for a specific branch, select the appropriate branch from the dropdown
+- Click “Create codespace on [branch]” to start creating your Codespace
+- GitHub will then spin up the cloud development environment. This may take a few seconds or minutes depending on your environment configuration
 
 ![image](https://github.com/user-attachments/assets/73b3bed8-14f6-4dc6-b820-79fe9b95f187)
 
@@ -62,11 +62,11 @@ Details:
 - This is typically used for documentation, blogs, or even fully-featured project landing pages, and it’s hosted for free by GitHub
 
 Steps:
-- Create a new GitHub repository.
-- Clone it locally (optional) and add your website files (e.g., index.html).
-- Commit and push your changes.
-- Enable GitHub Pages in the repository settings.
-- Access your site at https://username.github.io/repository-name/.
+- Create a new GitHub repository
+- Clone it locally (optional) and add your website files (e.g., index.html)
+- Commit and push your changes
+- Enable GitHub Pages in the repository settings
+- Access your site at https://username.github.io/repository-name/
 
 Here is a screenshot of pages created 
 
@@ -86,28 +86,43 @@ Details:
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki
 ```
 steps:
-- Navigate to the Repository:
-- Open GitHub in your browser.
-- Go to the repository where you want to create or view a Wiki.
+- Navigate to the Repository
+- Open GitHub in your browser
+- Go to the repository where you want to create or view a Wiki
 
 ![image](https://github.com/user-attachments/assets/140348a0-595a-45f5-988b-a6779ed29904)
 
-- In the Wiki tab, you will see an option to create your first page if you haven’t created any yet. Click on "Create the first page."
+- In the Wiki tab, you will see an option to create your first page if you haven’t created any yet. Click on "Create the first page"
 
-- Enter a title for your Wiki page in the title field. The title will be the page's URL, so name it appropriately (e.g., "Getting-Started" for a tutorial page).
+- Enter a title for your Wiki page in the title field. The title will be the page's URL, so name it appropriately (e.g., "Getting-Started" for a tutorial page)
 
-- Write your content in the body section. The GitHub Wiki supports Markdown formatting, which allows you to use headers, lists, links, images, tables, code blocks, etc.
+- Write your content in the body section. The GitHub Wiki supports Markdown formatting, which allows you to use headers, lists, links, images, tables, code blocks, etc
 
 ![image](https://github.com/user-attachments/assets/bed6cbb6-5fa1-41bc-88ba-c258cccf180f)
 
 
 ## Copilot chat
+
 Role: Real-time coding assistance
 
 Details:
 - GitHub Copilot Chat is an AI-powered tool that integrates directly into your IDE (such as VS Code)
 - It helps you in real-time by suggesting code snippets, providing explanations for existing code, and assisting with debugging
 - Think of it as a collaborative coding partner that can answer specific coding questions, generate code based on descriptions, and streamline your workflow
+
+Steps
+- Sign up for GitHub Copilot on GitHub
+- Install the GitHub Copilot extension in your IDE (e.g., Visual Studio Code)
+- Authenticate your GitHub account in the IDE
+- Start a new project or open an existing one
+- Use GitHub Copilot by typing code and accepting suggestions
+- Write comments for context-aware suggestions
+- Explore GitHub Copilot Labs for additional features (if available)
+- Configure settings as needed
+
+![image](https://github.com/user-attachments/assets/f5b59d38-1c26-475b-91e5-0bcc064ddc23)
+
+
 
 ## Copilot-X
 Role: Code completion
@@ -116,6 +131,18 @@ Details:
 - GitHub Copilot X is a more advanced version of GitHub Copilot, offering AI-powered code completions as you type
 - It understands context from your comments and code, suggesting entire functions or blocks of code
 - This feature helps improve productivity by reducing the amount of repetitive code you need to write and ensuring that the code is contextually accurate
+
+Steps
+- Sign up for GitHub Copilot X on GitHub
+- Install the GitHub Copilot X extension in your IDE (e.g., Visual Studio Code)
+- Authenticate your GitHub account in the IDE
+- Open a project or file in your IDE
+- Use the GitHub Copilot X chat interface to ask questions and get code suggestions
+- Receive inline suggestions while coding
+- Use contextual understanding by writing comments
+- Explore advanced features like test generation and documentation
+- Provide feedback for improvements
+- Configure settings as needed
 
 ## Actions
 Role: Workflow automation
@@ -129,14 +156,14 @@ Steps:
 - Go to the repository and click the "Actions" tab.
 ![image](https://github.com/user-attachments/assets/e55ed3f6-123b-4b10-8f4d-bc9473bacecb)
 
-- Choose a workflow template or create a custom workflow file.
-- Define the workflow in a YAML file (.github/workflows).
-- Commit the workflow file to activate the workflow.
+- Choose a workflow template or create a custom workflow file
+- Define the workflow in a YAML file (.github/workflows)
+- Commit the workflow file to activate the workflow
 
 ![image](https://github.com/user-attachments/assets/c135eb7d-d5e9-453d-ad41-fc944878597d)
 
-- Trigger and monitor the workflow automatically on events like push or pull requests.
-- Use prebuilt actions and secrets for automating tasks securely.
+- Trigger and monitor the workflow automatically on events like push or pull requests
+- Use prebuilt actions and secrets for automating tasks securely
 
 Here the workflow in actions
 
@@ -151,12 +178,12 @@ Details:
 - You can link issues and pull requests to specific tasks to track progress, assign team members, and view overall project timelines
 
 Steps:
-- Go to the repository and click the "Projects" tab.
-- Click "New Project" and choose a template.
+- Go to the repository and click the "Projects" tab
+- Click "New Project" and choose a template
 - Name the project and create columns.
-- Add issues, pull requests, or notes as cards to the project.
-- Track progress by moving cards across columns.
-- Use automation, collaborate, and filter tasks to manage the project effectively.
+- Add issues, pull requests, or notes as cards to the project
+- Track progress by moving cards across columns
+- Use automation, collaborate, and filter tasks to manage the project effectively
 
 ![image](https://github.com/user-attachments/assets/0293f89d-e094-4cb1-a8c8-464d999c0479)
 
@@ -175,12 +202,12 @@ Details:
 - It helps facilitate collaboration and communication within the team and the broader community of contributors
 
 Steps
-- Go to the Repository and click the "Discussions" tab.
-- Click "New Discussion" to start a conversation.
-- Choose a Category (e.g., Q&A, Ideas, General).
-- Add a Title and Description for your discussion.
-- Submit the Discussion by clicking "Start Discussion."
-- Engage by replying, reacting, and marking answers if needed.
+- Go to the Repository and click the "Discussions" tab
+- Click "New Discussion" to start a conversation
+- Choose a Category (e.g., Q&A, Ideas, General)
+- Add a Title and Description for your discussion
+- Submit the Discussion by clicking "Start Discussion"
+- Engage by replying, reacting, and marking answers if needed
 
 
 ```bash
@@ -200,13 +227,13 @@ Details:
 - Each issue has its own comment thread, which is ideal for discussing progress, providing updates, and closing out tasks when completed
 
 Steps
-- Go to the repository.
-- Click on the "Issues" tab.
-- Click "New Issue."
-- Add a title and description, and fill out the issue template if there’s one.
-- Add labels, assign team members, or milestones.
-- Submit the issue.
-- Participate in discussions and track the issue’s progress.
+- Go to the repository
+- Click on the "Issues" tab
+- Click "New Issue"
+- Add a title and description, and fill out the issue template if there’s one
+- Add labels, assign team members, or milestones
+- Submit the issue
+- Participate in discussions and track the issue’s progress
 
 ```bash
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/issues
