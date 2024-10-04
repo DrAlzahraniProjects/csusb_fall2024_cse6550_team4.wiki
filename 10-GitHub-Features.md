@@ -156,6 +156,12 @@ Role: Review and merge changes
 
 Details:
 - Pull requests (PRs) are a critical part of the GitHub workflow for team-based development
+- It has 5 stages which includes:
+  - Create branch
+  - Create a pull request
+  - Discuss changes
+  - Merge changes
+
 - They allow developers to propose changes, request reviews, and discuss the code before merging it into the main branch
 - PRs support code reviews, inline comments, and approval processes, ensuring that only thoroughly-reviewed code gets merged
 - GitHub also provides CI/CD integration within pull requests to automatically run tests and checks on the proposed changes
@@ -163,3 +169,5 @@ Details:
 ```bash
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/pulls
 ```
+
+![image](https://github.com/user-attachments/assets/b819ec4c-2ef7-4e92-ada6-35ef21ff7359)
