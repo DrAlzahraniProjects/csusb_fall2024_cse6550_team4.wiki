@@ -134,9 +134,21 @@ Details:
   - Polls to gather feedback from the community
 - It helps facilitate collaboration and communication within the team and the broader community of contributors
 
+Steps
+- Go to the Repository and click the "Discussions" tab.
+- Click "New Discussion" to start a conversation.
+- Choose a Category (e.g., Q&A, Ideas, General).
+- Add a Title and Description for your discussion.
+- Submit the Discussion by clicking "Start Discussion."
+- Engage by replying, reacting, and marking answers if needed.
+
+
 ```bash
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/discussions
 ```
+
+![image](https://github.com/user-attachments/assets/2ffc9645-37f6-4f1e-b815-42635ccd9349)
+
 
 ## Issue tracking
 Role: Assign tasks, track progress, and communicate
