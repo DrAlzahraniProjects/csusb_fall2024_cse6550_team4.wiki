@@ -73,6 +73,20 @@ Details:
 ```bash
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki
 ```
+steps:
+- Navigate to the Repository:
+- Open GitHub in your browser.
+- Go to the repository where you want to create or view a Wiki.
+
+![image](https://github.com/user-attachments/assets/140348a0-595a-45f5-988b-a6779ed29904)
+
+- In the Wiki tab, you will see an option to create your first page if you haven’t created any yet. Click on "Create the first page."
+
+- Enter a title for your Wiki page in the title field. The title will be the page's URL, so name it appropriately (e.g., "Getting-Started" for a tutorial page).
+
+- Write your content in the body section. The GitHub Wiki supports Markdown formatting, which allows you to use headers, lists, links, images, tables, code blocks, etc.
+
+![image](https://github.com/user-attachments/assets/bed6cbb6-5fa1-41bc-88ba-c258cccf180f)
 
 
 ## Copilot chat
