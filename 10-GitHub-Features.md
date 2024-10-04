@@ -147,9 +147,21 @@ Details:
 - You can assign tasks to team members, set labels, milestones, and priorities
 - Each issue has its own comment thread, which is ideal for discussing progress, providing updates, and closing out tasks when completed
 
+Steps
+- Go to the repository.
+- Click on the "Issues" tab.
+- Click "New Issue."
+- Add a title and description, and fill out the issue template if there’s one.
+- Add labels, assign team members, or milestones.
+- Submit the issue.
+- Participate in discussions and track the issue’s progress.
+
 ```bash
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/issues
 ```
+
+![image](https://github.com/user-attachments/assets/40ead5e6-f10a-42ee-ad38-9f2259b439c0)
+
 
 ## Pull requests
 Role: Review and merge changes
