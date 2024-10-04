@@ -113,6 +113,23 @@ Details:
 - You define custom workflows using YAML files that trigger based on events like pushing code, making pull requests, or releasing software
 - Common use cases include CI/CD pipelines, automatic testing, deployment to cloud services, and running scheduled maintenance scripts
 
+Steps:
+- Go to the repository and click the "Actions" tab.
+![image](https://github.com/user-attachments/assets/e55ed3f6-123b-4b10-8f4d-bc9473bacecb)
+
+- Choose a workflow template or create a custom workflow file.
+- Define the workflow in a YAML file (.github/workflows).
+- Commit the workflow file to activate the workflow.
+
+![image](https://github.com/user-attachments/assets/c135eb7d-d5e9-453d-ad41-fc944878597d)
+
+- Trigger and monitor the workflow automatically on events like push or pull requests.
+- Use prebuilt actions and secrets for automating tasks securely.
+
+Here the workflow in actions
+
+![image](https://github.com/user-attachments/assets/6111bd29-3ccb-4aff-be87-79bdbf570614)
+
 ## Projects
 Role: Task organization
 
@@ -120,6 +137,17 @@ Details:
 - GitHub Projects offers Kanban-style boards for tracking tasks and managing project work
 - It allows teams to create, organize, and prioritize tasks, making it easier to manage workflows
 - You can link issues and pull requests to specific tasks to track progress, assign team members, and view overall project timelines
+
+Steps:
+- Go to the repository and click the "Projects" tab.
+- Click "New Project" and choose a template.
+- Name the project and create columns.
+- Add issues, pull requests, or notes as cards to the project.
+- Track progress by moving cards across columns.
+- Use automation, collaborate, and filter tasks to manage the project effectively.
+
+![image](https://github.com/user-attachments/assets/0293f89d-e094-4cb1-a8c8-464d999c0479)
+
 
 ## Discussions
 Role: Use for 5 tabs (General, Q&A, announcements, ideas, and polls)
