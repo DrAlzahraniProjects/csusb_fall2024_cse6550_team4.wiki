@@ -53,7 +53,6 @@ Once your Codespace is created, you will be taken to a browser-based VS Code edi
 ![image](https://github.com/user-attachments/assets/fbe07eba-da41-4b9b-a56c-638278074851)
 
 
-
 ## Pages
 Role: Host project website
 
@@ -61,6 +60,19 @@ Details:
 - GitHub Pages allows you to create websites for your projects directly from the repository
 - You can use Markdown files or static site generators like Jekyll to build and deploy the site
 - This is typically used for documentation, blogs, or even fully-featured project landing pages, and it’s hosted for free by GitHub
+
+Steps:
+- Create a new GitHub repository.
+- Clone it locally (optional) and add your website files (e.g., index.html).
+- Commit and push your changes.
+- Enable GitHub Pages in the repository settings.
+- Access your site at https://username.github.io/repository-name/.
+
+Here is a screenshot of pages created 
+
+![image](https://github.com/user-attachments/assets/eb5f5615-f1a7-4d58-88b4-b8de8618a4df)
+
+
 
 ## Wiki
 Role: Project documentation (SRS, overall architecture design, low-fidelity prototype)
