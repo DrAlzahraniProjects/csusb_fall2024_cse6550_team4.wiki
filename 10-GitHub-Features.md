@@ -30,6 +30,29 @@ Details:
 - It supports Visual Studio Code extensions and includes a terminal, allowing you to clone repositories, code, debug, and push changes
 - Ideal for onboarding new team members quickly or for working from any device
 
+Setting up Codespace:
+
+- Click on the “Code” button (the green button near the top of your repository’s file view).
+- In the dropdown menu, select the Codespaces tab.
+- You will see an option to "Create codespace on main" (or the default branch). If you want to create a Codespace for a specific branch, select the appropriate branch from the dropdown.
+- Click “Create codespace on [branch]” to start creating your Codespace.
+- GitHub will then spin up the cloud development environment. This may take a few seconds or minutes depending on your environment configuration.
+
+![image](https://github.com/user-attachments/assets/73b3bed8-14f6-4dc6-b820-79fe9b95f187)
+
+Once your Codespace is created, you will be taken to a browser-based VS Code editor. From here, you can:
+
+- Write and edit code.
+- Open terminal windows.
+- Install dependencies.
+- Run tests and applications.
+- Use all features you normally get in a local VS Code environment.
+- The Codespace environment will come with your repository cloned and ready to work on.
+
+
+![image](https://github.com/user-attachments/assets/fbe07eba-da41-4b9b-a56c-638278074851)
+
+
 
 ## Pages
 Role: Host project website
