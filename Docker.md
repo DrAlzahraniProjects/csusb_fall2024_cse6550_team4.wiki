@@ -83,33 +83,45 @@ docker run --network my_network my_container
 ```
 ## Implementation
 Creating a Dockerfile
-The Dockerfile defines how your application runs inside a container. Here's an example for a Python application:
+The Dockerfile defines how your application runs inside a container. Here's an example for a basic Python application:
 ![image](https://github.com/user-attachments/assets/703b83fe-e03b-4eda-b2d0-2f76870a5358)
 ```bash
 # Use an official Python runtime as a base image
 FROM python:3.9-slim
-
 # Set the working directory
 WORKDIR /app
-
 # Copy the current directory contents into the container
 COPY . .
-
 # Install the dependencies
 RUN pip install --no-cache-dir -r requirements.txt
-
 # Make port 80 available to the outside world
-EXPOSE 80
-
+EXPOSE 5004
 # Run the application
 CMD ["python", "app.py"]
 ```
+Key Elements in the Dockerfile:
+
+FROM python:3.9-slim: This specifies the base image for the container, which in this case is Python 3.9.
+
+WORKDIR /app: Sets the working directory inside the container to /app.
+
+COPY . .: Copies all the files from the current directory on your computer to the container’s /app directory.
+
+RUN pip install --no-cache-dir -r requirements.txt: Installs the required dependencies as listed in requirements.txt.
+
+EXPOSE 5004: Tells Docker that this container will listen on port 5004.
+
+CMD ["python", "app.py"]: Specifies the command to run when the container starts, which is to run app.py using Python.
+
+
 Building and Running Containers
 Build the image:
 ```
 docker build -t team4-app .
 ```
 ![image](https://github.com/user-attachments/assets/6f1c24cd-7a8f-46c5-8b8a-7e7f7ac44448)
+
+This command builds a Docker image from the Dockerfile and tags it as team4-app.
 
 And if the image successfully built without any errors , it can be seen in images in docker desktop
 
@@ -121,11 +133,14 @@ docker run -d -p 5004:5004 team4-app
 ```
 ![image](https://github.com/user-attachments/assets/e2dd84b9-b4a9-4a60-98b4-9a9d26c2787b)
 
+-d runs the container in detached mode (in the background).
+
+-p 5004:5004 maps port 5004 of your local machine to port 5004 inside the container, making the application accessible via http://localhost:5004.
+
 Can confirm the docker container running in docker app
 
 ![image](https://github.com/user-attachments/assets/5331a763-317c-44ed-a50e-b0e485ec7fbe)
 
-App can be directly opened in browser through http://localhost:5004
 
 ![image](https://github.com/user-attachments/assets/acb28ccf-b9db-40e0-9fe1-e5e64d82ff42)
 
