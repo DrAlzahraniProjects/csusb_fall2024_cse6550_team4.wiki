@@ -84,6 +84,7 @@ docker run --network my_network my_container
 ## Implementation
 Creating a Dockerfile
 The Dockerfile defines how your application runs inside a container. Here's an example for a Python application:
+![image](https://github.com/user-attachments/assets/703b83fe-e03b-4eda-b2d0-2f76870a5358)
 ```bash
 # Use an official Python runtime as a base image
 FROM python:3.9-slim
@@ -107,7 +108,7 @@ Building and Running Containers
 Build the image:
 ```
 
-docker build -t my-python-app .
+docker build -t team4-app .
 ```
 Run the container:
 ```
