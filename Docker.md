@@ -36,13 +36,19 @@ Install Docker using APT:
 ```bash
 sudo apt-get install docker-ce docker-ce-cli containerd.io
 ```
+This installs Docker Engine, Docker CLI (command-line interface), and containerd, the service that manages containers.
+
 Verify Installation:
 ```bash
 docker --version
 ```
 Windows:
-Download Docker Desktop from Docker Hub.
-Follow the installer’s instructions.
+Download Docker Desktop for Windows from Docker Hub.
+
+Follow the on-screen instructions during installation.
+
+Once installed, check that Docker is functioning correctly by running:
+
 Verify Installation:
 ```
 docker --version
