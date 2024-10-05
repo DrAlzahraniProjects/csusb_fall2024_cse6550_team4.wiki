@@ -32,45 +32,86 @@ Run the installer executable.
 
 You might get a popup from Microsoft Defender SmartScreen like the one below, saying it prevented an unrecognized app from starting. If so, click More info.
 
-microsoft-defender-smartscreen-popup-click-more-info
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/microsoft-defender-smartscreen-popup-click-more-info.png)
+
 
 Then click the “Run anyway” button.
 
-microsoft-defender-smartscreen-popup-click-run-anyway
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/microsoft-defender-smartscreen-popup-click-run-anyway.png)
+
 
 Follow the on-screen instructions in the setup window.
 
 Click the Next > button in the setup window.
 
-mambaforge-windows-installer-window-page-1
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mambaforge-windows-installer-window-page-1.png)
+
 
 Click the I Agree button to accept the license agreement.
 
-mambaforge-windows-installer-window-page-2
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mambaforge-windows-installer-window-page-2.png)
+
 
 Select Just Me for the installation type and click the Next > button.
 
-mambaforge-windows-installer-window-page-3
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mambaforge-windows-installer-window-page-3.png)
+
 
 Stick with the default install location and click the Next > button.
 
-mambaforge-windows-installer-window-page-4
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mambaforge-windows-installer-window-page-4.png)
+
 
 Check the box to clear the package cache upon completion under installation options and click the Install button to start the installation process.
 
-mambaforge-windows-installer-window-page-5
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mambaforge-windows-installer-window-page-5.png)
+
 
 Wait for the installation process to complete, then click the Next > button.
 
-mambaforge-windows-installer-window-installation-complete
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mambaforge-windows-installer-window-installation-complete.png)
+
 
 Finally, click the Finish button to close the setup window.
 
-mambaforge-windows-installer-window-finish-setup
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mambaforge-windows-installer-window-finish-setup.png)
 
 
 2. Add to PATH:
    After installation, ensure that the directory containing the Mamba executable is added to your system's PATH environment variable. This allows you to run Mamba commands directly from the terminal.
+
+- #####Access the Miniforge Prompt
+On Windows, we use Mamba through the Miniforge Prompt. It is a dedicated command-line interface for interacting with conda environments.
+
+Type “Miniforge Prompt” into the Windows search bar and click Open.
+
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/windows-search-miniforge-prompt.png)
+
+A new command prompt will open at the location of your Windows user folder.
+
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/miniforge-prompt-new.png)
+
+Alternatively, you can activate the Miniforge Prompt from any regular command prompt with the following command:
+
+```bash
+%USERPROFILE%\mambaforge\Scripts\activate
+```
+
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/command-prompt-activate-miniforge-prompt.png)
+
+The text in front of the current directory path indicates the name of the current conda environment.
+
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/miniforge-prompt-new-highlight-env-name.png)
+
+We can get a list of the available conda environments and their locations using the following command:
+```bash
+mamba env list
+```
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mamba-env-list.png)
+
+The only one listed is “base.” If we go to the associated directory path in File Explorer, we’ll see the contents for the Mambaforge installation. Mambaforge will store any conda environments we create in the “envs” folder.
+
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mambaforge-env-location.png)
 
 ## Configuration
 
@@ -89,10 +130,14 @@ This command will display a list of all installed packages along with their vers
 ### Creating a New Environment
 
 - To create a new environment with Mamba, use the following command:
+   -We can create new Python environments using the mamba create command. The following command will create one called pytorch-env with Python 
+      3.10:
 
 ```bash  
-RUN mamba create -n myenv python=3.9
+RUN mamba create --name "pytorch-env" python=3.10
 ```
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mamba-create-env-command.png)
+
 - Replace myenv with your desired environment name, and adjust the Python version as needed. This command initializes a new environment with the specified Python version.
   
 
@@ -136,13 +181,7 @@ RUN mamba env remove -n myenv
 ```bash
 mamba install package_name
 ```
-
-For example, to install NumPy, you would run:
-
-```bash
-mamba install numpy
-```
-
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mamba-create-env-command-confirm-changes.png)
 
 ### Updating Packages
 
@@ -165,6 +204,7 @@ mamba update numpy
 ```bash
 mamba remove package_name
 ```
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mamba-env-created.png)
 
 This command will uninstall the specified package.
 
