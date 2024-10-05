@@ -256,7 +256,7 @@ docker network ls
 
 docker network inspect <network_name>
 ```
-Image Build Failing:
+![image](https://github.com/user-attachments/assets/0d5c63e0-1869-4a68-92fe-7c653923fe31)Image Build Failing:
 
 Verify the Dockerfile for syntax errors and ensure all dependencies are correctly specified.
 Build the image with verbose logging for more details:
