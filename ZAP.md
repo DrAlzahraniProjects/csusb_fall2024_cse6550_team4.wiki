@@ -190,6 +190,8 @@ You can manually intercept and modify HTTP requests using ZAP’s **Breakpoints*
 
 * Set the breakpoint by right-clicking on the request.
 
+![image](https://github.com/user-attachments/assets/3b253a2f-395c-49b7-a27b-999193e9b8d9)
+
 * When the browser sends a request, ZAP will intercept it, allowing you to inspect and modify the request before forwarding it.
 
 ****8. Reviewing Alerts and Vulnerabilities****
@@ -200,12 +202,15 @@ ZAP lists the vulnerabilities and security alerts it finds in the Alerts tab.
 
 * Review these findings and take steps to address the issues in your application.
 
+![image](https://github.com/user-attachments/assets/b7d42294-2f7b-4472-aab5-46acbfc664db)
+
 **9. Session Management**
 
 ZAP can be used to handle authentication and session management testing:
 
 * You can configure the application’s authentication mechanisms in_ Session Properties > Authentication_.
 
+![image](https://github.com/user-attachments/assets/7d1f5ba1-6020-4444-83e6-8b6c4ce94cc5)
 * Define login/logout URLs and the session token name, which helps ZAP maintain session state during scans.
 
 **10. Generate Reports**
@@ -215,6 +220,8 @@ Once the scan is complete, you can export the results:
 * Navigate to _Reports > Generate Report_.
 
 * Choose the desired format (HTML, XML, etc.) and save the report.
+
+![image](https://github.com/user-attachments/assets/264a8455-c0ad-4751-b4f1-b3d8aa9bf182)
 
 **Optional Configuration Steps**:
 
