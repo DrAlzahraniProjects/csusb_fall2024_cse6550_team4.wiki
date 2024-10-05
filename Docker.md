@@ -114,7 +114,16 @@ docker build -t team4-app .
 
 docker run -d -p 80:80 my-python-app
 ```
-![image](https://github.com/user-attachments/assets/e2dd84b9-b4a9-4a60-98b4-9a9d26c2787b)Docker Compose
+![image](https://github.com/user-attachments/assets/e2dd84b9-b4a9-4a60-98b4-9a9d26c2787b)
+
+Can confirm the docker container running in docker app
+
+![image](https://github.com/user-attachments/assets/5331a763-317c-44ed-a50e-b0e485ec7fbe)
+App can be directly opened in browser through "https//localhost:5004"
+![image](https://github.com/user-attachments/assets/acb28ccf-b9db-40e0-9fe1-e5e64d82ff42)
+
+Docker Compose
+
 For multi-container setups, use Docker Compose.
 
 Sample docker-compose.yml:
@@ -141,17 +150,13 @@ docker-compose up
 Basic Commands:
 List running containers:
 ```
-
-
 docker ps
 ```
-Stop a container:
+![image](https://github.com/user-attachments/assets/3ad2035b-fe9a-4331-8e08-55ab6c8801da)Stop a container:
 ```
-
-
 docker stop <container_id>
 ```
-Remove a container:
+![image](https://github.com/user-attachments/assets/2ab93ab6-ace8-4e92-aa2e-097a727c9fbe)Remove a container:
 
 docker rm <container_id>
 List images:
@@ -159,11 +164,11 @@ List images:
 ```
 docker images
 ```
-Remove an image:
+![image](https://github.com/user-attachments/assets/5a219d23-db43-4e1a-800f-82cb7ada01dd)Remove an image:
 ```
 docker rmi <image_id>
 ```
-Accessing a Running Container
+![image](https://github.com/user-attachments/assets/b31fbe56-7ba0-420e-9be9-5252d0244cd5)Accessing a Running Container
 To access a shell inside a running container:
 
 ```
