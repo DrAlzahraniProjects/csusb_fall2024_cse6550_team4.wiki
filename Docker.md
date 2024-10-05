@@ -141,11 +141,13 @@ docker run -d -p 5004:5004 team4-app
 
 -d runs the container in detached mode (in the background).
 
--p 5004:5004 maps port 5004 of your local machine to port 5004 inside the container, making the application accessible via http://localhost:5004.
+-p 5004:5004 maps port 5004 of your local machine to port 5004 inside the container, 
 
 Can confirm the docker container running in docker app
 
 ![image](https://github.com/user-attachments/assets/5331a763-317c-44ed-a50e-b0e485ec7fbe)
+
+making the application accessible via http://localhost:5004.
 
 
 ![image](https://github.com/user-attachments/assets/acb28ccf-b9db-40e0-9fe1-e5e64d82ff42)
