@@ -146,12 +146,17 @@ ZAP works as a "man-in-the-middle" proxy. You'll need to configure your browser 
    * Set HTTP proxy to **127.0.0.1** and the port to **8080**.
    * Make sure to apply the settings.
 
+![image](https://github.com/user-attachments/assets/16e64b40-fe95-4ec3-9cfc-9443391edb9e)
+
 ****4. Install ZAP Root CA Certificate in Your Browser****
 
 Since ZAP intercepts HTTPS traffic, it acts as a certificate authority (CA). You need to install ZAP's root certificate in your browser to avoid HTTPS warnings.
 
 * In ZAP, navigate to _Tools > Options > Dynamic SSL Certificates_.
 * Click **Save **to download the certificate.
+
+![image](https://github.com/user-attachments/assets/c7479676-e3ea-4ad5-80d8-b8ec100de8b0)
+
 * Open your browser, and import the downloaded certificate as a trusted root certificate.
 
 **5. Spider the Application**
