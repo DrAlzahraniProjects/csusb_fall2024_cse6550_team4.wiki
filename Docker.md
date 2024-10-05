@@ -107,15 +107,14 @@ CMD ["python", "app.py"]
 Building and Running Containers
 Build the image:
 ```
-
 docker build -t team4-app .
 ```
-Run the container:
+![image](https://github.com/user-attachments/assets/6f1c24cd-7a8f-46c5-8b8a-7e7f7ac44448)Run the container:
 ```
 
 docker run -d -p 80:80 my-python-app
 ```
-Docker Compose
+![image](https://github.com/user-attachments/assets/e2dd84b9-b4a9-4a60-98b4-9a9d26c2787b)Docker Compose
 For multi-container setups, use Docker Compose.
 
 Sample docker-compose.yml:
