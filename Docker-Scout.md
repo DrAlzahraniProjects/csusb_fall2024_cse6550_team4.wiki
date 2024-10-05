@@ -18,6 +18,32 @@ docker-scout --version
 ```
 - You should see the Docker Scout version number, which means it’s installed correctly
 
+### Install Docker Scout Manually
+
+1. **Download the `docker-scout` binary** corresponding to your platform from the latest or other releases.
+
+2. **Uncompress it**:
+   - Rename to `docker-scout` on Linux and macOS.
+   - Rename to `docker-scout.exe` on Windows.
+
+3. **Copy the binary** to the scout directory:
+   - On Windows:
+     ```bash
+     %USERPROFILE%\.docker\scout
+     ```
+4. Add the scout directory to your .docker/config.json as a plugin directory
+- `%USERPROFILE%\.docker\config.json` on Windows
+- Add the cliPluginsExtraDirs property to the config.json file
+```bash
+{
+	...
+	"cliPluginsExtraDirs": [
+		"<full path to the .docker/scout folder>"
+	],
+	...
+}
+```
+
 
 # Configuration
 Before configuring Docker Scout, ensure you have the following
