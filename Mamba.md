@@ -24,6 +24,51 @@ For Windows users, you can download the executable from the Mamba releases page:
 FROM https://github.com/mamba-org/mamba/releases
 ```
 
+Download the Mambaforge installer for Windows from the [official Miniforge GitHub repository](https://github.com/conda-forge/miniforge#mambaforge).
+
+mambaforge-github-readme-download-windows-installer
+
+Run the installer executable.
+
+You might get a popup from Microsoft Defender SmartScreen like the one below, saying it prevented an unrecognized app from starting. If so, click More info.
+
+microsoft-defender-smartscreen-popup-click-more-info
+
+Then click the “Run anyway” button.
+
+microsoft-defender-smartscreen-popup-click-run-anyway
+
+Follow the on-screen instructions in the setup window.
+
+Click the Next > button in the setup window.
+
+mambaforge-windows-installer-window-page-1
+
+Click the I Agree button to accept the license agreement.
+
+mambaforge-windows-installer-window-page-2
+
+Select Just Me for the installation type and click the Next > button.
+
+mambaforge-windows-installer-window-page-3
+
+Stick with the default install location and click the Next > button.
+
+mambaforge-windows-installer-window-page-4
+
+Check the box to clear the package cache upon completion under installation options and click the Install button to start the installation process.
+
+mambaforge-windows-installer-window-page-5
+
+Wait for the installation process to complete, then click the Next > button.
+
+mambaforge-windows-installer-window-installation-complete
+
+Finally, click the Finish button to close the setup window.
+
+mambaforge-windows-installer-window-finish-setup
+
+
 2. Add to PATH:
    After installation, ensure that the directory containing the Mamba executable is added to your system's PATH environment variable. This allows you to run Mamba commands directly from the terminal.
 
