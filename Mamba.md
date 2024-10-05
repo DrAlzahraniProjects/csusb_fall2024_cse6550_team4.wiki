@@ -80,7 +80,7 @@ Finally, click the Finish button to close the setup window.
 2. Add to PATH:
    After installation, ensure that the directory containing the Mamba executable is added to your system's PATH environment variable. This allows you to run Mamba commands directly from the terminal.
 
-- #####Access the Miniforge Prompt
+- ##### Access the Miniforge Prompt
 On Windows, we use Mamba through the Miniforge Prompt. It is a dedicated command-line interface for interacting with conda environments.
 
 Type “Miniforge Prompt” into the Windows search bar and click Open.
