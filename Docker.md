@@ -45,7 +45,6 @@ Download Docker Desktop from Docker Hub.
 Follow the installer’s instructions.
 Verify Installation:
 ```
-
 docker --version
 ```
 ## Configuration
@@ -65,20 +64,16 @@ Example:
 ```
 Restart Docker:
 ```
-
 sudo systemctl restart docker
 ```
 Network Configuration:
 By default, Docker uses a bridge network. You can also configure a custom network.
 Create a custom network:
 ```
-
 docker network create my_network
 ```
 Use the custom network in containers:
 ```
-
-
 docker run --network my_network my_container
 ```
 ## Implementation
@@ -112,14 +107,16 @@ docker build -t team4-app .
 ![image](https://github.com/user-attachments/assets/6f1c24cd-7a8f-46c5-8b8a-7e7f7ac44448)Run the container:
 ```
 
-docker run -d -p 80:80 my-python-app
+docker run -d -p 5004:5004 team4-app
 ```
 ![image](https://github.com/user-attachments/assets/e2dd84b9-b4a9-4a60-98b4-9a9d26c2787b)
 
 Can confirm the docker container running in docker app
 
 ![image](https://github.com/user-attachments/assets/5331a763-317c-44ed-a50e-b0e485ec7fbe)
-App can be directly opened in browser through "https//localhost:5004"
+
+App can be directly opened in browser through http://localhost:5004
+
 ![image](https://github.com/user-attachments/assets/acb28ccf-b9db-40e0-9fe1-e5e64d82ff42)
 
 Docker Compose
@@ -127,6 +124,7 @@ Docker Compose
 For multi-container setups, use Docker Compose.
 
 Sample docker-compose.yml:
+
 ```bash
 version: '3'
 services:
@@ -143,7 +141,6 @@ services:
 ```
 Run it with:
 ```
-
 docker-compose up
 ```
 ## Usage
