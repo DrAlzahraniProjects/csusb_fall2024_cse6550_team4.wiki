@@ -126,6 +126,7 @@ zaproxy
 **2. Launching ZAP**
 * Start ZAP from your system menu or command line.
 * When ZAP starts for the first time, it will ask whether you want to persist the session. You can either select a database file or continue without persistence.
+![image](https://github.com/user-attachments/assets/2818be01-266d-4431-b4ab-84211c8b6a93)
 * ZAP will also ask if you want to start in **Safe Mode,** ****Protected Mode,**** or **Standard Mode**. For beginners, it's recommended to use **Standard Mode**.
 
 **3. Set Up ZAP as a Proxy**
@@ -135,7 +136,12 @@ ZAP works as a "man-in-the-middle" proxy. You'll need to configure your browser 
 * Open ZAP.
 * Navigate to _Tools > Options > Local Proxy_.
 
+![image](https://github.com/user-attachments/assets/595aaf7c-3663-4198-b99b-fa60dc064ad0)
+
 * Take note of the proxy address (**usually 127.0.0.1**) and port (**default is 8080**).
+
+![image](https://github.com/user-attachments/assets/84fe50f4-512f-40c6-9e43-8fb87b64c2cb)
+
 * Open your web browser settings, and configure the proxy settings:
    * Set HTTP proxy to **127.0.0.1** and the port to **8080**.
    * Make sure to apply the settings.
