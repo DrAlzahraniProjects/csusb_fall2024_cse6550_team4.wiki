@@ -144,9 +144,10 @@ Can confirm the docker container running in docker app
 
 ![image](https://github.com/user-attachments/assets/acb28ccf-b9db-40e0-9fe1-e5e64d82ff42)
 
-Docker Compose
+Docker Compose for Multi-Container Applications:
 
-For multi-container setups, use Docker Compose.
+Docker Compose allows you to run multi-container applications using a single configuration file. For example, if you have a web server and a Redis cache, you can manage both with Docker Compose.
+
 
 Sample docker-compose.yml:
 
@@ -156,7 +157,7 @@ services:
   web:
     build: .
     ports:
-      - "5000:5000"
+      - "5004:5004"
     volumes:
       - .:/code
     depends_on:
@@ -197,14 +198,18 @@ To access a shell inside a running container:
 ```
 docker exec -it <container_id> /bin/bash
 ```
-![image](https://github.com/user-attachments/assets/4b60b38e-4d89-47de-944e-e099eb0fb3e3)Logging
+![image](https://github.com/user-attachments/assets/4b60b38e-4d89-47de-944e-e099eb0fb3e3)
+This opens an interactive terminal session inside the container, allowing you to run commands and explore the environment.
+
+
 View logs of a running container:
 
 ```
 docker logs <container_id>
 ```
 Logs can also seen in docker app
-![image](https://github.com/user-attachments/assets/f69cb135-848a-4cc4-a50c-05715cd81f64)## Troubleshooting
+![image](https://github.com/user-attachments/assets/f69cb135-848a-4cc4-a50c-05715cd81f64)
+## Troubleshooting
 Common Issues:
 Docker Daemon Not Starting:
 
