@@ -21,12 +21,12 @@ FROM curl -L https://github.com/mamba-org/mamba/releases/download/0.25.0/microma
 
 For Windows users, you can download the executable from the Mamba releases page:
 ```bash
-FROM https://github.com/mamba-org/mamba/releases
+FROM https://github.com/conda-forge/miniforge#mambaforge
 ```
 
 Download the Mambaforge installer for Windows from the [official Miniforge GitHub repository](https://github.com/conda-forge/miniforge#mambaforge).
 
-mambaforge-github-readme-download-windows-installer
+![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mambaforge-github-readme-download-windows-installer.png)
 
 Run the installer executable.
 
