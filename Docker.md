@@ -154,9 +154,10 @@ docker ps
 docker stop <container_id>
 ```
 ![image](https://github.com/user-attachments/assets/2ab93ab6-ace8-4e92-aa2e-097a727c9fbe)Remove a container:
-
+```
 docker rm <container_id>
-List images:
+```
+![image](https://github.com/user-attachments/assets/c38e1dc0-2de7-47c9-9456-ced3d24993f3)List images:
 
 ```
 docker images
@@ -171,13 +172,14 @@ To access a shell inside a running container:
 ```
 docker exec -it <container_id> /bin/bash
 ```
-Logging
+![image](https://github.com/user-attachments/assets/4b60b38e-4d89-47de-944e-e099eb0fb3e3)Logging
 View logs of a running container:
 
 ```
 docker logs <container_id>
 ```
-## Troubleshooting
+Logs can also seen in docker app
+![image](https://github.com/user-attachments/assets/f69cb135-848a-4cc4-a50c-05715cd81f64)## Troubleshooting
 Common Issues:
 Docker Daemon Not Starting:
 
@@ -206,6 +208,8 @@ Inspect the container for issues:
 ```
 docker inspect <container_id>
 ```
+Or one can check in docker desktop as well
+![image](https://github.com/user-attachments/assets/d1813738-dc44-4805-aaed-61f42ffda8e6)
 Network Issues:
 
 If containers are unable to communicate, ensure they are on the same network:
