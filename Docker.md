@@ -10,207 +10,212 @@
 
 ## Installation
 
-### Base Image
+### Prerequisites
+- **OS Requirements**: Docker supports macOS, Linux, and Windows.
+- **System Requirements**:
+  - Minimum 4 GB RAM
+  - CPU: 64-bit processor
 
-We start by using **Miniconda3** as the base image, avoiding the need to install Conda manually.
+### Steps for Installation
 
+#### macOS:
+- Download Docker Desktop from [Docker Hub](https://hub.docker.com/editions/community/docker-ce-desktop-mac).
+- Open the `.dmg` file and drag the Docker icon to the Applications folder.
+- Launch Docker from Applications.
+
+Verify Installation:
 ```bash
-FROM continuumio/miniconda3
+docker --version
 ```
-
-
-
-### Installing System Dependencies
-
-We install **wget** and any required system dependencies for the application.
+Linux:
+Update your package index:
 ```bash
-RUN apt-get update && apt-get install -y wget && apt-get clean
-
+sudo apt-get update
+```
+Install Docker using APT:
+```bash
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+```
+Verify Installation:
+```bash
+docker --version
+```
+Windows:
+Download Docker Desktop from Docker Hub.
+Follow the installer’s instructions.
+Verify Installation:
 ```
 
-  
-
-
-### Updating Conda and Installing Mamba
-
-  
-
-To ensure the latest Conda version is used, we update Conda and install Mamba through Conda.
-
-```bash  
-
-RUN conda update -n base conda -y
-RUN conda install -c conda-forge mamba -y
+docker --version
 ```
-
 ## Configuration
+macOS and Windows:
+Docker Desktop allows you to configure memory and CPU limits from the Preferences/Settings section.
+Go to Preferences/Settings > Resources to allocate memory, CPU, and disk space as needed.
+Linux:
+Configure Docker daemon by editing the /etc/docker/daemon.json file.
+Example:
 
-  
-
-### Create and Activate a New Python Environment
-
-  
-
-Using Mamba, we create a new environment (`team4_env`) with **Python 3.11** and add it to the system PATH.
-
-  
- ``` bash 
-
-RUN mamba create -n team4_env python=3.11 -y
-ENV PATH="/opt/conda/envs/team4_env/bin:$PATH"
-```
-
-  
-
-To ensure the environment is activated upon running the container:
-
- ```bash 
-
-SHELL ["/bin/bash", "-c"]
-RUN echo "source activate team4_env" >> ~/.bashrc
-```
-
-  
-
-### Install Python Packages
-
-  
-
-We copy the `requirements.txt` file to the container and install all dependencies listed in the file using Mamba.
-
-  
 ```bash
-
-COPY requirements.txt /app/requirements.txt
-RUN source activate team4_env && mamba install --yes --file /app/requirements.txt && mamba clean --all -f -y
+{
+  "log-level": "info",
+  "storage-driver": "overlay2",
+  "data-root": "/mnt/docker-data"
+}
+```
+Restart Docker:
 ```
 
-  
-
-### Install Jupyter and Configure Kernel
-
-  
-
-Jupyter Notebook and a corresponding kernel for the new environment are installed and set up.
-
-  
- ```bash
-
-RUN source activate team4_env && mamba install -c conda-forge jupyter ipykernel -y
-RUN /opt/conda/envs/team4_env/bin/python -m ipykernel install --name team4_env --display-name "Python (team4_env)"
+sudo systemctl restart docker
+```
+Network Configuration:
+By default, Docker uses a bridge network. You can also configure a custom network.
+Create a custom network:
 ```
 
-  
+docker network create my_network
+```
+Use the custom network in containers:
+```
 
-----------
 
-  
-
+docker run --network my_network my_container
+```
 ## Implementation
+Creating a Dockerfile
+The Dockerfile defines how your application runs inside a container. Here's an example for a Python application:
+```bash
+# Use an official Python runtime as a base image
+FROM python:3.9-slim
 
-  
+# Set the working directory
+WORKDIR /app
 
-### NGINX Setup
+# Copy the current directory contents into the container
+COPY . .
 
-  
+# Install the dependencies
+RUN pip install --no-cache-dir -r requirements.txt
 
-We install **NGINX** and configure it by copying the `nginx.conf` file into the container.
+# Make port 80 available to the outside world
+EXPOSE 80
 
-  
-  ```bash
-
-RUN apt-get update && apt-get install -y nginx && apt-get clean
-COPY nginx.conf /etc/nginx/nginx.conf
+# Run the application
+CMD ["python", "app.py"]
+```
+Building and Running Containers
+Build the image:
 ```
 
-  
-
-### Exposing Ports
-
-  
-
-We expose the necessary ports for **NGINX**, **Streamlit**, and **Jupyter Notebook**.
-
-  
-  ```bash
-
-EXPOSE 84
-EXPOSE 5004
-EXPOSE 6004
+docker build -t my-python-app .
+```
+Run the container:
 ```
 
-  
+docker run -d -p 80:80 my-python-app
+```
+Docker Compose
+For multi-container setups, use Docker Compose.
 
-----------
+Sample docker-compose.yml:
+```bash
+version: '3'
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/code
+    depends_on:
+      - redis
+  redis:
+    image: "redis:alpine"
+```
+Run it with:
+```
 
-  
-
+docker-compose up
+```
 ## Usage
-
-  
-
-### Running the Application
-
-  
-
-The following commands will run **NGINX**, **Streamlit**, and **Jupyter Notebook** simultaneously:
-
-  
-  ```bash
-
-CMD service nginx start && \
-streamlit run app.py --server.port=5004 & \
-jupyter notebook --ip=0.0.0.0 --port=6004 --no-browser --allow-root
+Basic Commands:
+List running containers:
 ```
 
-  
 
-**NGINX** runs on port 84, **Streamlit** on port 5004, and **Jupyter Notebook** on port 6004. Access each service via the corresponding port.
+docker ps
+```
+Stop a container:
+```
 
-  
 
-----------
+docker stop <container_id>
+```
+Remove a container:
 
-  
+docker rm <container_id>
+List images:
 
+```
+docker images
+```
+Remove an image:
+```
+docker rmi <image_id>
+```
+Accessing a Running Container
+To access a shell inside a running container:
+
+```
+docker exec -it <container_id> /bin/bash
+```
+Logging
+View logs of a running container:
+
+```
+docker logs <container_id>
+```
 ## Troubleshooting
+Common Issues:
+Docker Daemon Not Starting:
 
-  
-
-### NGINX Not Starting
-
-  
-
-Ensure that the NGINX configuration file (`nginx.conf`) is properly set up and correctly copied to the container.
-
-  
-
-Check NGINX logs inside the container:
-
-  ```bash
-  
-
-docker exec -it <container_name> tail -f /var/log/nginx/error.log
+Check if Docker is running:
 ```
-
-  
-
-### Jupyter or Streamlit Not Loading
-
-  
-
-Verify that the correct ports (5004 for Streamlit, 6004 for Jupyter) are exposed and available.
-
-  
-
-Ensure the Python environment is activated by confirming the environment PATH:
-
-  ```bash
-  
-
-docker exec -it <container_name> echo $PATH
+sudo systemctl status docker
 ```
+Start the Docker service:
+```
+sudo systemctl start docker
+```
+Permission Issues:
 
-  
+If you encounter permission issues when running Docker without sudo, add your user to the docker group:
+```
+sudo usermod -aG docker $USER
+```
+Restart your system after running the above command.
+Container Not Starting:
 
-If packages are missing, verify that `requirements.txt` contains all necessary dependencies and was properly installed during the build
+Check the logs for error messages:
+```
+docker logs <container_id>
+```
+Inspect the container for issues:
+```
+docker inspect <container_id>
+```
+Network Issues:
+
+If containers are unable to communicate, ensure they are on the same network:
+```
+docker network ls
+
+docker network inspect <network_name>
+```
+Image Build Failing:
+
+Verify the Dockerfile for syntax errors and ensure all dependencies are correctly specified.
+Build the image with verbose logging for more details:
+```
+docker build --progress=plain -t <image_name> .
+```
