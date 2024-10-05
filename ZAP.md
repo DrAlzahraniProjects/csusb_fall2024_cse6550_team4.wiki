@@ -164,6 +164,8 @@ Since ZAP intercepts HTTPS traffic, it acts as a certificate authority (CA). You
 ZAP's Spider tool is used to discover all available resources on a website.
 
 * In ZAP, type the target URL into the _URL to Attack_ box.
+![image](https://github.com/user-attachments/assets/1f002f5f-7ef4-432a-ab25-5c6b697c4325)
+
 * Click on the **Spider** tab, and start the scan to crawl the website and map out its structure.
 * ZAP will automatically find and list all the links and resources it can access.
 
