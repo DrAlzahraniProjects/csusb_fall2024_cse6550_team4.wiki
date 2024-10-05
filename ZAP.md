@@ -169,6 +169,8 @@ ZAP's Spider tool is used to discover all available resources on a website.
 * Click on the **Spider** tab, and start the scan to crawl the website and map out its structure.
 * ZAP will automatically find and list all the links and resources it can access.
 
+![image](https://github.com/user-attachments/assets/bbd36a61-d559-4431-9477-28b286cadda8)
+
 **6. Active Scanning**
 
 Once the Spider has mapped out the application, you can run an **Active Scan **to find vulnerabilities.
@@ -177,6 +179,7 @@ Once the Spider has mapped out the application, you can run an **Active Scan **t
 
 * Choose _Attack > Active Scan_.
 
+![image](https://github.com/user-attachments/assets/b4fb7624-7d60-4687-9785-a27b17be6b0d)
 * ZAP will now actively probe the site for vulnerabilities like SQL injection, XSS, and more.
 
 **7. Intercepting and Modifying Requests**
