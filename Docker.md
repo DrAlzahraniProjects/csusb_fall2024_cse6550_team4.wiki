@@ -48,10 +48,15 @@ Verify Installation:
 docker --version
 ```
 ## Configuration
+
 macOS and Windows:
+
 Docker Desktop allows you to configure memory and CPU limits from the Preferences/Settings section.
+
 Go to Preferences/Settings > Resources to allocate memory, CPU, and disk space as needed.
+
 Linux:
+
 Configure Docker daemon by editing the /etc/docker/daemon.json file.
 Example:
 
@@ -104,9 +109,14 @@ Build the image:
 ```
 docker build -t team4-app .
 ```
-![image](https://github.com/user-attachments/assets/6f1c24cd-7a8f-46c5-8b8a-7e7f7ac44448)Run the container:
-```
+![image](https://github.com/user-attachments/assets/6f1c24cd-7a8f-46c5-8b8a-7e7f7ac44448)
 
+And if the image successfully built without any errors , it can be seen in images in docker desktop
+
+![image](https://github.com/user-attachments/assets/4aa5c5fc-a4cf-4e16-8288-f8a0a597b740)
+
+Run the container:
+```
 docker run -d -p 5004:5004 team4-app
 ```
 ![image](https://github.com/user-attachments/assets/e2dd84b9-b4a9-4a60-98b4-9a9d26c2787b)
