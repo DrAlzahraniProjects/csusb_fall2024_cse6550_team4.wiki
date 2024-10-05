@@ -104,9 +104,8 @@ docker-scout scan <image-name>
 ![Screenshot 2024-10-04 171412](https://github.com/user-attachments/assets/2baf0b23-d5d3-424d-9988-ade6401a687e)
 ![Screenshot 2024-10-04 171441](https://github.com/user-attachments/assets/a93d2961-7aa8-432f-b0be-f456ae4840f4)
 ![Screenshot 2024-10-04 171456](https://github.com/user-attachments/assets/a634accb-3fe3-41d0-b2c2-2ad90e974448)
-![Screenshot 2024-10-04 171510](https://github.com/user-attachments/assets/3413067a-f426-4fbe-888a-22ff
+![Screenshot 2024-10-04 171510](https://github.com/user-attachments/assets/3413067a-f426-4fbe-888a-22ff0a35a052)
 ![Screenshot 2024-10-04 171530](https://github.com/user-attachments/assets/c6d4e3a0-f07e-402e-afc1-911a44fe2674)
-0a35a052)
 ![Screenshot 2024-10-04 171545](https://github.com/user-attachments/assets/59472f27-5155-4dda-801a-d856a6c2964f)
 ![Screenshot 2024-10-04 171926](https://github.com/user-attachments/assets/0cb3349b-7d1e-4fb6-b3b8-59091d4ca19c)
 ![Screenshot 2024-10-04 171944](https://github.com/user-attachments/assets/5988453b-1bda-4ee0-a491-b752ccd37733)
