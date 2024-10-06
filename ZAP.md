@@ -459,6 +459,14 @@ Troubleshooting issues with Zed Attack Proxy (ZAP) involves understanding common
 
 * Run ZAP with administrator privileges if necessary to ensure full access to network configurations.
 
+**2. verify java version**
+
+* [Java Runtime Environment](https://support.bluelab.com/hc/en-us/articles/360000820255-the-install4j-wizard-could-not-find-a-java-tm-runtime-environment-on-your-system-)
+
+* Note: We use the 32-bit Java Runtime for Windows, since it allows one installer for both 32-bit and 64-bit Windows installations
+
+* check your browser version and install java accordingly
+
 **2. Check Proxy Settings**
 
 * **Proxy not working:** Make sure that ZAP is configured to intercept web traffic properly.
