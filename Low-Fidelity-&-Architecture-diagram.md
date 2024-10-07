@@ -1,3 +1,7 @@
+
+![image](https://github.com/user-attachments/assets/2f8130b5-e01a-4fb3-923a-4a2af0a004bc)
+
+
 ## Introduction
 The Research Paper Chatbot is designed to provide quick and accurate responses to queries related to research papers, leveraging a Retrieval-Augmented Generation (RAG) model. The architecture consists of three main components: Frontend, Backend, and Database. Each component is tailored to fulfill specific roles, ensuring efficient data flow and user interaction.
 
