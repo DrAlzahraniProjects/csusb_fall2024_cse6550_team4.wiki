@@ -1,3 +1,5 @@
+Low Fidelity
+[Figma Link](https://www.figma.com/design/SHEW0g16H1vvBAdICoEVZZ/Untitled?node-id=0-1&t=BTYgHp6qBs9XLFTg-1)
 
 ![image](https://github.com/user-attachments/assets/2f8130b5-e01a-4fb3-923a-4a2af0a004bc)
 
