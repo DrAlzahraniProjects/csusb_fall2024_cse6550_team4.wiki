@@ -1,3 +1,9 @@
-# Contents
 
-1.[Installtion](https://www.figma.com/design/SHEW0g16H1vvBAdICoEVZZ/Untitled?node-id=0-1&t=BTYgHp6qBs9XLFTg-1)
+## Table of Contents
+1. [Installation](#installation)
+2. [Configuration](#configuration)
+3. [Usage](#usage)
+4. [Troubleshooting](#troubleshooting)
+5. [Resources](#resources)
+
+## Installation
