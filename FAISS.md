@@ -1,3 +1,6 @@
 ##Table Contents
 
-1.[Installtion](#installtion)
+1.[Installation](#installation)
+
+
+#Installation
