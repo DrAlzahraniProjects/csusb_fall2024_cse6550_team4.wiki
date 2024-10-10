@@ -1,162 +1,210 @@
+# Software Requirements Specification
+
+---
+
+**Software Requirements Specification for AI Chatbot Project**
+
+**Version 1.0 approved**
+
+**Prepared by:** Bhagavath Jerripothula
+
+**Organization:** California State University San Bernardino
+
+**Date Created:** 10/09/2024
+
+---
+
+## Revision History
+
+| Name      | Date       | Reason for Changes | Version |
+|-----------|------------|--------------------|---------|
+| NA        | NA         | NA                 | 1.0     |
+
+---
+
+# Table of Contents
+
+1. Introduction  
+   1.1 Purpose  
+   1.2 Document Conventions  
+   1.3 Intended Audience and Reading Suggestions  
+   1.4 Product Scope  
+   1.5 References
+
+2. Overall Description  
+   2.1 Product Perspective  
+   2.2 Product Functions  
+   2.3 User Classes and Characteristics  
+   2.4 Operating Environment  
+   2.5 Design and Implementation Constraints  
+   2.6 User Documentation  
+   2.7 Assumptions and Dependencies
+
+3. External Interface Requirements  
+   3.1 User Interfaces  
+   3.2 Hardware Interfaces  
+   3.3 Software Interfaces  
+   3.4 Communications Interfaces
+
+4. System Features  
+   4.1 System Feature 1
+
+5. Other Nonfunctional Requirements  
+   5.1 Performance Requirements  
+   5.2 Safety Requirements  
+   5.3 Security Requirements  
+   5.4 Software Quality Attributes  
+   5.5 Business Rules
+
+6. Other Requirements  
+
+Appendix A: Glossary
+
+Appendix B: Analysis Models
+
+Appendix C: To Be Determined List
+
+---
+
 # 1. Introduction
 
 ## 1.1 Purpose
-The purpose of this Software Requirements Specification (SRS) is to define the functionalities, design constraints, and system requirements for the AI chatbot developed as part of the CSE course project. This chatbot is intended to serve multiple use cases, including Campus IT support, CSE academic advising, SE textbook reference, and SE research paper queries. This document will guide developers, testers, and stakeholders throughout the project's lifecycle.
+This Software Requirements Specification (SRS) outlines the functional and non-functional requirements for the AI Chatbot project. The chatbot is intended to serve multiple use cases, including Campus IT support, CSE academic advising, SE textbook referencing, and SE research paper inquiries. The scope of this SRS covers the development and deployment of the chatbot within the CSE department’s web server environment.
 
-## 1.2 Scope
-This project involves developing a chatbot that answers queries in less than 3 seconds, is based on Docker containers, and integrates with the CSE department’s web server. The chatbot will utilize generative AI technologies such as LangChain and FAISS to process corpus-based responses. Key features include response time analysis, user engagement tracking, and detailed statistics reporting.
+## 1.2 Document Conventions
+- **TBD** is used as a placeholder where details are yet to be determined.
+- Requirements labeled with "REQ" followed by a number (e.g., REQ-1) are mandatory.
+- Priorities are indicated as **High**, **Medium**, or **Low** based on their importance.
 
-## 1.3 Definitions, Acronyms, and Abbreviations
-- **AI**: Artificial Intelligence
-- **RAG**: Retrieval-Augmented Generation
-- **Docker**: A platform for developing, shipping, and running applications inside containers
-- **SRS**: Software Requirements Specification
-- **FAISS**: Facebook AI Similarity Search
+## 1.3 Intended Audience and Reading Suggestions
+This document is intended for the following readers:
+- **Developers**: To understand the system requirements for coding and implementation.
+- **Project Managers**: To track progress and ensure all requirements are met.
+- **Testers**: To validate that the chatbot meets the documented requirements.
+- **Users**: To gain insight into the chatbot's capabilities and intended use cases.
 
-## 1.4 References
-- [IEEE SRS Standards](https://standards.ieee.org/standard/830-1998.html)
-- [GitHub Documentation](https://docs.github.com/en)
+It is recommended to start with the introduction and overall description before diving into the specific functional and non-functional requirements.
+
+## 1.4 Product Scope
+The AI Chatbot will be capable of handling user queries related to campus IT, academic advising, textbooks, and research papers. The chatbot will integrate with Docker, LangChain, FAISS, and be hosted on the CSE department’s web server. The main goal is to provide responses in under 3 seconds with built-in rate limiting and security mechanisms.
+
+## 1.5 References
+- IEEE Standard for Software Requirements Specifications (IEEE 830-1998)
+- [GitHub Documentation](https://docs.github.com/)
 - [Docker Documentation](https://docs.docker.com/)
-- [LangChain Documentation](https://langchain.com/)
-
-## 1.5 Overview
-This document provides a detailed description of the functional and non-functional requirements for the AI chatbot. It covers the system's interaction with external interfaces, design and implementation constraints, and security considerations.
 
 ---
 
 # 2. Overall Description
 
 ## 2.1 Product Perspective
-The AI chatbot is designed as a web-based application deployed in a Docker container and hosted on the CSE department’s server. It will use existing AI technologies, such as LangChain and FAISS, to retrieve information from a pre-defined corpus, and provide real-time responses to user queries. The system must integrate seamlessly with the CSE department’s server environment and maintain high performance with minimal latency.
+The AI Chatbot is a web-based application designed to integrate with the CSE department’s server, developed as part of a course project. It will leverage Docker for containerization and be powered by generative AI tools such as LangChain for retrieval-augmented generation and FAISS for vector search.
 
-## 2.2 Product Features
-The following are the core features of the chatbot:
-- **Query Response**: Provide responses within 3 seconds.
-- **Corpus Retrieval**: Answers are generated based on predefined datasets such as IT support documentation, CSE advising resources, textbooks, and research papers.
-- **User Feedback**: Users can provide feedback by rating answers as correct or incorrect.
-- **Statistics Reporting**: The chatbot will generate reports tracking the number of queries, response times, correct/incorrect answers, and user satisfaction.
-
+## 2.2 Product Functions
+- **Query Processing**: The chatbot will process user queries based on its predefined corpus.
+- **User Feedback**: Users will rate the responses as correct or incorrect.
+- **Statistics Reporting**: The system will track user interactions, response times, and engagement metrics.
+  
 ## 2.3 User Classes and Characteristics
-- **Students**: Querying for IT support or academic advising.
-- **Faculty**: Using the chatbot for academic advising or research-related inquiries.
-- **Researchers**: Accessing research paper-related information.
+- **Students**: Querying for IT support and academic advice.
+- **Faculty**: Accessing research papers or advising students.
+- **Researchers**: Searching for relevant research materials.
 
 ## 2.4 Operating Environment
-The chatbot will run in a Docker container and be accessible via the CSE department’s web server. It will operate on the following platforms:
-- **Linux**
-- **MacOS**
-- **Windows 11**
+- Dockerized container running on the CSE department server.
+- Supports Linux, MacOS, and Windows 11.
 
 ## 2.5 Design and Implementation Constraints
-- **Performance**: All queries must be processed within 3 seconds.
-- **Dockerized Environment**: The application must be containerized using Docker for deployment.
-- **Security**: The chatbot must include protections against denial-of-service (DoS) attacks, such as rate-limiting users to 10 queries per minute.
+- Response time must be under 3 seconds.
+- Docker containers must run seamlessly on all required platforms.
+- Security protocols, including rate limiting and vulnerability testing, must be implemented.
 
-## 2.6 Assumptions and Dependencies
-- Users have access to a stable internet connection.
-- Docker is fully configured on the CSE department's server for deployment.
-- The chatbot’s corpus is regularly updated to ensure accurate and relevant responses.
+## 2.6 User Documentation
+The system will include:
+- Online help files.
+- User guides for interacting with the chatbot.
 
----
-
-# 3. Specific Requirements
-
-## 3.1 External Interface Requirements
-
-### 3.1.1 User Interfaces
-- The user interface must be simple and intuitive, modeled after ChatGPT.
-- Feedback icons will allow users to mark responses as correct or incorrect.
-- The chatbot must provide clear, readable text and highlight citations where necessary.
-
-### 3.1.2 Hardware Interfaces
-- The application will run on the CSE department’s server using Docker. It must be capable of handling concurrent users across different platforms (Linux, MacOS, Windows).
-
-### 3.1.3 Software Interfaces
-- The chatbot will integrate with external libraries and APIs such as LangChain for query retrieval and FAISS for vector-based searches.
-- The application must interface with GitHub for version control, project management, and deployment automation.
-
-### 3.1.4 Communications Interfaces
-- The system will use HTTP/HTTPS protocols for communication between the client and the server.
-- The chatbot will operate on ports `5001-5004` as defined by the respective teams (e.g., `team1-app: 0.0.0.0:5001/tcp`).
-
-## 3.2 Functional Requirements
-
-### 3.2.1 Query Processing
-- The chatbot will accept user queries and return responses based on its corpus in less than 3 seconds.
-- The chatbot must use retrieval-augmented generation (RAG) techniques to enhance the quality and relevance of responses.
-
-### 3.2.2 User Feedback System
-- Users will be able to rate responses using "correct" and "incorrect" icons.
-- User feedback will be stored in a log file or database and analyzed to improve chatbot accuracy over time.
-
-### 3.2.3 Statistics Reporting
-- The chatbot will generate the following statistics:
-  - Number of questions asked.
-  - Number of correct and incorrect answers.
-  - Average response time per query.
-  - Common keywords or topics queried.
-  - User satisfaction ratings.
-  - Daily and overall user engagement metrics.
-
-### 3.2.4 Rate Limiting
-- The chatbot will implement rate-limiting: no more than 10 questions per user per minute. If exceeded, the system will return an error message prompting the user to wait 3 minutes before trying again.
+## 2.7 Assumptions and Dependencies
+- Docker must be installed on the CSE department server.
+- Users must have a stable internet connection to interact with the chatbot.
 
 ---
 
-# 4. Performance Requirements
-- All responses must be provided within a maximum of 3 seconds.
-- The system should support at least 100 concurrent users.
-- The uptime requirement for the system is 99.9%.
+# 3. External Interface Requirements
+
+## 3.1 User Interfaces
+- Simple, intuitive interface similar to ChatGPT.
+- Feedback icons for user rating.
+
+## 3.2 Hardware Interfaces
+- The chatbot will interact with server hardware through Docker containers.
+
+## 3.3 Software Interfaces
+- Interfaces with LangChain for AI processing.
+- Integration with FAISS for vector-based search.
+
+## 3.4 Communications Interfaces
+- HTTP/HTTPS for communication.
+- Supports ports `5001-5004` for different team containers.
 
 ---
 
-# 5. Logical Database Requirements
-- If a database is required, it will store:
-  - User queries and responses.
-  - Feedback ratings (correct/incorrect).
-  - Statistics such as engagement, response times, and satisfaction metrics.
+# 4. System Features
 
-For now, the chatbot is designed to handle real-time queries without persistent database storage, relying on in-memory data structures for rapid access and response.
+## 4.1 System Feature 1: Query Processing
 
----
+### 4.1.1 Description and Priority
+This feature allows users to query the chatbot on topics such as IT support, academic advising, textbooks, and research papers. The priority is **High**.
 
-# 6. Design Constraints
+### 4.1.2 Stimulus/Response Sequences
+- **Stimulus**: User submits a query.
+- **Response**: Chatbot responds with relevant information from its corpus within 3 seconds.
 
-## 6.1 Standards Compliance
-- The chatbot must adhere to IEEE SRS standards and guidelines for software documentation.
-- Docker and GitHub standards must be followed for containerization and project management.
-
-## 6.2 Security
-- The system must include protections against potential DoS attacks by limiting the rate of user queries.
-- Vulnerability testing must be conducted using Burp Suite and ZAP, with all identified issues addressed in the Docker image.
+### 4.1.3 Functional Requirements
+- **REQ-1**: The chatbot must process queries and respond within 3 seconds.
+- **REQ-2**: The chatbot must provide feedback options (correct/incorrect) for user responses.
 
 ---
 
-# 7. Other Non-Functional Requirements
+# 5. Other Nonfunctional Requirements
 
-## 7.1 Reliability
-- The system must provide reliable and consistent responses within the performance limits.
+## 5.1 Performance Requirements
+- **REQ-3**: The chatbot must support at least 100 concurrent users.
+- **REQ-4**: Response time must not exceed 3 seconds.
 
-## 7.2 Maintainability
-- The project’s codebase, documentation, and all other artifacts must be stored in GitHub for easy version control and collaborative work.
-- The project must use GitHub features such as Issues, Pull Requests, and Actions for continuous integration and tracking.
+## 5.2 Safety Requirements
+No specific safety requirements.
 
-## 7.3 Portability
-- The chatbot must be deployable on Linux, MacOS, and Windows environments without requiring modifications to the code.
+## 5.3 Security Requirements
+- **REQ-5**: Rate limiting to 10 queries per minute.
+- **REQ-6**: Integration with Burp Suite and ZAP for vulnerability testing.
 
-## 7.4 Usability
-- The user interface must be simple and familiar, resembling the ChatGPT interaction model to minimize the learning curve for users.
+## 5.4 Software Quality Attributes
+- **Availability**: 99.9% uptime is required.
+- **Maintainability**: All code and documentation must be hosted on GitHub.
+
+## 5.5 Business Rules
+N/A
 
 ---
 
-# 8. Appendices
+# 6. Other Requirements
+No additional requirements at this time.
 
-## 8.1 Assumptions and Dependencies
-- Docker must be configured on the target server.
-- The chatbot’s corpus data must be relevant and updated regularly.
-- Users are expected to have access to a stable internet connection.
+---
 
-## 8.2 Glossary
+# Appendix A: Glossary
 - **AI**: Artificial Intelligence
 - **RAG**: Retrieval-Augmented Generation
-- **Docker**: A containerization platform for applications
+- **Docker**: A platform for developing, shipping, and running applications in containers.
+
+---
+
+# Appendix B: Analysis Models
+Analysis models such as Data Flow Diagrams (DFD) or Entity-Relationship Diagrams (ERD) will be provided in separate documentation.
+
+---
+
+# Appendix C: To Be Determined List
+- Exact corpus sources for each chatbot (TBD).
+- Final design of user interface (TBD).
