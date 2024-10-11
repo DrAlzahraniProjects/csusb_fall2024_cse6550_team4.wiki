@@ -3,15 +3,11 @@ NeMo Curator is part of NVIDIA’s NeMo framework designed for managing and depl
 
 # Table of Contents
 
-[Installation](#installation)
-
-[Configuration](#configuration)
-
-[Implementation](#implementation)
-
-[Usage](#usage)
-
-[Troubleshooting](#troubleshooting)
+1. [Installation](#installation)
+2. [Configuration](#configuration)
+3. [Implementation](#implementation)
+4. [Usage](#usage)
+5. [Troubleshooting](#troubleshooting)
 ## Installation
 Step 1: 
 Base Image
