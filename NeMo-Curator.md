@@ -23,6 +23,8 @@ System dependencies like wget are installed for convenience:
 ```
 RUN apt-get update && apt-get install -y wget && apt-get clean
 ```
+![image](https://github.com/user-attachments/assets/32efbe5a-44e5-4cfe-af38-5b88b28a4aa1)
+
 Step 3: 
 Set up Conda Environment
 Conda is updated and configured to work with Mamba for faster package management, and a new environment team4_env is created with Python 3.11:
@@ -32,17 +34,22 @@ RUN conda config --add channels defaults && conda config --add channels conda-fo
 RUN conda install -c conda-forge mamba -y
 RUN mamba create -n team4_env python=3.11 -y
 ```
+![image](https://github.com/user-attachments/assets/3243bacf-4d29-439a-aa04-92a3e29b9efd)
+
 Step 4:
 Install NeMo
 Install NeMo in the created Conda environment:
 ```
 RUN source activate team4_env && mamba install --yes nemo_toolkit[all] && mamba clean --all -f -y
 ```
+![image](https://github.com/user-attachments/assets/0ed68c75-f853-48f1-8495-51e2c16da374)
 You can also install other necessary packages from requirements.txt:
 ```
 COPY requirements.txt /app/requirements.txt
 RUN source activate team4_env && mamba install --yes --file /app/requirements.txt
 ```
+![image](https://github.com/user-attachments/assets/12ce6a51-07a0-4a60-bb96-f225d4d0ff26)
+
 ## Configuration
 Step 1:
 Environment Variables
