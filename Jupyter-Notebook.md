@@ -4,7 +4,6 @@
 3.[Implementation](#implementation)<br/>
 4.[Usage](#usage)<br/>
 5.[Troubleshooting](#troubleshooting)<br/>
-6.[Additional Resources](#additional-resources)<br/>
 ## Installation
 This section covers installing Jupyter Notebook and setting up your environment.
 
@@ -113,7 +112,3 @@ jupyter notebook --generate-config --overwrite
 ## 3. Accessing the Logs for Debugging
 Check the terminal for error logs. Logs will provide detailed information on what might be going wrong.
 
-## Additional Resources
-Jupyter Documentation
-[Python Virtual Environments](https://docs.python.org/3/tutorial/venv.html)
-[Troubleshooting Jupyter Notebook](https://jupyter-notebook.readthedocs.io/en/stable/troubleshooting.html)
