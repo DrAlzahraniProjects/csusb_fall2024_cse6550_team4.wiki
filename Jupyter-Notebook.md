@@ -31,20 +31,13 @@ jupyter notebook --generate-config
 
 This command will create a configuration file (jupyter_notebook_config.py) in your home directory (~/.jupyter/).
 
-## 2. Customizing Configuration Options
-To configure your environment, open the configuration file and modify settings such as the default working directory, IP, or port:
-
-For changing the default working directory:
-
-```python
-c.NotebookApp.notebook_dir = '/path/to/your/notebooks'
-```
-
 To set a password and secure your Jupyter Notebook:
 
 ```bash
 jupyter notebook password
 ```
+<img width="391" alt="password" src="https://github.com/user-attachments/assets/f47e6a49-3e50-40a6-aa05-9a9638864982">
+
 ## Implementation
 This section covers implementing the Jupyter Notebook to run your project files.
 
