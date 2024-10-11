@@ -117,4 +117,6 @@ To debug any issues with the model loading or inference, inspect the container l
 ```
 docker logs <container_name>
 ```
+![image](https://github.com/user-attachments/assets/2927eefe-d341-4b68-87b6-6b6292cae130)
+
 If the model doesn't load or transcriptions fail, check if the paths for the audio files exist and are accessible.
