@@ -50,8 +50,9 @@ jupyter notebook
 ```
 <img width="716" alt="implementation" src="https://github.com/user-attachments/assets/ff0464ee-b9bf-49a2-9dbf-4483a5e2ce96">
 
+Jupyter will start in your default web browser, displaying the Jupyter Notebook dashboard
+<img width="934" alt="image" src="https://github.com/user-attachments/assets/045d33ba-771c-4362-a4d1-c32f2601e021">
 
-Jupyter will start in your default web browser, displaying the Jupyter Notebook dashboard.
 ## 2. Running the Notebook
 To run the notebook, open any ```.ipynb file``` and execute the cells sequentially by pressing Shift + Enter or clicking the Run button. Examine the outputs and modify the code if necessary.
 
