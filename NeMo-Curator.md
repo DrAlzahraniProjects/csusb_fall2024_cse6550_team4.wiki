@@ -15,6 +15,8 @@ We use Miniconda3 as the base image for managing Python environments:
 ```
 FROM continuumio/miniconda3
 ```
+![image](https://github.com/user-attachments/assets/17bc9b25-c94b-425f-955e-b752a5cefc98)
+
 Step 2: 
 Install System Dependencies
 System dependencies like wget are installed for convenience:
