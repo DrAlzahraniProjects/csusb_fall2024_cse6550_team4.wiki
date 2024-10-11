@@ -32,8 +32,6 @@ source paperbot_env/bin/activate
 Use the following command to install Jupyter Notebook:
 
 To install Jupyter, you can run the following command in your terminal: ```pip install jupyter```.
-## 4. Install Project Dependencies
-If your project has a ```requirements.txt``` file, install the required dependencies:
 
 To install the required packages, run the following command in bash: ```pip install -r requirements.txt```
 ## Configuration
