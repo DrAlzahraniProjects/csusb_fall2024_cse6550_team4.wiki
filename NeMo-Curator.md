@@ -105,6 +105,8 @@ Check if NeMo is correctly installed and the environment is set up properly. You
 docker exec -it <container_name> /bin/bash
 python -c "import nemo"
 ```
+![image](https://github.com/user-attachments/assets/398a67b6-b59c-49d2-b830-14136dc7b279)
+
 Step 2: 
 Configuration Problems
 Ensure that the configuration file (curator_config.yaml) is correctly formatted and paths like NEMO_DATA_PATH are valid.
