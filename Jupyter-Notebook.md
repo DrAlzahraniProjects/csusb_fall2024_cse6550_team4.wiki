@@ -18,11 +18,6 @@ Use the following command to install Jupyter Notebook:
 To install Jupyter, you can run the following command in your terminal: ```pip install jupyter```.
 <img width="963" alt="jupyter install" src="https://github.com/user-attachments/assets/1a268e2a-9265-428c-9046-3e0a4988e472">
 
-
-
-
-
-To install the required packages, run the following command in bash: ```pip install -r requirements.txt```
 ## Configuration
 After installing Jupyter Notebook, configure it for your project needs.
 
