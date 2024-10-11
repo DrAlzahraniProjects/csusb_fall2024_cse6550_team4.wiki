@@ -41,11 +41,7 @@ jupyter notebook password
 ## Implementation
 This section covers implementing the Jupyter Notebook to run your project files.
 
-## 1. To open a Jupyter Notebook, navigate to the directory containing your notebooks:
-
-```bash
-cd /path/to/your/notebooks
-```
+## 1.open a Jupyter Notebook, and navigate to the directory containing your notebooks:
 
 Then, execute the following command:
 
