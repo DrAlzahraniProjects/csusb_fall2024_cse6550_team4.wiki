@@ -58,12 +58,16 @@ Define environment variables to specify the data path and the configuration file
 ENV NEMO_DATA_PATH=/data
 ENV CURATOR_CONFIG=/app/curator_config.yaml
 ```
+![image](https://github.com/user-attachments/assets/914976db-0db8-4663-8d54-b85f8f6bc0d2)
+
 Step 2: 
 Configuration File
 Create and copy the NeMo Curator configuration file (curator_config.yaml) into the container:
 ```
 COPY curator_config.yaml /app/curator_config.yaml
 ```
+![image](https://github.com/user-attachments/assets/0705cb79-72c7-4dfd-ad01-36ba0dbe1ca0)
+
 Example configuration file (curator_config.yaml):
 ```
 model:
@@ -72,6 +76,8 @@ model:
   data:
     path: "/data/audio_files"
 ```
+![image](https://github.com/user-attachments/assets/45a1e3a7-b038-4b11-b6f9-45dc0201fca1)
+
 ## Implementation
 Step 1: 
 Running NeMo Curator
