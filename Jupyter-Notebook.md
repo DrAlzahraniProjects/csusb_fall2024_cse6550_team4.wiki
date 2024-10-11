@@ -12,23 +12,8 @@ This section covers installing Jupyter Notebook and setting up your environment.
 Before installing Jupyter Notebook, ensure you have the following installed:
 
 Python 3.6 or later is required, along with pip, the Python package manager.
-## 2. Setting Up a Virtual Environment 
-Setting up a virtual environment is recommended to avoid conflicts between dependencies.
 
-For Windows:
-
-```bash
-python -m venv paperbot_env
-paperbot_env\Scripts\activate
-```
-
-For macOS/Linux:
-
-```bash
-python3 -m venv paperbot_env
-source paperbot_env/bin/activate
-```
-## 3. Install Jupyter Notebook
+## 2. Install Jupyter Notebook
 Use the following command to install Jupyter Notebook:
 
 To install Jupyter, you can run the following command in your terminal: ```pip install jupyter```.
