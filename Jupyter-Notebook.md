@@ -16,7 +16,9 @@ Python 3.6 or later is required, along with pip, the Python package manager.
 Use the following command to install Jupyter Notebook:
 
 To install Jupyter, you can run the following command in your terminal: ```pip install jupyter```.
-<img width="956" alt="image" src="https://github.com/user-attachments/assets/89fdb0a9-33d6-454e-8aca-fbd68d8d41e3">
+<img width="963" alt="jupyter install" src="https://github.com/user-attachments/assets/1a268e2a-9265-428c-9046-3e0a4988e472">
+
+
 
 
 
