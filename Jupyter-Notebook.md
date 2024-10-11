@@ -27,6 +27,8 @@ To customize Jupyter Notebook settings, you can generate a configuration file us
 ```bash
 jupyter notebook --generate-config
 ```
+<img width="649" alt="config" src="https://github.com/user-attachments/assets/392536cd-e01a-4283-a3d9-a84f7ba8302d">
+
 This command will create a configuration file (jupyter_notebook_config.py) in your home directory (~/.jupyter/).
 
 ## 2. Customizing Configuration Options
