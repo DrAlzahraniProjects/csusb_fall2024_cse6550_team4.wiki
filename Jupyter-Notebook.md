@@ -48,6 +48,8 @@ Then, execute the following command:
 ```bash
 jupyter notebook
 ```
+<img width="716" alt="implementation" src="https://github.com/user-attachments/assets/ff0464ee-b9bf-49a2-9dbf-4483a5e2ce96">
+
 
 Jupyter will start in your default web browser, displaying the Jupyter Notebook dashboard.
 ## 2. Running the Notebook
