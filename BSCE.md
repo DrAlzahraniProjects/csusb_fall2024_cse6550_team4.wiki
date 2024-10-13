@@ -19,6 +19,26 @@ To install Burp Suite Community Edition, follow these steps:
 ### Installation Steps
 
 #### For Windows:
+Downloading and Setting Up Burp Suite on Windows
+Go to the Burp Suite website and download the installer from[ here](https://portswigger.net/burp/releases).
+Run the installer and follow the prompts to complete the installation process, select “new temporary project”, followed by “use burp defaults”
+Click on Start Burp
+
+Create temporary project on Burp Suite Community edition
+
+
+Configuring Burp Suite
+Set up the Proxy: In order to intercept traffic, you need to configure the proxy settings in Burp Suite.
+Go to the “Proxy” tab, then click on the sub-tab “Options/Proxy Setting”
+
+2. You should see an entry in the table with a ticked Checkbox in the Running column, and “127.0.0.1:8080” showing in the Interface column.
+
+
+By default Burp Suite runs on port 8080
+3. You can modify this setting for it to listen to other ports by just clicking on the “Edit”, button and changing the port number of the listener to a different number.
+
+
+4. Go to the Proxy > Intercept tab and Click the Intercept is off button, so it toggles to Intercept is on. This toggle allows you to intercept any request or response, and modify it before forwarding it.
 
 1. Download the installer.
 2. Run the installer and follow the on-screen prompts.
