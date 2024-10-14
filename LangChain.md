@@ -24,11 +24,10 @@ for tasks such as natural language understanding, text generation, and more.
        pip install langchain
        ```
    - *Verification*
-     - After installation, verify by importing LangChain in a Python shell:
+     - After installation, verify by importing LangChain in a Jupyter Notebook:
 ```bash
-       python
-       import langchain
-       print(langchain.__version__)
+      from langchain_community.1lms import Ollama
+      11m = Ollama (mode1="]lama2" )
 ```
       
 ### *Configuration*
