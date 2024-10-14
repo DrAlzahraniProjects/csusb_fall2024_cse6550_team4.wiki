@@ -1,8 +1,8 @@
 ## LangChain Documentation
 ```bash
-LangChain is a powerful framework for developing applications that leverage large language models (LLals). 
-Since I can't provide direct links to external content, I can guide you on how to access 
-the LangChain documentation on GitHub.
+LangChain is a framework designed to facilitate the development of applications powered by language models.
+It provides tools and components for building applications that leverage large language models (LLMs)
+for tasks such as natural language understanding, text generation, and more.
 ```
 
 ## Table of Contents
