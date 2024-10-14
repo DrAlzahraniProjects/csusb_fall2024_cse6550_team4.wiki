@@ -96,7 +96,7 @@ curl -X POST http://localhost:5004/chat -H "Content-Type: application/json" -d '
 ```
 
 # Usage
--Performing NeMo Guardrails inference
+- Performing NeMo Guardrails inference
 Once NeMo Guardrails is set up, you can run inference on chatbot input data
 
 ```bash
