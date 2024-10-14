@@ -14,7 +14,7 @@ for tasks such as natural language understanding, text generation, and more.
 
 ### Detailed Sections
 
-#### 1. Installation
+### Installation
 - System Requirements
   - List of compatible operating systems and dependencies.
 - Installing LangChain
@@ -25,14 +25,14 @@ for tasks such as natural language understanding, text generation, and more.
 
   - Installing from source:
 ```bash
-    git clone https://github.com/hwchase17/langchain.git
+git clone https://github.com/hwchase17/langchain.git
 cd langchain
 pip install -e .
 ```
 - Verifying the Installation
   - Running a simple script to check if LangChain is correctly installed.
 
-#### 2. Configuration
+### Configuration
 - Configuration Files
   - Structure and examples of configuration files used in LangChain projects.
 - Environment Variables
@@ -40,7 +40,7 @@ pip install -e .
 - Custom Settings
   - How to set custom configurations for specific needs.
 
-#### 4. Implementation
+### Implementation
 - Getting Started
   - Step-by-step guide to creating your first LangChain application.
 - Core Concepts
@@ -50,7 +50,7 @@ pip install -e .
 - Integrations
   - How to connect LangChain to databases, APIs, and other third-party libraries.
 
-#### 4. Usage
+### Usage
 - Basic Usage Patterns
   - Simple examples of how to use LangChain with LLMs.
   - How to create and use custom chains.
@@ -59,7 +59,7 @@ pip install -e .
 - Examples
   - Various example applications and code snippets demonstrating different functionalities.
 
-#### 5. Troubleshooting
+### Troubleshooting
 - Common Issues
   - List of frequent problems and their solutions.
 - Debugging Tips
