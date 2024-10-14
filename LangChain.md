@@ -104,7 +104,7 @@ Follow these steps to build a simple application using LangChain components:
 4. *Run a Query*:
  ```bash
    python
-   question = "What is the importance of data science?"
+   question = "What is the difference between artificial intelligence and machine learning?"
    response = llm_chain.run(question)
    print(response)
 ```   
