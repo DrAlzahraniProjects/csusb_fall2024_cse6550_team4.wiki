@@ -140,9 +140,11 @@ guard = guardrails.RailManager.from_environment_file('/app/environment.yaml')
 
 ![image](https://github.com/user-attachments/assets/bdd8124e-ebb6-41eb-a5ef-49539a7cc65a)
 
-4.NeMo Guardrails Fails to Start
-- The NeMo Guardrails service fails to start when running the docker container.
+4. NeMo Guardrails fails to start
+
+- The NeMo Guardrails service fails to start when running the docker container
 - Make sure you are correctly activating the environment and running the right startup commands in the Dockerfile
+
 ![image](https://github.com/user-attachments/assets/63d27671-2ebf-490b-82b3-b80f263e5da1)
 
 
