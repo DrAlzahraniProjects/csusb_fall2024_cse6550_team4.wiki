@@ -15,10 +15,10 @@ for tasks such as natural language understanding, text generation, and more.
 ### Detailed Sections
 
 ### *Installation*
-   - *Requirements*
+   *Requirements*
      - Ensure you have Python (3.7+) installed on your system.
      - Check for necessary libraries and dependencies.
-   - *Installation Steps*
+   *Installation Steps*
      - Use pip to install LangChain:
        ```bash
        pip install langchain
@@ -39,7 +39,7 @@ for tasks such as natural language understanding, text generation, and more.
       
 ### *Configuration*
 
-### Setting Up Environment Variables
+##### Setting Up Environment Variables
 
 To connect with various language models, create a .env file in your project directory containing necessary environment variables:
 
@@ -48,7 +48,7 @@ OPENAI_API_KEY=your_openai_api_key
 FAISS_INDEX_PATH=your_faiss_index_path
 
 
-### Configuring Language Model Parameters
+##### Configuring Language Model Parameters
 
 You can adjust settings such as model size, temperature, and maximum tokens to optimize model performance according to your specific use case. For example:
 
@@ -59,7 +59,7 @@ model_parameters = {
 }
 
 
-### Customizing Prompt Templates
+##### Customizing Prompt Templates
 
 Create and modify prompt templates to shape the responses of the language model. This allows for more controlled interactions:
 
@@ -71,7 +71,7 @@ template = PromptTemplate(input_variables=["input_text"], template="Explain the 
 
 ### *Implementation*
 
-### Creating a Basic Application
+##### Creating a Basic Application
 
 Follow these steps to build a simple application using LangChain components:
 
@@ -103,18 +103,18 @@ Follow these steps to build a simple application using LangChain components:
    print(response)
    
 
-### Utilizing Chains and Agents
+##### Utilizing Chains and Agents
 
 Learn to create complex interactions by chaining multiple actions together. For instance, you can implement a sequence of responses based on user inputs.
 
-### Integrating Data Sources
+##### Integrating Data Sources
 
 LangChain allows for connection with various external data sources such as APIs and databases. This can significantly enhance the capabilities of your application by retrieving real-time data or storing conversation histories.
 
 
 ### *Usage*
 
-### Common Use Cases
+##### Common Use Cases
 
 LangChain can be used for various applications, including:
 
@@ -122,7 +122,7 @@ LangChain can be used for various applications, including:
 - *Content Generation*: Automated writing tools for articles, blogs, and more.
 - *Data Analysis*: Extracting insights from large datasets using natural language queries.
 
-### Sample Code Snippets
+##### Sample Code Snippets
 
 Here are some ready-to-use examples demonstrating different functionalities:
 
@@ -139,7 +139,7 @@ Here are some ready-to-use examples demonstrating different functionalities:
   faiss_index.add_documents(["Document 1 content", "Document 2 content"])
   
 
-### Best Practices for Prompt Engineering
+##### Best Practices for Prompt Engineering
 
 - *Be Specific*: Clear and concise prompts yield better responses.
 - *Iterate*: Experiment with different prompt structures to find the most effective ones.
@@ -148,13 +148,13 @@ Here are some ready-to-use examples demonstrating different functionalities:
 
 ### *Troubleshooting*
 
-### Common Errors and Solutions
+##### Common Errors and Solutions
 
 - *API Key Issues*: Ensure your API keys are correct and have necessary permissions.
 - *Dependency Conflicts*: Manage your libraries within virtual environments to avoid version conflicts.
 - *Memory Issues*: If the model fails to remember context, check your memory implementation.
 
-### Debugging Tips
+##### Debugging Tips
 
 - *Log Outputs*: Print intermediate outputs to understand where issues are arising.
 - *Check API Limits*: Be aware of any rate limits imposed by the APIs you are using.
