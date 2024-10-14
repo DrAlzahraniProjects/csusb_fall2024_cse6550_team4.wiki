@@ -16,24 +16,6 @@ To install Burp Suite Community Edition, follow these steps:
 1. Visit the [Burp Suite Downloads page](https://portswigger.net/burp/communitydownload).
 2. Choose the appropriate version for your operating system (Windows, macOS, or Linux).
 
-### Installation Steps
-
-#### For Windows:
-Downloading and Setting Up Burp Suite on Windows
-1. Go to the Burp Suite website and download the installer from [here](https://portswigger.net/burp/releases).
-
-2. Run the installer and follow the prompts to complete the installation process, select “new temporary project”, followed by “use burp defaults”
-
-3. Click on Start Burp
-
-![image](https://github.com/user-attachments/assets/5dfa1ed8-ea74-4bb6-ade8-acb0ab91eade)
-
-`Create temporary project on Burp Suite Community edition`
-
-![image](https://github.com/user-attachments/assets/560f9ce6-d25d-4996-a894-1c8afc0f6b7a)
-
-![image](https://github.com/user-attachments/assets/b0f1a8ea-498a-4e3d-b294-e9f418fc3849)
-
 
 
 ## Configuration
