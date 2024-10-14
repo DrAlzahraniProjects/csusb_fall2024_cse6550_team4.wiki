@@ -123,6 +123,30 @@ docker run -p 5004:5004 nemo-guardrails-app
 
 # Troubleshooting
 
+1. Make sure all dependencies in ```requirements.txt``` or ```environment.yml``` are correctly listed and compatible.
+
+2. NeMo Guardrails configuration not loaded
+ Ensure the configuration file ```environment.yaml``` is correctly copied to the container during the build process. 
+Check the path in the Dockerfile:
+
+```bash
+COPY enivornment.yaml/app/environment.yaml
+```
+3. Verify that the file path in your code matches the location in the docker container
+
+```bash
+guard = guardrails.RailManager.from_environment_file('/app/environment.yaml')
+```
+
+![image](https://github.com/user-attachments/assets/bdd8124e-ebb6-41eb-a5ef-49539a7cc65a)
+
+4.NeMo Guardrails Fails to Start
+- The NeMo Guardrails service fails to start when running the docker container.
+- Make sure you are correctly activating the environment and running the right startup commands in the Dockerfile
+![image](https://github.com/user-attachments/assets/63d27671-2ebf-490b-82b3-b80f263e5da1)
+
+
+
 
 
 
