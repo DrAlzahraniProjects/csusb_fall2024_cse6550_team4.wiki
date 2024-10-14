@@ -13,7 +13,10 @@
 ## 2.Installation
 
 - The Milvus standalone distribution, consisting of three key services—etcd, MinIO, and standalone—was obtained from Docker images available on the official Milvus website (https://milvus.io/). These images were used to deploy Milvus, with a Docker Compose file (docker-compose.yaml) created to ensure that each service is introduced as part of the application. This approach allows all services to run efficiently through a single Docker configuration, streamlining the deployment process.
-![Screenshot (5)](https://github.com/user-attachments/assets/99e4786b-0ae6-4153-8eaf-f2a3dbb85999)
+![ss9](https://github.com/user-attachments/assets/c7f4d0d5-4fec-474c-a0e6-b540f023867d)
+
+
+
 
 
 ### To build and launch the Docker file, the following command should be used
@@ -34,7 +37,8 @@
 
 - Milvus Connection and Collection Setup
 
-![Screenshot (8)](https://github.com/user-attachments/assets/e4a2aa68-1d95-44e2-89b8-42002da347d6)
+![ss5](https://github.com/user-attachments/assets/cfd75059-d41f-48ea-862b-6fc26aca7096)
+
 
 ## 4.Configuration
 
@@ -52,9 +56,9 @@
 
 ![Screenshot (9)](https://github.com/user-attachments/assets/c0aa7e5f-4f6d-4c1e-a914-1b185f665f5b)
 
-### Monitoring and Logging
 
-![Screenshot (10)](https://github.com/user-attachments/assets/f2b51ba5-8e44-4cb1-abd6-9d41a162722d)
+
+
 
 
 ## 6.Usage
