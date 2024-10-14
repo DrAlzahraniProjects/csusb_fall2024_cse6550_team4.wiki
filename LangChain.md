@@ -29,8 +29,8 @@ for tasks such as natural language understanding, text generation, and more.
        python
        import langchain
        print(langchain.__version__)
-       ```
-
+```
+      
 2. *Configuration*
    - *Setting Up Environment Variables*
      - Configure necessary environment variables (e.g., API keys) to connect with language models.
