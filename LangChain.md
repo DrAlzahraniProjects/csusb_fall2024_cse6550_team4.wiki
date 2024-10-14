@@ -14,7 +14,7 @@ for tasks such as natural language understanding, text generation, and more.
 
 ### Detailed Sections
 
-1. ### *Installation*
+### *Installation*
    - *Requirements*
      - Ensure you have Python (3.7+) installed on your system.
      - Check for necessary libraries and dependencies.
@@ -31,7 +31,7 @@ for tasks such as natural language understanding, text generation, and more.
        print(langchain.__version__)
 ```
       
-2. ### *Configuration*
+### *Configuration*
    - *Setting Up Environment Variables*
      - Configure necessary environment variables (e.g., API keys) to connect with language models.
    - *Configuring Language Model Parameters*
@@ -39,7 +39,7 @@ for tasks such as natural language understanding, text generation, and more.
    - *Customizing Prompt Templates*
      - Create and modify prompt templates to guide the language model's output.
 
-3. ### *Implementation*
+### *Implementation*
    - *Creating a Basic Application*
      - Step-by-step guide to building a simple application using LangChain components.
    - *Utilizing Chains and Agents*
@@ -47,7 +47,7 @@ for tasks such as natural language understanding, text generation, and more.
    - *Integrating Data Sources*
      - Methods for connecting LangChain with external data sources (APIs, databases) to enhance functionality.
 
-4. ### *Usage*
+### *Usage*
    - *Common Use Cases*
      - Explore various applications like chatbots, content generation, and data analysis.
    - *Sample Code Snippets*
@@ -55,7 +55,7 @@ for tasks such as natural language understanding, text generation, and more.
    - *Best Practices for Prompt Engineering*
      - Tips for crafting effective prompts to get desired outputs from language models.
 
-5. ### *Troubleshooting*
+### *Troubleshooting*
    - *Common Errors and Solutions*
      - Identify frequent issues users face and their solutions.
    - *Debugging Tips*
