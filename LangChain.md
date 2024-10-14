@@ -69,6 +69,7 @@ from langchain.prompts import PromptTemplate
 template = PromptTemplate(input_variables=["input_text"], template="Explain the following concept: {input_text}")
 ```
 
+
 ### *Implementation*
 
 ##### Creating a Basic Application
@@ -84,6 +85,7 @@ Follow these steps to build a simple application using LangChain components:
    generator = pipeline('text-generation', model='gpt2')
    llm = HuggingFacePipeline(pipeline=generator)
 ```   
+![WhatsApp Image 2024-10-14 at 1 05 00 PM](https://github.com/user-attachments/assets/a6857ce8-5905-4f03-bc9c-d048acdb66f0)
 
 2. *Define a Prompt Template*:
  ```bash
@@ -106,6 +108,7 @@ Follow these steps to build a simple application using LangChain components:
    response = llm_chain.run(question)
    print(response)
 ```   
+![WhatsApp Image 2024-10-14 at 12 47 17 PM](https://github.com/user-attachments/assets/293819e5-3603-4e4a-a0a8-58f8219e3258)
 
 ##### Utilizing Chains and Agents
 
