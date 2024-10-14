@@ -57,6 +57,13 @@ Copy requirements into the docker by following command
 
 # Implementation
 
+![image](https://github.com/user-attachments/assets/c6af86f7-e966-478a-bd61-6328e36bb5d9)
+
+
+The line ensures that NeMo Guardrails is implemented in the specified Conda environment ```(team4_env)```
+
+
+
 # Usage
 
 # Troubleshooting
