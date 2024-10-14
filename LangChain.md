@@ -42,32 +42,32 @@ for tasks such as natural language understanding, text generation, and more.
 ##### Setting Up Environment Variables
 
 To connect with various language models, create a .env file in your project directory containing necessary environment variables:
-
+ ```bash
 plaintext
 OPENAI_API_KEY=your_openai_api_key
 FAISS_INDEX_PATH=your_faiss_index_path
-
+```
 
 ##### Configuring Language Model Parameters
 
 You can adjust settings such as model size, temperature, and maximum tokens to optimize model performance according to your specific use case. For example:
-
+ ```bash
 python
 model_parameters = {
     "temperature": 0.7,
     "max_length": 150,
 }
-
+```
 
 ##### Customizing Prompt Templates
 
 Create and modify prompt templates to shape the responses of the language model. This allows for more controlled interactions:
-
+ ```bash
 python
 from langchain.prompts import PromptTemplate
 
 template = PromptTemplate(input_variables=["input_text"], template="Explain the following concept: {input_text}")
-
+```
 
 ### *Implementation*
 
@@ -76,32 +76,36 @@ template = PromptTemplate(input_variables=["input_text"], template="Explain the 
 Follow these steps to build a simple application using LangChain components:
 
 1. *Set Up the Language Model*:
+ ```bash
    python
    from langchain import HuggingFacePipeline
    from transformers import pipeline
 
    generator = pipeline('text-generation', model='gpt2')
    llm = HuggingFacePipeline(pipeline=generator)
-   
+```   
 
 2. *Define a Prompt Template*:
+ ```bash
    python
    prompt = PromptTemplate(input_variables=["question"], template="You are an intelligent assistant. Answer: {question}")
-   
+```   
 
 3. *Create an LLM Chain*:
+ ```bash
    python
    from langchain.chains import LLMChain
 
    llm_chain = LLMChain(llm=llm, prompt=prompt)
-   
+```   
 
 4. *Run a Query*:
+ ```bash
    python
    question = "What is the importance of data science?"
    response = llm_chain.run(question)
    print(response)
-   
+```   
 
 ##### Utilizing Chains and Agents
 
@@ -132,12 +136,13 @@ Here are some ready-to-use examples demonstrating different functionalities:
   
 
 - *Document Retrieval Example Using FAISS*:
+ ```bash
   python
   from langchain.vectorstores import FAISS
 
   faiss_index = FAISS(embedding_function=embeddings)
   faiss_index.add_documents(["Document 1 content", "Document 2 content"])
-  
+ ``` 
 
 ##### Best Practices for Prompt Engineering
 
