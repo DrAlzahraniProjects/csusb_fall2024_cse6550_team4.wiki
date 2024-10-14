@@ -14,7 +14,7 @@ for tasks such as natural language understanding, text generation, and more.
 
 ### Detailed Sections
 
-1. *Installation*
+1. ### *Installation*
    - *Requirements*
      - Ensure you have Python (3.7+) installed on your system.
      - Check for necessary libraries and dependencies.
