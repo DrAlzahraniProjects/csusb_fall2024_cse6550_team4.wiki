@@ -37,7 +37,23 @@ Copy requirements into the docker by following command
 4. Install NeMo Guardrail to docker by using following command
 
 - NeMo and its guardrails module are installed via ```pip```
-- The repository is cloned and installed in editable mode:
+- The repository is cloned and installed in editable mode
+
+![image](https://github.com/user-attachments/assets/57172cf1-5e07-4467-9a65-d5d84f4bc8e4)
+
+
+# Configuration
+- 1. Environment path configuration: Ensure the environment created by Mamba (team4_env) is used for all processes
+
+![image](https://github.com/user-attachments/assets/b306d12e-b6cc-4973-99c1-a362869c62d0)
+
+- 2. Set Up the Guardrails in environment file (environment.yaml)
+
+Environment file (environmen.yaml) should be created to define the rules and behavior of the NeMo Guardrails chatbot
+
+![image](https://github.com/user-attachments/assets/9610c3f0-c292-4753-9e3a-1b51c3563d1a)
+
+
 
 
 
