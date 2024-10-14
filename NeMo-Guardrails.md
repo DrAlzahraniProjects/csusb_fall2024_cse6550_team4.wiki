@@ -50,7 +50,7 @@ Copy requirements into the docker by following command
 
 - 2. Set Up the Guardrails in environment file (environment.yaml)
 
-Environment file (environment.yaml) should be created to define the rules and behavior of the NeMo Guardrails chatbot
+```environment.yml``` file should be updated to define the dependencies and configuration for the NeMo Guardrails chatbot
 
 ![image](https://github.com/user-attachments/assets/9610c3f0-c292-4753-9e3a-1b51c3563d1a)
 
