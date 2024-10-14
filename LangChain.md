@@ -23,12 +23,19 @@ for tasks such as natural language understanding, text generation, and more.
        ```bash
        pip install langchain
        ```
+![WhatsApp Image 2024-10-14 at 1 28 02 AM](https://github.com/user-attachments/assets/36c9fbab-0153-4d4d-87db-77f8aa40ac0b)
+
+![WhatsApp Image 2024-10-14 at 1 27 23 AM](https://github.com/user-attachments/assets/68fcec44-ab2b-4a56-9bbf-bdf81e520d30)
+
+![WhatsApp Image 2024-10-14 at 1 26 40 AM](https://github.com/user-attachments/assets/91e1f7f0-9719-45f5-b667-4ec3571e8bfa)
+
    - *Verification*
      - After installation, verify by importing LangChain in a Jupyter Notebook:
 ```bash
       from langchain_community.1lms import Ollama
       11m = Ollama (mode1="]lama2" )
 ```
+![WhatsApp Image 2024-10-14 at 1 24 42 AM](https://github.com/user-attachments/assets/2484579c-2b56-446f-a34c-1a358c78e7b6)
       
 ### *Configuration*
    - *Setting Up Environment Variables*
