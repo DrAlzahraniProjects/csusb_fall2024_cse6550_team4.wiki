@@ -36,9 +36,12 @@ Downloading and Setting Up Burp Suite on Windows
 
 
 
+## Configuration
+
+After installation, you need to configure Burp Suite to effectively use its features.
 
 
-## Configuring Burp Suite
+
 
 1. Set up the Proxy: In order to intercept traffic, you need to configure the proxy settings in Burp Suite.
 
@@ -56,6 +59,16 @@ Go to the “Proxy” tab, then click on the sub-tab “Options/Proxy Setting”
 3. You can modify this setting for it to listen to other ports by just clicking on the “Edit”, button and changing the port number of the listener to a different number.
 
 ![image](https://github.com/user-attachments/assets/38d3d5e6-c29d-48a7-890c-17309b0cc7ba)
+
+### Proxy Configuration
+- Launch Burp Suite.
+- Go to the Proxy tab and select Options.
+- Ensure the proxy listener is enabled on the default port (usually 8080).
+- Configure your browser to use Burp as a proxy:
+
+   - In your browser's network settings, 
+bash
+set the HTTP proxy to 127.0.0.1 and port 8080.
 
 
 4. Go to the Proxy > Intercept tab and Click the Intercept is off button, so it toggles to Intercept is on. This toggle allows you to intercept any request or response, and modify it before forwarding it.
@@ -105,21 +118,6 @@ You can also click on the HTTP History tab to view the list of request history.
 
 ![image](https://github.com/user-attachments/assets/c473bab1-f07a-443c-801a-13b582e79171)
 
-
-
-## Configuration
-
-After installation, you need to configure Burp Suite to effectively use its features.
-
-### Proxy Configuration
-- Launch Burp Suite.
-- Go to the Proxy tab and select Options.
-- Ensure the proxy listener is enabled on the default port (usually 8080).
-- Configure your browser to use Burp as a proxy:
-
-   - In your browser's network settings, 
-bash
-set the HTTP proxy to 127.0.0.1 and port 8080.
 
 
 ### SSL Certificate Installation
