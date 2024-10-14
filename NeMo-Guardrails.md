@@ -59,12 +59,67 @@ Copy requirements into the docker by following command
 
 ![image](https://github.com/user-attachments/assets/c6af86f7-e966-478a-bd61-6328e36bb5d9)
 
+- This line ensures that NeMo Guardrails is implemented in the specified Conda environment ```(team4_env)```
 
-The line ensures that NeMo Guardrails is implemented in the specified Conda environment ```(team4_env)```
+![image](https://github.com/user-attachments/assets/f931c8b9-9e89-4f5a-bd93-29414acc521d)
 
+- These steps collectively set up NeMo Guardrails within a conda environment in the docker container
+- ### Running NeMo Guardrails: 
+  To run NeMo Guardrails for controlling chatbot behavior, execute the following command inside the container
 
+```bash
+python -m nemo_guardrails.main --environment-file /app/environment.yaml
+```
+
+- Using NeMo Guardrails in the application
+In your Python application, load and apply the Guardrails using NeMo
+
+```bash
+import nemo_guardrails as guardrails
+
+# Load the guardrails configuration for the research paper bot
+guard = guardrails.RailManager.from_environment_file('/app/environment.yaml')
+
+# Example: Running the guardrails for a research paper chatbot interaction
+user_input = "Can you summarize the findings of this research paper?"
+
+response = guard.run(input_text=user_input)
+print(f"Bot Response: {response}")
+```
+- Interacting with NeMo Guardrails
+
+You can now interact with the chatbot by sending POST requests to the Flask API
+
+```bash
+curl -X POST http://localhost:5004/chat -H "Content-Type: application/json" -d '{"input": "Can you summarize the findings of this research paper?"}'
+
+```
 
 # Usage
+-Performing NeMo Guardrails inference
+Once NeMo Guardrails is set up, you can run inference on chatbot input data
+
+```bash
+# Example input related to a research paper
+user_input = "Can you summarize the findings of this paper?"
+
+# Run NeMo Guardrails to generate a response based on the defined rules
+response = guard.run(input_text=user_input)
+
+print(f"Bot Response: {response}")
+```
+
+- To run this Dockerfile and use NeMo Guardrails:
+
+Build the docker image:
+
+```bash
+docker build -t team4-app .
+```
+- Run the Docker container to test if NeMo Guardrails are properly set up in the Docker file
+```bash
+docker run -p 5004:5004 nemo-guardrails-app
+```
 
 # Troubleshooting
 
