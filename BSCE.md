@@ -69,6 +69,14 @@ To use Burp Suite as a proxy, you need to configure your browser. The process va
 ![image](https://github.com/user-attachments/assets/0a0dbd29-e7b8-42ff-9158-3eeb42a7cbb3)
 `Setting up a proxy server for Firefox`
 
+### SSL Certificate Installation
+
+- To intercept HTTPS traffic, you need to install the Burp SSL certificate:
+bash
+1. Open your browser and navigate to http://burpsuite.
+2. Follow the prompts to download and install the Burp CA certificate.
+
+
 To configure your host computer, open the relevant configuration options and select ‘Manual proxy configuration.’ Enter the same HTTP Proxy and Port number as entered on Burp Suite, and then click ‘OK’ to save the settings.
 
 Now the browser is already setup to use Burp Suite as a proxy which is listening at port 8080. Now you need to install Burp’s CA cert.
@@ -101,18 +109,11 @@ You can also click on the HTTP History tab to view the list of request history.
 ![image](https://github.com/user-attachments/assets/c473bab1-f07a-443c-801a-13b582e79171)
 
 
-
-### SSL Certificate Installation
-
-- To intercept HTTPS traffic, you need to install the Burp SSL certificate:
-bash
-1. Open your browser and navigate to http://burpsuite.
-2. Follow the prompts to download and install the Burp CA certificate.
-
-
 ## Usage
 
 - Burp Suite provides various features for web application testing. Here are some essential functionalities:
+
+![image](https://www.stationx.net/wp-content/uploads/2023/04/how-a-proxy-works.png)
 
  #### Intercepting Requests
 
