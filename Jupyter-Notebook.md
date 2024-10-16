@@ -98,12 +98,5 @@ Solution: Manually open it using the local URL provided in the terminal (e.g., h
 Issue: Kernel Error when running code.
 
 Solution: Check your Python and library versions. You might need to update or reinstall certain packages.
-## 2. Resetting Jupyter Notebook Configuration
-If the configuration is causing issues, reset it:
 
-bash
-Copy code
-jupyter notebook --generate-config --overwrite
-## 3. Accessing the Logs for Debugging
-Check the terminal for error logs. Logs will provide detailed information on what might be going wrong.
 
