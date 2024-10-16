@@ -81,11 +81,14 @@ Copy code
 Here are some common issues you might encounter and how to resolve them:
 
 Issue: jupyter: command not found
-![isssue](https://github.com/user-attachments/assets/33b78513-7c43-451a-8006-97d83398087e)
+<img width="270" alt="problem1" src="https://github.com/user-attachments/assets/1fcd0546-1c6e-43f4-98a4-5afa73118041">
+
 
 Solution: Ensure Jupyter is installed correctly. Try pip install jupyter or use pip3 if you have multiple versions of Python.
 Issue: Jupyter Notebook does not open in the browser.
-![problem](https://github.com/user-attachments/assets/8bf8497e-8b97-4c15-97ec-422baaad2a36)
+<img width="511" alt="issue1" src="https://github.com/user-attachments/assets/58018929-ba02-4bbe-99fc-c8a4be570b84">
+
+
 
 
 Solution: Manually open it using the local URL provided in the terminal (e.g., http://localhost:5004).
