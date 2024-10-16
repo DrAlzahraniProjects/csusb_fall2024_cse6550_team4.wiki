@@ -81,9 +81,12 @@ Copy code
 Here are some common issues you might encounter and how to resolve them:
 
 Issue: jupyter: command not found
+![isssue](https://github.com/user-attachments/assets/33b78513-7c43-451a-8006-97d83398087e)
 
 Solution: Ensure Jupyter is installed correctly. Try pip install jupyter or use pip3 if you have multiple versions of Python.
 Issue: Jupyter Notebook does not open in the browser.
+![problem](https://github.com/user-attachments/assets/8bf8497e-8b97-4c15-97ec-422baaad2a36)
+
 
 Solution: Manually open it using the local URL provided in the terminal (e.g., http://localhost:5004).
 Issue: Kernel Error when running code.
