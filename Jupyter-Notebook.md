@@ -85,7 +85,7 @@ Issue: jupyter: command not found
 Solution: Ensure Jupyter is installed correctly. Try pip install jupyter or use pip3 if you have multiple versions of Python.
 Issue: Jupyter Notebook does not open in the browser.
 
-Solution: Manually open it using the local URL provided in the terminal (e.g., http://localhost:8888).
+Solution: Manually open it using the local URL provided in the terminal (e.g., http://localhost:5004).
 Issue: Kernel Error when running code.
 
 Solution: Check your Python and library versions. You might need to update or reinstall certain packages.
