@@ -56,6 +56,8 @@ Jupyter will start in your default web browser, displaying the Jupyter Notebook 
 ## 2. Running the Notebook
 To run the notebook, open any ```.ipynb file``` and execute the cells sequentially by pressing Shift + Enter or clicking the Run button. Examine the outputs and modify the code if necessary.
 
+![Screenshot 2024-10-16 005750](https://github.com/user-attachments/assets/76104fd7-6b92-42b9-8324-39bd2f980245)
+
 ## Usage
 Learn how to effectively use Jupyter Notebook for your project.
 
