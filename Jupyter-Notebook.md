@@ -81,6 +81,8 @@ Copy code
 Here are some common issues you might encounter and how to resolve them:
 
 Issue: jupyter: command not found
+
+
 <img width="329" alt="iss" src="https://github.com/user-attachments/assets/3a9a4661-6db8-4c3a-9baa-03356f7c7660">
 
 
