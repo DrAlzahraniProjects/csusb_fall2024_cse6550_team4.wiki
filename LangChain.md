@@ -23,7 +23,7 @@ for tasks such as natural language understanding, text generation, and more.
        ```bash
        pip install langchain
        ```
-![WhatsApp Image 2024-10-14 at 1 28 02 AM](https://github.com/user-attachments/assets/36c9fbab-0153-4d4d-87db-77f8aa40ac0b)
+!(blob:https://web.whatsapp.com/e90cf534-9b54-4ac2-8f69-87289093323b)[WhatsApp Image 2024-10-14 at 1 28 02 AM](https://github.com/user-attachments/assets/36c9fbab-0153-4d4d-87db-77f8aa40ac0b)
 
 ![WhatsApp Image 2024-10-14 at 1 27 23 AM](https://github.com/user-attachments/assets/68fcec44-ab2b-4a56-9bbf-bdf81e520d30)
 
@@ -59,6 +59,9 @@ model_parameters = {
 }
 ```
 
+![Screenshot 2024-10-16 223934](https://github.com/user-attachments/assets/c133b185-77ff-47f7-8f01-ecb9070f2bbf)
+
+
 ##### Customizing Prompt Templates
 
 Create and modify prompt templates to shape the responses of the language model. This allows for more controlled interactions:
@@ -68,6 +71,8 @@ from langchain.prompts import PromptTemplate
 
 template = PromptTemplate(input_variables=["input_text"], template="Explain the following concept: {input_text}")
 ```
+
+![Screenshot 2024-10-16 224538](https://github.com/user-attachments/assets/78d1d637-6f12-4554-ab83-de0702407261)
 
 
 ### *Implementation*
@@ -85,11 +90,18 @@ Follow these steps to build a simple application using LangChain components:
    generator = pipeline('text-generation', model='gpt2')
    llm = HuggingFacePipeline(pipeline=generator)
 ```   
+
+![Screenshot 2024-10-16 224734](https://github.com/user-attachments/assets/242def6b-ee48-4aab-8bc5-480047852021)
+
+
 2. *Define a Prompt Template*:
  ```bash
    python
    prompt = PromptTemplate(input_variables=["question"], template="You are an intelligent assistant. Answer: {question}")
 ```   
+
+![Screenshot 2024-10-16 224927](https://github.com/user-attachments/assets/07ba7741-6b31-4354-a315-7dd85af39180)
+
 
 3. *Create an LLM Chain*:
  ```bash
@@ -98,6 +110,7 @@ Follow these steps to build a simple application using LangChain components:
 
    llm_chain = LLMChain(llm=llm, prompt=prompt)
 ```   
+![image](https://github.com/user-attachments/assets/edf186fe-fc54-4406-a50e-fdae9b7083fa)
 
 4. *Run a Query*:
  ```bash
@@ -144,6 +157,9 @@ Here are some ready-to-use examples demonstrating different functionalities:
   faiss_index = FAISS(embedding_function=embeddings)
   faiss_index.add_documents(["Document 1 content", "Document 2 content"])
  ``` 
+
+![Screenshot 2024-10-16 225111](https://github.com/user-attachments/assets/cce08489-7599-4f5b-b325-9f963b5aa223)
+
 
 ##### Best Practices for Prompt Engineering
 
