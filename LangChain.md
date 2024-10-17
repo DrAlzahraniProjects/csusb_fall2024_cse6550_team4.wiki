@@ -23,7 +23,6 @@ for tasks such as natural language understanding, text generation, and more.
        ```bash
        pip install langchain
        ```
-!(blob:https://web.whatsapp.com/e90cf534-9b54-4ac2-8f69-87289093323b)[WhatsApp Image 2024-10-14 at 1 28 02 AM](https://github.com/user-attachments/assets/36c9fbab-0153-4d4d-87db-77f8aa40ac0b)
 
 ![WhatsApp Image 2024-10-14 at 1 27 23 AM](https://github.com/user-attachments/assets/68fcec44-ab2b-4a56-9bbf-bdf81e520d30)
 
