@@ -114,12 +114,11 @@ load_or_create_faiss_vector_store:
 - **Fast Searches**: Stores these embeddings in the FAISS vector store, optimized for quick retrieval during user queries.
 - **User Experience**: Ensures Mistral can deliver relevant and contextually appropriate information, enhancing the effectiveness of the application.
 
-![image](https://github.com/user-attachments/assets/ed2c4a12-0e36-4b90-81b5-a1646a58a9f9)
+![Screenshot 2024-10-18 155056](https://github.com/user-attachments/assets/27d29e03-24fb-46c5-a208-af54f67f9a97)
 
 Figure 2: Document Loading Process - This figure depicts the process of loading documents from a specified directory. The documents are prepared for subsequent processing to create a vector store.
 
-![image](https://github.com/user-attachments/assets/5a13ca7f-1a82-4f1d-8c75-7c2602449e58)
-
+![Screenshot 2024-10-18 155107](https://github.com/user-attachments/assets/7b93b84c-1042-40e8-9903-6c76e3cf7087)
 Figure 3: FAISS Vector Store Setup - This figure illustrates the creation of a FAISS vector store from loaded documents. The vector store is essential for fast document retrieval based on semantic similarity.
 
 ### Mistral API Configuration:
@@ -171,7 +170,7 @@ retriever = get_hybrid_retriever(
 
 Here,  k  specifies the number of relevant documents to retrieve from the vector store, allowing for flexibility in the volume of information provided to the Mistral model. This setup ensures that the AI has access to the most pertinent information, enhancing the quality of its responses.
 
-![image](https://github.com/user-attachments/assets/361886fb-9c32-430e-b795-3c8f404fe94f)
+![Screenshot 2024-10-18 155056](https://github.com/user-attachments/assets/9db0a081-5f46-45b2-8c6f-555fb79c1abb)
 
 Figure 5: Hybrid Retriever Setup - This figure demonstrates the setup of a hybrid retriever that combines document retrieval from the FAISS vector store and user input for enhanced information retrieval.
 
@@ -253,7 +252,7 @@ Ensure that your  .env  file is correctly set up and contains the necessary API 
     -   Verify that the  document_path  is correct and points to a valid directory containing your documents.
                 
 
-![image](https://github.com/user-attachments/assets/6169c1e2-c768-4152-b1b5-9857d15b1d10)
+![Screenshot 2024-10-18 155056](https://github.com/user-attachments/assets/6a97e8fe-5535-416d-9a9f-01e164cd8cf7)
 
 Figure 7: Highlighted line shows the document path.
 
