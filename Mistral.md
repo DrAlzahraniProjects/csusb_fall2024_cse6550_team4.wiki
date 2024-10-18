@@ -263,7 +263,7 @@ Figure 7: Highlighted line shows the document path.
 Figure 8: This image shows the requirements.txt file.
 -   *API Key Authentication Fails*: If your API key is not working, double-check its validity by logging into the Mistral platform. Ensure that the key you’re using matches the one provided in your Mistral account settings.
 
-![API Key Authentication Fail Screenshot](https://github.com/user-attachments/assets/1bcc1304-74b7-447d-850f-e0905dfa13a1)
+
 
 Figure 9: API Key Authentication Fail - This figure shows an authentication failure due to an invalid API key, stressing the need for accurate credentials.
 
