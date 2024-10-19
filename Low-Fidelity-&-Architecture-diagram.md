@@ -17,7 +17,8 @@ Purpose of an Architecture Diagram
 * Design Planning: Helps in planning implementation by clarifying component interactions and dependencies.
 * Analysis: Assists in identifying potential issues, scalability, and performance considerations during the design phase.
 
-![Screenshot 2024-10-17 101212](https://github.com/user-attachments/assets/228ad294-a912-4285-8738-0a93599269fc)
+![Screenshot 2024-10-17 101714](https://github.com/user-attachments/assets/4199af18-29b4-4b01-8394-f2bacc20c79b)
+
 
 
 ## Architecture Components
