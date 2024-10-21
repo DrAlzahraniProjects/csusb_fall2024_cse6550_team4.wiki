@@ -72,6 +72,8 @@ Insert Cell Above: A
 Insert Cell Below: B
 Delete Cell: D (press twice)
 Convert to Markdown: M
+![image](https://github.com/user-attachments/assets/4126b42e-811a-409d-9ef5-94c9c7124d88)
+
 ## 2. Markdown Cells
 You can document your notebooks using Markdown cells. For example:
 
