@@ -6,7 +6,7 @@ for
 ---
 
 **Prepared by**  
-**Name**: Bhagavath, Jerripothula  
+**Name**: Bhagavath, Jerripothula (008442740@coyote.csusb.edu)
 
 **Group Name**: [csusb_fall2024_cse6550_team4](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4)  
 
