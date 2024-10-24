@@ -6,10 +6,11 @@ for
 ---
 
 **Prepared by**  
-Name: Bhagavath, Jerripothula 
-Group Name: csusb_fall2024_cse6550_team4
+Name: Bhagavath, Jerripothula  
+Group Name: csusb_fall2024_cse6550_team4  
 Instructor: Dr. Alzahrani, Nabeel  
-Course: CSE 6550: Software Engineer Concepts Fall 2024  
+Course: CSE 6550: Software Engineer Concepts Fall 2024
+
 
 ---
 
