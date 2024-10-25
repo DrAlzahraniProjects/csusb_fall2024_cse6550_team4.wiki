@@ -6,7 +6,7 @@
 
 
 # Introducing ZAP
-Zed Attack Proxy (ZAP) by Checkmarx is a free, open-source penetration testing tool.
+Zed Attack Proxy (ZAP), a security tool for finding web vulnerabilities
 
 
 # Installation
