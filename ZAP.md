@@ -26,6 +26,8 @@ Note that ZAP requires Java 11+ in order to run. The macOS installer includes an
 ![Screenshot (5)](https://github.com/user-attachments/assets/69fc9565-b507-4dd7-a25c-2f6dc34b9058)
 
 * Download the installer for Windows (.exe file).
+![Screenshot (6)](https://github.com/user-attachments/assets/c4c47c73-7842-4ff3-aedc-31433a038244)
+
 
 
 **2. Run the Installer:**
