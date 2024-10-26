@@ -42,10 +42,6 @@ Note that ZAP requires Java 11+ in order to run. The macOS installer includes an
 **3. Launch ZAP:**
 
 * Once the installation is complete, launch ZAP either from the desktop shortcut or from the Start menu.
-
-**Optional Steps:**
-* You may need to install Java if it is not already installed on your machine, as ZAP requires a Java Runtime Environment (JRE). You can download Java from https://www.java.com/download/
-
 ## 2. Linux Installation:
 ZAP can be installed on Linux either via a package manager (for certain distributions) or manually.
 
