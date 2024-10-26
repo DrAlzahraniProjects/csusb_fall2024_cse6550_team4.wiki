@@ -23,6 +23,8 @@ Note that ZAP requires Java 11+ in order to run. The macOS installer includes an
 **1. Download ZAP:**
 
 * Visit the official ZAP download page: https://www.zaproxy.org/download/
+![Screenshot (5)](https://github.com/user-attachments/assets/69fc9565-b507-4dd7-a25c-2f6dc34b9058)
+
 * Download the installer for Windows (.exe file).
 
 
