@@ -10,6 +10,12 @@ Zed Attack Proxy (ZAP), a security tool for finding web vulnerabilities
 
 
 # Installation
+Objective: This guide aims to facilitate the installation of OWASP Zed Attack Proxy (ZAP), a tool for testing the security of your web applications during development and before deployment.
+
+Prerequisites:
+
+Ensure your system has Java Runtime Environment (JRE) installed, as ZAP requires Java to operate. Download JRE from Oracle’s official [Java download page](https://www.oracle.com/java/technologies/javase-downloads.html).
+Supported Platforms: Windows, MacOS, Linux
 Download the appropriate installer from the [Download](https://www.zaproxy.org/download/) page. Note that ZAP requires Java 11+ in order to run. The macOS installer includes an appropriate version of Java but you must install Java 11+ separately for Windows, Linux, and Cross-Platform versions. The Docker versions do not require you to install Java.
 ## 1. Windows Installation
 **Steps:**
