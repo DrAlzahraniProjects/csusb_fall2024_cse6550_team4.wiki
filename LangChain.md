@@ -162,6 +162,22 @@ Here are some ready-to-use examples demonstrating different functionalities:
 - *Iterate*: Experiment with different prompt structures to find the most effective ones.
 - *Context Matters*: Providing sufficient context can help the model generate more relevant outputs.
 
+##### *RetrievalQA*
+   - *Description*: The RetrievalQA class is used to perform question-answering over a set of documents using a retrieval mechanism.
+
+##### *FAISS*
+   - *Description*: FAISS (Facebook AI Similarity Search) is an efficient library for nearest neighbor search, used here as a vector store to index and retrieve documents based on their embeddings.
+
+
+##### *HuggingFaceEmbeddings*
+   - *Description*: The HuggingFaceEmbeddings class provides an interface to generate embeddings for documents and queries using models from the Hugging Face Transformers library.
+
+##### *PyPDFDirectoryLoader*
+   - *Description*: The PyPDFDirectoryLoader class is used to load PDF documents from a specified directory.
+
+##### *Document*
+   - *Description*: The Document class represents a text document within the LangChain framework.
+  
 
 ### *Troubleshooting*
 
