@@ -1,9 +1,4 @@
 ## LangChain Documentation
-```bash
-LangChain is a framework designed to facilitate the development of applications powered by language models.
-It provides tools and components for building applications that leverage large language models (LLMs)
-for tasks such as natural language understanding, text generation, and more.
-```
 
 ## Table of Contents
 1. [Installation](#Installation)
