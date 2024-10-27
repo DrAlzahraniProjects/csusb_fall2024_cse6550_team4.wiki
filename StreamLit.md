@@ -109,11 +109,11 @@ python
 import numpy as np
 import streamlit as st
 
-# Create data
+### Create data
 x = np.linspace(0, 10, 100)
 y = np.sin(x)
 
-# Display line chart
+### Display line chart
 st.line_chart(y)
 
 
@@ -123,11 +123,12 @@ You can organize your app layout using columns and sidebars.
 python
 import streamlit as st
 
-# Sidebar
+### Sidebar
+
 st.sidebar.title("Sidebar Title")
 option = st.sidebar.selectbox("Select an option", ["Option 1", "Option 2"])
 
-# Main area
+### Main area
 st.title("Main Area")
 if option == "Option 1":
     st.write("You selected Option 1")
