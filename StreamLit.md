@@ -51,13 +51,13 @@ To implement a basic Streamlit application, create a new Python file, e.g., app.
 python
 import streamlit as st
 
-## Title of the app
+### Title of the app
 st.title("My First Streamlit App")
 
-## User input
+### User input
 name = st.text_input("Enter your name")
 
-## Display output
+### Display output
 if name:
     st.write(f"Hello, {name}!")
 
