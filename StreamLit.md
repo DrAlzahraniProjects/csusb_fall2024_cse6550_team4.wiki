@@ -9,22 +9,22 @@
 
 To install Streamlit, you need Python installed on your machine. Streamlit supports Python 3.7 through 3.10. You can install Streamlit using pip:
 
-bash
+```bash
 pip install streamlit
-
+```
 
 Ensure you have the latest version of pip:
 
-bash
+```bash
 pip install --upgrade pip
-
+```
 
 ### Verify Installation
 To verify that Streamlit installed correctly, you can run the following command in your terminal:
 
-bash
+```bash
 streamlit --version
-
+```
 
 You should see the version of Streamlit installed.
 
@@ -32,12 +32,12 @@ You should see the version of Streamlit installed.
 Streamlit can be configured using a config.toml file, allowing you to customize various settings. This file typically resides in the .streamlit directory in your project folder.
 
 ### Example config.toml
-toml
+```bash
 [server]
 headless = true
 port = 8501
 enableCORS = false
-
+```
 
 ### Common Configuration Options
 - headless: Run Streamlit in headless mode (useful for deployment).
@@ -48,7 +48,7 @@ enableCORS = false
 ### Basic Example
 To implement a basic Streamlit application, create a new Python file, e.g., app.py. Below is a simple example of a Streamlit application:
 
-python
+```bash
 import streamlit as st
 
 ### Title of the app
@@ -60,14 +60,14 @@ name = st.text_input("Enter your name")
 ### Display output
 if name:
     st.write(f"Hello, {name}!")
-
+```
 
 ### Running Your Streamlit App
 To run your Streamlit app, use the following command in your terminal:
 
-bash
+```bash
 streamlit run app.py
-
+```
 
 This will start a local server, and you can access your app in your web browser at http://localhost:8501.
 
@@ -77,7 +77,7 @@ Streamlit offers various advanced features to enhance your application:
 #### 1. *Session State*
 Managing user input and state across different interactions is essential for interactive applications. Streamlit provides a session state that you can use to store variables.
 
-python
+```bash
 import streamlit as st
 
 if "counter" not in st.session_state:
@@ -88,24 +88,24 @@ def increment_counter():
 
 st.button("Increment", on_click=increment_counter)
 st.write("Counter value:", st.session_state.counter)
-
+```
 
 #### 2. *File Uploads*
 You can allow users to upload files using the st.file_uploader widget.
 
-python
+```bash
 uploaded_file = st.file_uploader("Choose a file")
 
 if uploaded_file is not None:
     import pandas as pd
     df = pd.read_csv(uploaded_file)
     st.write(df)
-
+```
 
 #### 3. *Charts and Visualization*
 Streamlit supports various types of visualizations. Here’s how to create a simple line chart.
 
-python
+```bash
 import numpy as np
 import streamlit as st
 
@@ -115,12 +115,12 @@ y = np.sin(x)
 
 ### Display line chart
 st.line_chart(y)
-
+```
 
 ### Layout and Sidebar
 You can organize your app layout using columns and sidebars.
 
-python
+```bash
 import streamlit as st
 
 ### Sidebar
@@ -134,7 +134,7 @@ if option == "Option 1":
     st.write("You selected Option 1")
 else:
     st.write("You selected Option 2")
-
+```
 
 ## Usage
 Streamlit provides a wide range of functionalities for building interactive web applications. Here are some key components you can use:
@@ -151,14 +151,14 @@ Streamlit allows you to create custom components that can integrate with JavaScr
 #### Example: Custom Component
 Here’s a basic example of using a custom component:
 
-python
+```bash
 import streamlit as st
 import streamlit.components.v1 as components
 
 ### Custom component that returns a simple HTML
 html_string = "<h1>Hello from Custom Component!</h1>"
 components.html(html_string)
-
+```
 
 ### Deployment
 Once you've built your application, you may want to deploy it. Here are some popular options:
@@ -170,7 +170,7 @@ Once you've built your application, you may want to deploy it. Here are some pop
 #### Example of Docker Deployment
 Here's a simple Dockerfile to deploy your Streamlit app:
 
-Dockerfile
+```bash
 ### Use the official Python image from Docker Hub
 FROM python:3.8-slim
 
@@ -188,7 +188,7 @@ COPY . .
 
 ### command to run the app
 CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
-
+```
 
 ## Troubleshooting
 If you encounter issues while using Streamlit, consider the following solutions:
@@ -209,12 +209,12 @@ If you encounter issues while using Streamlit, consider the following solutions:
 3. *Performance Issues:*
    - If your app is slow, consider optimizing data loading and caching results using the @st.cache decorator.
 
-   python
+   ```bash
    @st.cache
    def load_data():
        # Simulate a long loading process
        return pd.read_csv("large_file.csv")
-   
+ ```  
 
 4. *Streamlit App Not Responding:*
    - Ensure you are not running too many heavy computations in the main thread. Offload heavy tasks to background processes if needed.
