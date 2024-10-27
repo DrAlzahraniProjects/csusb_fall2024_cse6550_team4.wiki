@@ -1,4 +1,4 @@
-## 4. GitHub Copilot
+## 1. GitHub Copilot
 
 Role: Real-time coding assistance
 
