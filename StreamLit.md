@@ -154,7 +154,7 @@ python
 import streamlit as st
 import streamlit.components.v1 as components
 
-# Custom component that returns a simple HTML
+### Custom component that returns a simple HTML
 html_string = "<h1>Hello from Custom Component!</h1>"
 components.html(html_string)
 
@@ -170,22 +170,22 @@ Once you've built your application, you may want to deploy it. Here are some pop
 Here's a simple Dockerfile to deploy your Streamlit app:
 
 Dockerfile
-# Use the official Python image from Docker Hub
+### Use the official Python image from Docker Hub
 FROM python:3.8-slim
 
-# Set the working directory
+### Set the working directory
 WORKDIR /app
 
-# Copy requirements file
+### Copy requirements file
 COPY requirements.txt .
 
-# Install dependencies
+### Install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the app code
+### Copy the app code
 COPY . .
 
-# command to run the app
+### command to run the app
 CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
 
 
