@@ -1,12 +1,11 @@
 # Streamlit Documentation
 
 ## Table of Contents
-1. Installation
-2. Configuration
-3. Implementation
-4. Usage
-5. Troubleshooting
-
+#1. Introduction## 
+2. Installation
+3. Configuration
+4. Implementation
+5. Usage
 ## Installation
 To install Streamlit, you need Python installed on your machine. Streamlit supports Python 3.7 through 3.10. You can install Streamlit using pip:
 
