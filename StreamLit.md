@@ -194,7 +194,9 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
 1. *Setting the Page Configuration*:
    ```bash
    st.set_page_config(page_title="Team4ChatBot", layout="wide")
-   ```
+  
+![Screenshot 2024-10-28 010102](https://github.com/user-attachments/assets/c6c48222-5f66-4789-bef1-932ca7eaee49)
+ ```
    - This line configures the title of the web app and sets the layout to wide, allowing for more space on the page.
 
 2. *Loading Custom CSS*:
