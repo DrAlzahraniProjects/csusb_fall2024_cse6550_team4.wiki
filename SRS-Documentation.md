@@ -52,23 +52,44 @@ for
 
 ## 1. Introduction  
 
-This Software Requirements Specification (SRS) document describes the requirements and specifications for the Paper Chatbot, a system designed to facilitate interaction with academic papers. The Paper Chatbot allows users to upload research papers and engage in a conversational interface to ask questions, receive summaries, and clarify complex topics within the document. The primary goal is to enable users, including students, researchers, and professionals, to efficiently extract information from lengthy or complex research papers without the need to read the entire document. This document will serve as a blueprint for the development team, detailing functional and non-functional requirements, system behavior, and anticipated interactions between users and the chatbot.
+This Software Requirements Specification (SRS) document describes the requirements and specifications for the Paper Chatbot, 
+a system designed to facilitate interaction with academic papers. The Paper Chatbot allows users to upload research papers and 
+engage in a conversational interface to ask questions, receive summaries, and clarify complex topics within the document. The 
+primary goal is to enable users, including students, researchers, and professionals, to efficiently extract information from
+lengthy or complex research papers without the need to read the entire document. This document will serve as a blueprint for 
+the development team, detailing functional and non-functional requirements, system behavior between users and the chatbot.
 
 ### 1.1 Purpose  
 
-The purpose of this Software Requirements Specification (SRS) document is to outline the requirements for the development of the Paper Chatbot, an AI-powered tool designed to assist users in extracting, summarizing, and understanding content from academic and research papers. The chatbot will provide an interactive Q&A experience, enabling users to query specific sections of a paper and receive accurate, context-based answers. This SRS will serve as a foundational document to guide the development team, stakeholders, and end-users, ensuring all requirements are thoroughly captured and agreed upon before implementation begins.
+The purpose of this Software Requirements Specification (SRS) document is to outline the requirements for the development of 
+the Paper Chatbot, an AI-powered tool designed to assist users in extracting, summarizing, and understanding content from academic 
+and research papers. The chatbot will provide an interactive Q&A experience, enabling users to query specific sections of a paper 
+and receive accurate, context-based answers. This SRS will serve as a foundational document to guide the development team, 
+stakeholders, and end-users, ensuring all requirements are thoroughly captured and agreed upon before implementation begins.
 
 ### 1.2 Document Conventions  
 
-Throughout this document, we will use a set of conventions to ensure clarity and consistency. Terms such as "system" refer to the Paper Chatbot application, and "user" designates individuals interacting with the system. Requirements are numbered sequentially and prefixed with identifiers for example Functional Requirements (FR). Definitions and abbreviations of technical terms are provided in the glossary section to aid in comprehension.
+Throughout this document, we will use a set of conventions to ensure clarity and consistency. Terms such as "system" refer
+to the Paper Chatbot application, and "user" designates individuals interacting with the system. Requirements are numbered 
+sequentially and prefixed with identifiers for example Functional Requirements (FR). Definitions and abbreviations of technical 
+terms are provided in the glossary section to aid in comprehension.
 
 ### 1.3 Intended Audience and Reading Suggestions  
 
-This SRS is intended for several key audiences, including project stakeholders, developers, testers, and end-users interested in understanding the scope and functionalities of the Paper Chatbot. Stakeholders may focus on sections detailing the chatbot’s product scope and overall description. Developers and testers will find value in the system feature descriptions and the specific requirements. End-users, such as students or researchers, can refer to this document to understand the chatbot’s intended functionality and limitations.
+This SRS is intended for several key audiences, including project stakeholders, developers, testers, and end-users interested
+in understanding the scope and functionalities of the Paper Chatbot. Stakeholders may focus on sections detailing the chatbot’s 
+product scope and overall description. Developers and testers will find value in the system feature descriptions and the specific
+requirements. End-users, such as students or researchers, can refer to this document to understand the chatbot’s intended 
+functionality and limitations.
 
 ### 1.4 Product Scope 
  
-The Paper Chatbot is designed to serve as an advanced assistant for navigating and comprehending research papers. By utilizing natural language processing and machine learning, the chatbot will enable users to interact with content in ways that simplify learning and support research activities. The chatbot will allow users to upload documents, generate summaries, and answer questions based on the content. The system is intended for deployment as a web-based platform accessible via standard web browsers. This scope also includes the Paper Chatbot's potential to integrate into learning management systems or research tools, making it a valuable addition for institutions and individuals alike.
+The Paper Chatbot is designed to serve as an advanced assistant for navigating and comprehending research papers. 
+By utilizing natural language processing and machine learning, the chatbot will enable users to interact with content
+in ways that simplify learning and support research activities. The chatbot will allow users to upload documents, 
+generate summaries, and answer questions based on the content. The system is intended for deployment as a web-based 
+platform accessible via standard web browsers. This scope also includes the Paper Chatbot's potential to integrate into 
+learning management systems or research tools, making it a valuable addition for institutions and individuals alike.
 
 ### 1.5 References  
 
@@ -130,8 +151,8 @@ The chatbot interface consists of a simple chat window where users can type ques
 
 The SE paper chatbot interface is simple and easy to use, making it accessible to people with different levels of technical experience. Built with StreamLit, the interface lets users type in questions, get quick answers, and use other features like giving feedback on how accurate the responses.
 
-# # Fig. 1: Low-Fidelity Diagram for SE Research Paper Chatbot Interface
-
+# # ##  Fig. 1: Low-Fidelity Diagram for SE Research Paper Chatbot Interface
+![SRS image](https://github.com/user-attachments/assets/7543abe5-bf44-454d-9bc3-e72cacfb91ac)
 
 ### 3.2 Hardware Interfaces 
  
