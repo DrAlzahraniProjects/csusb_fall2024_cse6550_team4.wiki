@@ -162,23 +162,6 @@ Here are some ready-to-use examples demonstrating different functionalities:
 - *Iterate*: Experiment with different prompt structures to find the most effective ones.
 - *Context Matters*: Providing sufficient context can help the model generate more relevant outputs.
 
-##### *RetrievalQA*
-   - *Description*: The RetrievalQA class is used to perform question-answering over a set of documents using a retrieval mechanism.
-
-![WhatsApp Image 2024-10-25 at 11 40 27 PM](https://github.com/user-attachments/assets/351d53f7-3ce5-4a8f-aad8-cb5b62dff14e)
-
-
-##### *FAISS*
-   - *Description*: FAISS (Facebook AI Similarity Search) is an efficient library for nearest neighbor search, used here as a vector store to index and retrieve documents based on their embeddings.
-
-![WhatsApp Image 2024-10-25 at 11 40 27 PM (1)](https://github.com/user-attachments/assets/c6078b74-c7fe-4016-841a-d33cd9927f48)
-
-
-##### *HuggingFaceEmbeddings*
-   - *Description*: The HuggingFaceEmbeddings class provides an interface to generate embeddings for documents and queries using models from the Hugging Face Transformers library.
-
-![WhatsApp Image 2024-10-25 at 11 40 28 PM](https://github.com/user-attachments/assets/6b97f4b4-52eb-417e-a9f3-26f8f645f5f0)
-
 ##### *PyPDFDirectoryLoader*
    - *Description*: The PyPDFDirectoryLoader class is used to load PDF documents from a specified directory.
 
@@ -188,6 +171,22 @@ Here are some ready-to-use examples demonstrating different functionalities:
    - *Description*: The Document class represents a text document within the LangChain framework.
 
 ![WhatsApp Image 2024-10-25 at 11 40 28 PM (2)](https://github.com/user-attachments/assets/ed2af5d4-d62f-4f3b-b630-cf427edf62d6)
+ 
+##### *HuggingFaceEmbeddings*
+   - *Description*: The HuggingFaceEmbeddings class provides an interface to generate embeddings for documents and queries using models from the Hugging Face Transformers library.
+
+![WhatsApp Image 2024-10-25 at 11 40 28 PM](https://github.com/user-attachments/assets/6b97f4b4-52eb-417e-a9f3-26f8f645f5f0)
+ 
+##### *FAISS*
+   - *Description*: FAISS (Facebook AI Similarity Search) is an efficient library for nearest neighbor search, used here as a vector store to index and retrieve documents based on their embeddings.
+
+![WhatsApp Image 2024-10-25 at 11 40 27 PM (1)](https://github.com/user-attachments/assets/c6078b74-c7fe-4016-841a-d33cd9927f48)
+
+##### *RetrievalQA*
+   - *Description*: The RetrievalQA class is used to perform question-answering over a set of documents using a retrieval mechanism.
+
+![WhatsApp Image 2024-10-25 at 11 40 27 PM](https://github.com/user-attachments/assets/351d53f7-3ce5-4a8f-aad8-cb5b62dff14e)
+
   
 ### *Troubleshooting*
 
