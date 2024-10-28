@@ -221,11 +221,17 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
    ```
    - This displays the main title of the web application.
 
+![Screenshot 2024-10-28 011133](https://github.com/user-attachments/assets/82312ecb-f1af-4264-b31b-3a6d250b0b7e)
+
+
 4. *Sidebar Header and Metrics*:
    ```bash
    st.sidebar.header("10 Statistics Report")
    ```
    - This creates a header in the sidebar for displaying various statistics about the chatbot.
+
+![Screenshot 2024-10-28 011208](https://github.com/user-attachments/assets/7286a0d3-9d6a-48d0-a441-ab46034fb52b)
+
 
 5. *Displaying Statistics*:
    ```bash
@@ -234,6 +240,9 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
    ```
    - Streamlit's markdown function is used to display a list of statistics in the sidebar, styled with custom CSS.
 
+![Screenshot 2024-10-28 011229](https://github.com/user-attachments/assets/17465464-f776-4d47-b38d-35a3563f533f)
+
+
 6. *Session State Management*:
    ```bash
    if 'chat_history' not in st.session_state:
@@ -241,11 +250,17 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
    ```
    - This checks if a session state variable for chat history exists, and if not, initializes it. Streamlit's session state allows the app to maintain state across user interactions.
 
+![Screenshot 2024-10-28 011253](https://github.com/user-attachments/assets/53ed4f16-53c3-4f7c-a184-1620431b2744)
+
+
 7. *Chat Input Box*:
    ```bash
    user_input = st.chat_input("Message writing assistant")
    ```
    - This creates a chat input field for users to type their messages.
+
+![Screenshot 2024-10-28 011315](https://github.com/user-attachments/assets/bec1f5d9-8740-4593-b2de-b7c49c5fa648)
+
 
 8. *Displaying Loading Spinner*:
    ```bash
