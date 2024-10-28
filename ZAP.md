@@ -441,7 +441,8 @@ Below are the usage steps to effectively use ZAP for web application security te
 * Export Report: After testing, ZAP allows you to generate and export reports in HTML, XML, or JSON formats.
 
   * Go to "_Report" -> "Generate Report_" and choose the format.
-
+![image](https://github.com/user-attachments/assets/f273d500-a2f2-4a75-b63f-3e583d4539e5)
+![image](https://github.com/user-attachments/assets/1c7f2bc6-8b29-4a5a-a4d7-4078ebcae472)
   * Review the detailed findings and use them for further remediation efforts.
 
 **9. Continuous Integration (Optional)**
