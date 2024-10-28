@@ -1,12 +1,11 @@
 # Software Requirements Specification  
 for  
 
-**SE Textbook Chatbot**
+**SE research paper chatbot**
 
----
-
-**Prepared by**  
-**Name**: Bhagavath, Jerripothula (008442740@coyote.csusb.edu)
+**Prepared by** 
+ 
+**Name**: Upputuri, Sai Hemanth(008477008@coyote.csusb.edu)
 
 **Group Name**: [csusb_fall2024_cse6550_team4](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4)  
 
@@ -53,20 +52,27 @@ for
 
 ## 1. Introduction  
 
+This Software Requirements Specification (SRS) document describes the requirements and specifications for the Paper Chatbot, a system designed to facilitate interaction with academic papers. The Paper Chatbot allows users to upload research papers and engage in a conversational interface to ask questions, receive summaries, and clarify complex topics within the document. The primary goal is to enable users, including students, researchers, and professionals, to efficiently extract information from lengthy or complex research papers without the need to read the entire document. This document will serve as a blueprint for the development team, detailing functional and non-functional requirements, system behavior, and anticipated interactions between users and the chatbot.
+
 ### 1.1 Purpose  
-The SE Textbook Chatbot is designed to enhance access to textbook content for students and educators by providing query-based access. It retrieves relevant information from the textbook "Software Engineering: A Practitioner’s Approach," reducing time spent searching for information.
+
+The purpose of this Software Requirements Specification (SRS) document is to outline the requirements for the development of the Paper Chatbot, an AI-powered tool designed to assist users in extracting, summarizing, and understanding content from academic and research papers. The chatbot will provide an interactive Q&A experience, enabling users to query specific sections of a paper and receive accurate, context-based answers. This SRS will serve as a foundational document to guide the development team, stakeholders, and end-users, ensuring all requirements are thoroughly captured and agreed upon before implementation begins.
 
 ### 1.2 Document Conventions  
-This document follows IEEE standards. Requirements are labeled uniquely, such as REQ-1, for easier reference. Headings are organized hierarchically, and key terms are explained in the appendices.
+
+Throughout this document, we will use a set of conventions to ensure clarity and consistency. Terms such as "system" refer to the Paper Chatbot application, and "user" designates individuals interacting with the system. Requirements are numbered sequentially and prefixed with identifiers for example Functional Requirements (FR). Definitions and abbreviations of technical terms are provided in the glossary section to aid in comprehension.
 
 ### 1.3 Intended Audience and Reading Suggestions  
-The audience includes developers, testers, project managers, and end-users. Developers should refer to Sections 3 and 4 for technical details. Testers can find relevant performance requirements in Section 5, while project managers and users should focus on Sections 2 and 4.
 
-### 1.4 Product Scope  
-The SE Textbook Chatbot provides fast access to textbook information with features like citation references and content highlights. The system is scalable, using Docker-based deployment to maintain performance across various platforms.
+This SRS is intended for several key audiences, including project stakeholders, developers, testers, and end-users interested in understanding the scope and functionalities of the Paper Chatbot. Stakeholders may focus on sections detailing the chatbot’s product scope and overall description. Developers and testers will find value in the system feature descriptions and the specific requirements. End-users, such as students or researchers, can refer to this document to understand the chatbot’s intended functionality and limitations.
+
+### 1.4 Product Scope 
+ 
+The Paper Chatbot is designed to serve as an advanced assistant for navigating and comprehending research papers. By utilizing natural language processing and machine learning, the chatbot will enable users to interact with content in ways that simplify learning and support research activities. The chatbot will allow users to upload documents, generate summaries, and answer questions based on the content. The system is intended for deployment as a web-based platform accessible via standard web browsers. This scope also includes the Paper Chatbot's potential to integrate into learning management systems or research tools, making it a valuable addition for institutions and individuals alike.
 
 ### 1.5 References  
-- GitHub Repository: [csusb_fall2024_cse6550_team3](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team3)  
+
+- GitHub Repository: [csusb_fall2024_cse6550_team4](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4)  
 - IEEE SRS Standard Template: [SRS Template](https://dspmuranchi.ac.in/pdf/Blog/srs_template-ieee.pdf)
 
 ---
@@ -74,42 +80,61 @@ The SE Textbook Chatbot provides fast access to textbook information with featur
 ## 2. Overall Description  
 
 ### 2.1 Product Perspective  
-The SE Textbook Chatbot operates as a supplementary educational tool within a university setting. By using Retrieval-Augmented Generation (RAG), it efficiently retrieves and provides contextually relevant textbook content. The system is deployed in Docker containers, ensuring seamless integration and scalability.
 
-### 2.2 Product Features  
-The chatbot processes natural language queries, retrieves relevant textbook sections, and provides citations with direct links to the textbook. It also includes a feedback mechanism for users to rate responses, enabling continuous improvement of the system.
+The Paper Chatbot functions within the broader context of digital tools for knowledge acquisition and academic research assistance. With advancements in artificial intelligence, it has become feasible to design systems that can process, summarize, and analyze documents effectively. The chatbot seeks to bridge the gap between users and dense academic texts, enabling users to ask questions in conversational language and receive targeted, concise answers. Compared to traditional text analysis tools, the Paper Chatbot offers an interactive approach, empowering users to query specific document sections, understand complex topics more easily, and extract actionable insights from lengthy papers.
+
+### 2.2 Product Features 
+ 
+The Paper Chatbot will provide several primary functions to users. First, it allows users to upload and process documents, extracting and storing text for efficient querying. Following the upload, users can request a summary, which condenses the document's content into an easily digestible format. The core functionality lies in the chatbot’s ability to respond to user questions based on the document's contents, parsing user inputs and returning contextually relevant responses. Additionally, the chatbot will provide in-text references or citations within responses, ensuring users understand the information source.
 
 ### 2.3 User Classes and Characteristics  
-- **Students**: Can use the chatbot to retrieve textbook content for academic work.
-- **Teachers**: Can use the chatbot to reference content for teaching purposes.
+
+The chatbot is designed with several user types in mind. Students represent a primary user group, typically seeking assistance in understanding complex academic content for their studies. Researchers form another significant user base, as they often need to identify relevant information quickly within extensive research papers. Lastly, Professionals who rely on technical literature in fields such as engineering, law, or medicine may use the chatbot to obtain quick summaries and extract specific insights without needing to read through every detail manually. Each user class is characterized by a need for reliable, accurate, and clear information processing within the chatbot environment.
 
 ### 2.4 Operating Environment  
-The system runs in Dockerized environments, accessible through common web browsers like Chrome and Edge on both desktop and mobile devices.
 
-### 2.5 Design and Implementation Constraints  
+The Paper Chatbot will operate as a web-based application accessible on various devices, including desktops, laptops, and tablets. The application is optimized for compatibility with major operating systems, including Windows, macOS, and Linux. The Paper Chatbot system can be hosted either on university servers or in the cloud, depending on how it's set up. This setup is built to handle a large number of users, allowing up to 100 people to use it at the same time, while keeping response times under 3 seconds.
+
+Using cloud-based hosting makes it easier to update and maintain the chatbot without needing to take it offline, so users always have access to the latest version. The system can also connect with the university’s login system, so only authorized users, like students and teachers, are able to access the chatbot’s features.
+
+### 2.5 Design and Implementation Constraints 
+
+The SE paper chatbot is designed and set up with specific requirements to ensure it runs smoothly and meets high standards for performance and security. It uses several advanced AI tools, such as ChatGPT and LangChain, for natural language processing, and FAISS for quick document searches. The chatbot also includes Mistral 7b, a powerful language model that improves response quality. To manage the large datasets it uses, the system relies on NeMo Curator, and NeMo Guardrails is in place to ensure all chatbot responses meet safety and appropriateness standards.
+
+To make it easy to scale, the chatbot runs inside Docker containers, which package all necessary files, like the main application, configuration files, and dependencies, to keep everything organized and easily deployable. The chatbot is available on port 5004 for Team 4's deployment and can support up to 100 users at once, with response times under 3 seconds. For security, there’s Denial-of-Service (DoS) protection, which limits users to 10 queries per minute to prevent overloading the system.
+ 
 - **Natural Language Processing**: The chatbot uses AI models, including ChatGPT and LangChain, to handle natural language queries. FAISS is used for fast document retrieval.
 - **Language Model**: Mistral 7b is employed to enhance the chatbot’s response quality.
 - **Dataset Management**: NeMo Curator manages large datasets that drive document retrieval.
 - **Safety and Interaction Guidelines**: NeMo Guardrails ensures the chatbot adheres to safety and content guidelines.
 - **Docker Deployment**: The chatbot is packaged in Docker containers, with components like `app.py`, `Dockerfile`, and `requirements.txt` ensuring consistent performance.
-- **Scalability**: The system supports up to 100 concurrent users and ensures a response time under 3 seconds. Port 5003 is used for Team 3’s deployment.
+- **Scalability**: The system supports up to 100 concurrent users and ensures a response time under 3 seconds. Port 5004 is used for Team 4’s deployment.
 - **DoS Protection**: To avoid overload, users are limited to 10 queries per minute.
 - **GitHub Features**: Various GitHub tools like **Pages**, **Wiki**, **Copilot**, **Projects**, **Issue Tracking**, and **Pull Requests** support development, documentation, and collaboration.
 
 ### 2.6 User Documentation  
-Detailed user and developer documentation is available through GitHub, including setup guides and interactive tutorials via Jupyter Notebooks.
+The SE paper chatbot project offers detailed documentation to help both developers and users understand and work with the system. The README file covers the project’s goals, how to install it, and how to deploy the chatbot using Docker. It also gives a quick overview of the main technologies the chatbot uses, like ChatGPT, FAISS, LangChain, and Mistral 7b.
+
+There’s also a Wiki, which serves as a central place for more detailed information, including the Software Requirements Specification (SRS), architecture design, and a step-by-step setup guide. Additionally, a Jupyter Notebook is included, providing an interactive way for users and developers to explore the chatbot’s features. The notebook explains key code elements, offers tutorials, and demonstrates how the chatbot processes queries and retrieves information, which is especially helpful for users who want a deeper technical understanding of the system.
 
 ### 2.7 Assumptions and Dependencies  
-The system relies on university infrastructure for authentication and cloud services for scalability and uptime.
+The successful implementation of the chatbot assumes that the documents uploaded are in English and formatted correctly for text extraction. Dependencies include the availability and compatibility of LLM (Large language model) frameworks and libraries for PDF processing. Additionally, we assume that users have access to reliable internet to interact with the online platform effectively.
 
 ---
 
 ## 3. External Interface Requirements  
 
-### 3.1 User Interfaces  
-The chatbot’s interface allows users to input queries, view results in real-time, and access feedback statistics on system performance.
+### 3.1 User Interfaces 
+ 
+The chatbot interface consists of a simple chat window where users can type questions and receive answers, a file upload button for document submission, and a response window displaying answers. The user interface should be intuitive, with minimal input fields and buttons, ensuring that users of all technical skill levels can navigate the application easily.
 
-### 3.2 Hardware Interfaces  
+The SE paper chatbot interface is simple and easy to use, making it accessible to people with different levels of technical experience. Built with StreamLit, the interface lets users type in questions, get quick answers, and use other features like giving feedback on how accurate the responses.
+
+# # Fig. 1: Low-Fidelity Diagram for SE Research Paper Chatbot Interface
+
+
+### 3.2 Hardware Interfaces 
+ 
 The system operates on university or cloud-based servers that run Docker containers. The servers must handle multiple users simultaneously and maintain quick response times.
 
 ### 3.3 Software Interfaces  
