@@ -298,17 +298,17 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
     ```
    - The loop dynamically displays user and bot messages in Streamlit.
 
+![Screenshot 2024-10-28 014157](https://github.com/user-attachments/assets/63f33739-7555-4eae-9dbd-1c66284673f2)
+
+
 12. *Chat History Management*:
     ```bash
     st.session_state.chat_history.append({"role": "user", "content": user_input})
     ```
    - Session state manages chat history, preserving context for conversations.
 
-13. *Markdown for Rich Text Formatting*:
-    ```bash
-    st.markdown(f"\n\nReferences: {citations}")
-    ```
-   - Markdown enables rich text formatting for visually appealing content inclusion.
+![Screenshot 2024-10-28 014253](https://github.com/user-attachments/assets/d2c5ae58-0465-497f-85c6-97f782d23287)
+
 
 ## Troubleshooting
 If you encounter issues while using Streamlit, consider the following solutions:
