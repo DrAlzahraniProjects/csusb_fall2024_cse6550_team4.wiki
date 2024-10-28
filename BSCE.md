@@ -113,8 +113,6 @@ You can also click on the HTTP History tab to view the list of request history.
 
 - Burp Suite provides various features for web application testing. Here are some essential functionalities:
 
-![image](https://www.stationx.net/wp-content/uploads/2023/04/how-a-proxy-works.png)
-
  #### Intercepting Requests
 
 1. Ensure the Proxy is active and your browser is configured.
