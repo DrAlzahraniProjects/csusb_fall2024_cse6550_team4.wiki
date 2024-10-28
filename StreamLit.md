@@ -268,17 +268,26 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
    ```
    - A spinner is displayed to indicate that a response is being generated, improving user experience by providing feedback during processing.
 
+![Screenshot 2024-10-28 011939](https://github.com/user-attachments/assets/81497bb4-819c-4e81-b1f6-2e7e89c0cb6a)
+
+
 9. *Markdown for User and Bot Messages*:
    ```bash
    st.markdown(f"<div class='user-message'>{user_input}</div>", unsafe_allow_html=True)
    ```
    - Streamlit's markdown function is used to display user messages and bot responses, allowing for custom HTML styles.
 
+![Screenshot 2024-10-28 012006](https://github.com/user-attachments/assets/759b3481-2cea-4b67-963c-2585316dd606)
+
+
 10. *Feedback Mechanism*:
     ```bash
     selected = st.feedback("thumbs")
     ```
     - This line creates a feedback option for users to provide thumbs-up or thumbs-down feedback on the bot's response.
+
+![Screenshot 2024-10-28 012054](https://github.com/user-attachments/assets/2ccf7c9e-b74d-4df7-a3c8-254cf336db7c)
+
 
 ## Troubleshooting
 If you encounter issues while using Streamlit, consider the following solutions:
