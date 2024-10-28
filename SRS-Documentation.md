@@ -102,29 +102,58 @@ learning management systems or research tools, making it a valuable addition for
 
 ### 2.1 Product Perspective  
 
-The Paper Chatbot functions within the broader context of digital tools for knowledge acquisition and academic research assistance. With advancements in artificial intelligence, it has become feasible to design systems that can process, summarize, and analyze documents effectively. The chatbot seeks to bridge the gap between users and dense academic texts, enabling users to ask questions in conversational language and receive targeted, concise answers. Compared to traditional text analysis tools, the Paper Chatbot offers an interactive approach, empowering users to query specific document sections, understand complex topics more easily, and extract actionable insights from lengthy papers.
+The Paper Chatbot functions within the broader context of digital tools for knowledge acquisition and academic 
+research assistance. With advancements in artificial intelligence, it has become feasible to design systems that
+can process, summarize, and analyze documents effectively. The chatbot seeks to bridge the gap between users and
+dense academic texts, enabling users to ask questions in conversational language and receive targeted, concise answers. 
+Compared to traditional text analysis tools, the Paper Chatbot offers an interactive approach, empowering users to 
+query specific document sections, understand complex topics more easily, and extract actionable insights from lengthy papers.
 
 ### 2.2 Product Features 
  
-The Paper Chatbot will provide several primary functions to users. First, it allows users to upload and process documents, extracting and storing text for efficient querying. Following the upload, users can request a summary, which condenses the document's content into an easily digestible format. The core functionality lies in the chatbot’s ability to respond to user questions based on the document's contents, parsing user inputs and returning contextually relevant responses. Additionally, the chatbot will provide in-text references or citations within responses, ensuring users understand the information source.
+The Paper Chatbot will provide several primary functions to users. First, it allows users to upload and process 
+documents, extracting and storing text for efficient querying. Following the upload, users can request a summary, 
+which condenses the document's content into an easily digestible format. The core functionality lies in the chatbot’s
+ability to respond to user questions based on the document's contents, parsing user inputs and returning contextually 
+relevant responses. Additionally, the chatbot will provide in-text references or citations within responses, ensuring 
+users understand the information source.
 
 ### 2.3 User Classes and Characteristics  
 
-The chatbot is designed with several user types in mind. Students represent a primary user group, typically seeking assistance in understanding complex academic content for their studies. Researchers form another significant user base, as they often need to identify relevant information quickly within extensive research papers. Lastly, Professionals who rely on technical literature in fields such as engineering, law, or medicine may use the chatbot to obtain quick summaries and extract specific insights without needing to read through every detail manually. Each user class is characterized by a need for reliable, accurate, and clear information processing within the chatbot environment.
+The chatbot is designed with several user types in mind. Students represent a primary user group, typically seeking 
+assistance in understanding complex academic content for their studies. Researchers form another significant user base,
+as they often need to identify relevant information quickly within extensive research papers. Lastly, Professionals who
+rely on technical literature in fields such as engineering, law, or medicine may use the chatbot to obtain quick summaries 
+and extract specific insights without needing to read through every detail manually. Each user class is characterized by a
+need for reliable, accurate, and clear information processing within the chatbot environment.
 
 ### 2.4 Operating Environment  
 
-The Paper Chatbot will operate as a web-based application accessible on various devices, including desktops, laptops, and tablets. The application is optimized for compatibility with major operating systems, including Windows, macOS, and Linux. The Paper Chatbot system can be hosted either on university servers or in the cloud, depending on how it's set up. This setup is built to handle a large number of users, allowing up to 100 people to use it at the same time, while keeping response times under 3 seconds.
+The Paper Chatbot will operate as a web-based application accessible on various devices, including desktops, laptops, 
+and tablets. The application is optimized for compatibility with major operating systems, including Windows, macOS, and 
+Linux. The Paper Chatbot system can be hosted either on university servers or in the cloud, depending on how it's set up. 
+This setup is built to handle a large number of users, allowing up to 100 people to use it at the same time, while keeping 
+response times under 3 seconds.
 
-Using cloud-based hosting makes it easier to update and maintain the chatbot without needing to take it offline, so users always have access to the latest version. The system can also connect with the university’s login system, so only authorized users, like students and teachers, are able to access the chatbot’s features.
+Using cloud-based hosting makes it easier to update and maintain the chatbot without needing to take it offline, so users
+always have access to the latest version. The system can also connect with the university’s login system, so only 
+authorized users, like students and teachers, are able to access the chatbot’s features.
 
 ### 2.5 Design and Implementation Constraints 
 
-The SE paper chatbot is designed and set up with specific requirements to ensure it runs smoothly and meets high standards for performance and security. It uses several advanced AI tools, such as ChatGPT and LangChain, for natural language processing, and FAISS for quick document searches. The chatbot also includes Mistral 7b, a powerful language model that improves response quality. To manage the large datasets it uses, the system relies on NeMo Curator, and NeMo Guardrails is in place to ensure all chatbot responses meet safety and appropriateness standards.
+The SE paper chatbot is designed and set up with specific requirements to ensure it runs smoothly and meets high 
+standards for performance and security. It uses several advanced AI tools, such as ChatGPT and LangChain, for natural
+language processing, and FAISS for quick document searches. The chatbot also includes Mistral 7b, a powerful language
+model that improves response quality. To manage the large datasets it uses, the system relies on NeMo Curator, and NeMo
+Guardrails is in place to ensure all chatbot responses meet safety and appropriateness standards.
 
-To make it easy to scale, the chatbot runs inside Docker containers, which package all necessary files, like the main application, configuration files, and dependencies, to keep everything organized and easily deployable. The chatbot is available on port 5004 for Team 4's deployment and can support up to 100 users at once, with response times under 3 seconds. For security, there’s Denial-of-Service (DoS) protection, which limits users to 10 queries per minute to prevent overloading the system.
+To make it easy to scale, the chatbot runs inside Docker containers, which package all necessary files, like the main 
+application, configuration files, and dependencies, to keep everything organized and easily deployable. The chatbot is 
+available on port 5004 for Team 4's deployment and can support up to 100 users at once, with response times under 3 seconds. 
+For security, there’s Denial-of-Service (DoS) protection, which limits users to 10 queries per minute to prevent overloading the system.
  
-- **Natural Language Processing**: The chatbot uses AI models, including ChatGPT and LangChain, to handle natural language queries. FAISS is used for fast document retrieval.
+- **Natural Language Processing**: The chatbot uses AI models, including ChatGPT and LangChain, to handle natural 
+language queries. FAISS is used for fast document retrieval.
 - **Language Model**: Mistral 7b is employed to enhance the chatbot’s response quality.
 - **Dataset Management**: NeMo Curator manages large datasets that drive document retrieval.
 - **Safety and Interaction Guidelines**: NeMo Guardrails ensures the chatbot adheres to safety and content guidelines.
@@ -151,49 +180,73 @@ The chatbot interface consists of a simple chat window where users can type ques
 
 The SE paper chatbot interface is simple and easy to use, making it accessible to people with different levels of technical experience. Built with StreamLit, the interface lets users type in questions, get quick answers, and use other features like giving feedback on how accurate the responses.
 
-# # ##  Fig. 1: Low-Fidelity Diagram for SE Research Paper Chatbot Interface
+# Fig. 1: Low-Fidelity Diagram for SE Research Paper Chatbot Interface
 ![SRS image](https://github.com/user-attachments/assets/7543abe5-bf44-454d-9bc3-e72cacfb91ac)
+
+Along with handling queries, the user interface shows feedback statistics. These stats include how many questions have been asked, how accurate the chatbot's responses are, and the common keywords or topics users frequently ask about. There is also a performance dashboard that gives an overview of how well the chatbot is doing, displaying metrics like response times and user satisfaction levels. This dashboard is updated every day, so administrators always have the latest information about the system’s performance
 
 ### 3.2 Hardware Interfaces 
  
-The system operates on university or cloud-based servers that run Docker containers. The servers must handle multiple users simultaneously and maintain quick response times.
+The SE research paper Chatbot doesn't need any special hardware, just standard web-based systems. It can run on university servers or cloud services, using Docker containers to manage its environment. These servers should have enough memory and processing power to support multiple users at the same time and provide real-time responses. They need to be able to handle up to 100 users at once and ensure response times are under 3 seconds. The server setup must also support the chatbot's ability to scale, meaning it can manage changes in user traffic, especially during busy times like exams or assignment deadlines. Additionally, the hardware must follow the university's data protection policies to securely handle and store any user data collected during interactions with the chatbot
 
-### 3.3 Software Interfaces  
-The chatbot integrates with backend systems like **FAISS** and **LangChain** for document retrieval and query processing. Docker containers are used to ensure smooth deployment across platforms.
+### 3.3 Software Interfaces
+  
+The chatbot works with several software components to provide a smooth and efficient user experience. It uses LangChain for natural language processing and FAISS for quick document retrieval, allowing the system to respond to user questions rapidly. These backend systems are essential for managing the chatbot’s main functions effectively. Docker is used to package all parts of the system into a lightweight container, making it easy to deploy the chatbot in different environments while ensuring consistent performance.
+
+The chatbot communicates with users using HTTP/HTTPS protocols, and it supports real-time interaction through technologies like WebSockets. This setup allows for fast, interactive communication, ensuring that responses are delivered within the required 3 seconds. Security tools such as Burp Suite Community Edition (BSCE) and Zed Attack Proxy (ZAP) are used to find and fix any vulnerabilities in the system, while Docker Scout helps identify and address issues within the container environment. This combination of tools helps keep the chatbot secure, responsive, and able to handle increased user demand.
 
 ### 3.4 Communication Interfaces  
-The system communicates over secure HTTP/HTTPS protocols, ensuring fast and secure data transmission between users and the backend.
+
+The chatbot communicates with users using standard HTTP/HTTPS protocols. It will have an API to manage user requests and send back responses. To ensure quick, interactive replies to user questions, the chatbot will also use WebSockets or similar real-time communication methods.Additionally, the system will ensure that communication is secure by following encryption standards to protect user data and maintain privacy. The chatbot will interact with backend services like FAISS and LangChain through internal APIs designed for fast and efficient data retrieval and processing.
 
 ---
 
 ## 4. System Features  
 
 ### 4.1 System Feature 1: Query Answering  
-The chatbot processes queries using natural language understanding tools and retrieves relevant textbook content. Responses include citations and direct links to specific sections of the textbook.
+The main feature of the SE Research Paper Chatbot is its ability to answer user questions based on the research papers. When a user asks a question, the chatbot finds the relevant sections from the textbook and gives a detailed answer. Along with the answer, the chatbot also provides the page number and a direct link to the corresponding page in the Research paper's PDF version. This allows users to check the response by accessing the original content, which boosts the chatbot's credibility and educational value.
+
 
 ### 4.2 System Feature 2: Feedback Mechanism  
-The chatbot allows users to rate its responses. Aggregated feedback data provides insights into system accuracy and performance, driving future improvements.
+
+The chatbot has a feedback system that lets users rate responses as either “right” or “wrong.” This feedback is recorded and stored for future analysis, helping to improve the chatbot's accuracy over time. Users can also see aggregated feedback statistics through the user interface. These statistics offer insights into how well the chatbot is performing, including accuracy rates, user satisfaction levels, and common topics that users marked as correct or incorrect. By showing this feedback to users, the chatbot creates a transparent relationship between the system and its users, encouraging them to participate and trust in the chatbot's abilities.
+
+# Fig.2: Architecture Diagram
+![SRS](https://github.com/user-attachments/assets/4df035b5-6b51-47bf-be4d-19b741e31425)
+
 
 ---
-
 ## 5. Other Nonfunctional Requirements  
 
 ### 5.1 Performance Requirements  
-The system must handle up to 100 concurrent users, providing responses within 3 seconds even during high traffic periods.
+
+Performance is very important for the SE Textbook Chatbot, especially since it will be used in academic settings. The system needs to support up to 100 users at the same time, with each user possibly submitting multiple questions in a short period. To keep things running smoothly, the chatbot is optimized to provide answers within 3 seconds, so users won’t experience delays, even during busy times. The chatbot’s backend is designed to scale horizontally, which means it can add more resources as needed when user demand increases. This helps ensure that the system stays responsive and reliable, even when there are a lot of users. Regular performance testing will be done to make sure the system can meet these standards, especially during critical times like exams.
 
 ### 5.2 Safety Requirements  
-The chatbot adheres to university data protection policies and uses encryption for secure communication. DoS protection limits users to 10 queries per minute.
+The SE Research Paper Chatbot places a strong emphasis on safety to ensure it operates securely and reliably. First, it must follow the data protection policies set by the CSE department and the university. This means handling sensitive user information, such as query history and feedback data, securely. Data transmission will be encrypted, and personal information will only be accessible to authorized personnel.
+
+To protect against Denial-of-Service (DoS) attacks that could overload the system, users are limited to a maximum of 10 queries per minute. If they exceed this limit, they will receive a message asking them to wait for 3 minutes before submitting more queries. This helps safeguard the system’s resources and prevents both intentional and unintentional overloads. In addition to DoS protection, the chatbot will use NeMo Guardrails, a tool designed to help AI applications follow specific safety and interaction guidelines. This will ensure that the chatbot stays within set boundaries and does not generate inappropriate or unsafe responses. NeMo Guardrails will enforce content moderation rules, ensuring the chatbot provides responses that meet educational and institutional standards. This extra layer of protection is crucial for maintaining a secure and trustworthy system.
+
+Furthermore, the chatbot will have regular vulnerability scans using tools like Burp Suite Community Edition (BSCE), Zed Attack Proxy (ZAP), and Docker Scout. These tools will help find and fix any potential security weaknesses. Any issues found during these scans will be addressed promptly, and reports generated will help improve the system’s security over time. Finally, the system will have a solid backup and recovery plan to prevent data loss in case of system failures. This plan ensures that the chatbot remains available to users with minimal downtime and can recover quickly from unexpected crashes or errors.
 
 ### 5.3 Security Requirements  
-The system uses tools like **Burp Suite** and **ZAP** for security testing. Communication is encrypted, and vulnerability scans are conducted regularly.
+
+Security is a top priority for the SE Research Paper Chatbot, especially because it operates in an academic setting where sensitive user data is involved. The system must follow strict security protocols to guard against potential vulnerabilities. Regular security audits are carried out using tools like Burp Suite Community Edition (BSCE), Zed Attack Proxy (ZAP), and Docker Scout to find and fix any weaknesses in the system. These tools help ensure that the chatbot’s containerized environment is secure and that any risks are addressed quickly.
+
+Additionally, the chatbot uses encryption for all communications between users and the server, making sure that sensitive data is protected from unauthorized access. This is especially important for keeping student information safe and maintaining the privacy of user interactions. If there is a system failure, backup and recovery plans are in place to minimize data loss and restore the system to full functionality as quickly as possible.
 
 ### 5.4 Software Quality Attributes  
-The chatbot is designed for 99.9% uptime and modular updates, ensuring minimal disruption during new deployments.
+
+The SE Research Paper Chatbot is built to be highly reliable, easy to maintain, and scalable. The system aims to have 99.9% uptime during the academic year, which means it will always be available for students and teachers when they need it. There are backup and recovery systems in place to protect data in case of a system failure, reducing downtime and minimizing data loss.
+
+The chatbot is also designed to be modular, allowing developers to update individual components without affecting the entire system. This modular approach helps the chatbot adapt and improve over time based on user feedback and new features. Lastly, the system's scalability ensures it can handle more users as more people start using the chatbot.
 
 ---
 
 ## 6. Other Requirements  
-The system must comply with university policies on using third-party tools and services. Administrators are provided with detailed reports on system usage, performance, and user feedback for ongoing monitoring.
+In addition to the functional and non-functional requirements mentioned earlier, the SE Research Paper Chatbot must follow university guidelines for using third-party libraries and services. The chatbot uses GitHub for version control, which means all code changes are tracked, reviewed, and approved through pull requests. It also relies on cloud infrastructure to host its services, which helps with scalability and cost-effectiveness.
+
+Any updates or changes to the chatbot need to be thoroughly tested in a staging environment before being deployed to the live system. This helps ensure that the system stays stable and that any issues are found and fixed before they impact end-users. Additionally, the system should provide administrators with detailed usage reports so they can monitor performance, user engagement, and feedback trends.
 
 ---
 
@@ -216,10 +269,18 @@ The system must comply with university policies on using third-party tools and s
 
 
 ### Appendix B: Analysis Models  
-The chatbot follows a modular architecture, integrating **RAG** for enhanced document retrieval and response generation. Queries are processed by **LangChain**, with relevant content retrieved by **FAISS**. **ChatGPT** then generates detailed responses, enriched with citations and links.
+The SE Research Paper Chatbot is designed with a modular system, ensuring that different components work together smoothly to provide accurate and quick responses to user questions. It uses a Retrieval-Augmented Generation (RAG) architecture, which combines document retrieval with AI-generated responses.
+
+When a user submits a question through the chatbot interface, the backend processes the input using LangChain, which helps understand the query and find the right response. The system then uses FAISS to pull relevant sections from the e-version of "Software Engineering: A Practitioner’s Approach." After gathering the needed information, a generative AI model like ChatGPT creates a detailed answer, which is presented to the user along with citations and highlighted sections from the textbook.
+
+Throughout this process, NeMo Guardrails ensures that the chatbot follows predefined safety and content guidelines, providing accurate and appropriate answers. There’s also a feedback mechanism that lets users rate how correct the responses are, and all feedback is collected and stored for future improvements. Various performance metrics, such as response times and accuracy rates, are continuously monitored to make sure the chatbot stays responsive and efficient, even when user demand varies.
+
+Security is a key part of the chatbot’s design. To prevent overload and ensure fair use of resources, a DoS Protection system limits users to 10 queries per minute. Additionally, vulnerability scanning tools like Burp Suite Community Edition (BSCE), Zed Attack Proxy (ZAP), and Docker Scout are used to identify and fix security risks. These tools help ensure that the system operates securely and complies with the university's data protection policies.
 
 ### Appendix C: Project Data  
+
 Key metrics tracked include:
+
 - **chatbotResponseTime**: Measures response time (target: <3 seconds).
 - **concurrentUsers**: Tracks system load (up to 100 users).
 - **feedbackRating**: User feedback on response quality.
