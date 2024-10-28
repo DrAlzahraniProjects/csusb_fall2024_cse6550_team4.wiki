@@ -296,19 +296,19 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
         else:
             st.markdown(f"{message['content']}") 
     ```
-   - This loop iterates through the chat history stored in the session state and dynamically renders both user and bot messages on the page. Streamlit efficiently updates the UI to reflect the current chat state without needing to reload the entire app.
+   - The loop dynamically displays user and bot messages in Streamlit.
 
 12. *Chat History Management*:
     ```bash
     st.session_state.chat_history.append({"role": "user", "content": user_input})
     ```
-   - The chat history is managed using Streamlit’s session state, allowing the app to remember past interactions. This is crucial for creating a conversational experience where the context is preserved.
+   - Session state manages chat history, preserving context for conversations.
 
 13. *Markdown for Rich Text Formatting*:
     ```bash
     st.markdown(f"\n\nReferences: {citations}")
     ```
-   - Streamlit's markdown feature allows for rich text formatting, making it easy to include references or additional information in a visually appealing way.
+   - Markdown enables rich text formatting for visually appealing content inclusion.
 
 ## Troubleshooting
 If you encounter issues while using Streamlit, consider the following solutions:
