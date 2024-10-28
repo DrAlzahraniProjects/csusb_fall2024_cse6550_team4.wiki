@@ -61,6 +61,7 @@ name = st.text_input("Enter your name")
 if name:
     st.write(f"Hello, {name}!")
 ```
+![Screenshot 2024-10-28 015859](https://github.com/user-attachments/assets/9314257b-1da2-4e1f-9a19-3f390187b660)
 
 ### Running Your Streamlit App
 To run your Streamlit app, use the following command in your terminal:
@@ -89,6 +90,7 @@ def increment_counter():
 st.button("Increment", on_click=increment_counter)
 st.write("Counter value:", st.session_state.counter)
 ```
+![Screenshot 2024-10-28 015755](https://github.com/user-attachments/assets/c238d25f-93e8-402d-b3cd-378468c5b3c3)
 
 #### 2. *File Uploads*
 You can allow users to upload files using the st.file_uploader widget.
@@ -101,6 +103,7 @@ if uploaded_file is not None:
     df = pd.read_csv(uploaded_file)
     st.write(df)
 ```
+![Screenshot 2024-10-28 015652](https://github.com/user-attachments/assets/79d83366-7c50-467c-a6c0-c3be325a2233)
 
 #### 3. *Charts and Visualization*
 Streamlit supports various types of visualizations. Here’s how to create a simple line chart.
@@ -116,6 +119,7 @@ y = np.sin(x)
 ### Display line chart
 st.line_chart(y)
 ```
+![Screenshot 2024-10-28 015527](https://github.com/user-attachments/assets/f6856eef-a179-4da9-a2a0-1f15eaddcc26)
 
 ### Layout and Sidebar
 You can organize your app layout using columns and sidebars.
@@ -135,6 +139,7 @@ if option == "Option 1":
 else:
     st.write("You selected Option 2")
 ```
+![Screenshot 2024-10-28 015340](https://github.com/user-attachments/assets/7fe0eccf-9ade-4e62-ba91-088b3871ab08)
 
 ## Usage
 Streamlit provides a wide range of functionalities for building interactive web applications. Here are some key components you can use:
