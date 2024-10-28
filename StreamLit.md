@@ -189,6 +189,70 @@ COPY . .
 ### command to run the app
 CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
 ```
+### Usage of Streamlit in the Code
+
+1. *Setting the Page Configuration*:
+   ```bash
+   st.set_page_config(page_title="Team4ChatBot", layout="wide")
+   ```
+   - This line configures the title of the web app and sets the layout to wide, allowing for more space on the page.
+
+2. *Loading Custom CSS*:
+   ```bash
+   with open(css_file_path) as f:
+       st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
+   ```
+   - Streamlit allows for the inclusion of custom HTML and CSS, which is used here to style the chat application.
+
+3. *Creating the Title*:
+   ```bash
+   st.title("Team4 Chatbot")
+   ```
+   - This displays the main title of the web application.
+
+4. *Sidebar Header and Metrics*:
+   ```bash
+   st.sidebar.header("10 Statistics Report")
+   ```
+   - This creates a header in the sidebar for displaying various statistics about the chatbot.
+
+5. *Displaying Statistics*:
+   ```bash
+   for question in questions:
+       st.sidebar.markdown(f'<div class="question-box">{question}</div>', unsafe_allow_html=True)
+   ```
+   - Streamlit's markdown function is used to display a list of statistics in the sidebar, styled with custom CSS.
+
+6. *Session State Management*:
+   ```bash
+   if 'chat_history' not in st.session_state:
+       st.session_state.chat_history = []
+   ```
+   - This checks if a session state variable for chat history exists, and if not, initializes it. Streamlit's session state allows the app to maintain state across user interactions.
+
+7. *Chat Input Box*:
+   ```bash
+   user_input = st.chat_input("Message writing assistant")
+   ```
+   - This creates a chat input field for users to type their messages.
+
+8. *Displaying Loading Spinner*:
+   ```bash
+   with st.spinner("Response Generating, please wait..."):
+   ```
+   - A spinner is displayed to indicate that a response is being generated, improving user experience by providing feedback during processing.
+
+9. *Markdown for User and Bot Messages*:
+   ```bash
+   st.markdown(f"<div class='user-message'>{user_input}</div>", unsafe_allow_html=True)
+   ```
+   - Streamlit's markdown function is used to display user messages and bot responses, allowing for custom HTML styles.
+
+10. *Feedback Mechanism*:
+    ```bash
+    selected = st.feedback("thumbs")
+    ```
+    - This line creates a feedback option for users to provide thumbs-up or thumbs-down feedback on the bot's response.
 
 ## Troubleshooting
 If you encounter issues while using Streamlit, consider the following solutions:
