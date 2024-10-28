@@ -429,6 +429,9 @@ Below are the usage steps to effectively use ZAP for web application security te
 **7. **Use Additional Tools****
 
 * **Forced Browsing:** ZAP can try to access hidden or non-linked resources using a wordlist. Right-click the target site and select "Attack" -> "Forced Browse" to run this.
+![Screenshot (10)](https://github.com/user-attachments/assets/07b4fc9a-b1b1-4792-89b0-09ccce05c1ec)
+![Screenshot (11)](https://github.com/user-attachments/assets/010472b1-53a9-48cd-a556-84433a61f696)
+
 
 * **Fuzzer:** Use the "Fuzzer" tool to perform parameter fuzzing on GET/POST parameters or headers. This is helpful in finding input validation vulnerabilities.
 
