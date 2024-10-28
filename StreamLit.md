@@ -212,6 +212,9 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
    ```
    - Streamlit allows for the inclusion of custom HTML and CSS, which is used here to style the chat application.
 
+![Screenshot 2024-10-28 010908](https://github.com/user-attachments/assets/5505c6f6-9a02-4187-86cb-2fd4cda866a5)
+
+
 3. *Creating the Title*:
    ```bash
    st.title("Team4 Chatbot")
