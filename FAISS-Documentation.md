@@ -175,7 +175,7 @@ pip install faiss-cpu numpy
 
   ```python
   print("Total vectors in index:", index.ntotal)
-```
+  ```
 
 - **Print Paths and Configurations**: Add print statements to verify paths, configurations, and other important variables. This helps confirm that directories, file paths, and configurations are set up correctly:
 ```python
