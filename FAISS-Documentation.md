@@ -170,12 +170,14 @@ pip install faiss-cpu numpy
 ```
 
 Debugging Tips
+
 Check Vector Count: Use index.ntotal to verify the total number of vectors in the index, ensuring data has been added correctly:
 
 ```python
 print("Total vectors in index:", index.ntotal)
-Print Paths and Configurations: Add print statements to verify paths, configurations, and other important variables during troubleshooting:
 ```
+
+Print Paths and Configurations: Add print statements to verify paths, configurations, and other important variables during troubleshooting:
 
 ```python
 print("Directory path:", directory_path)
