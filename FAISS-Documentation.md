@@ -113,3 +113,39 @@ loaded_index = faiss.read_index(index_path)
 print(f"FAISS index loaded from {index_path}.")
 ```
 ![4](https://private-user-images.githubusercontent.com/145808883/382132712-22661700-8eb3-4b0f-9a4b-3b493ff78375.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA0MTQzMjYsIm5iZiI6MTczMDQxNDAyNiwicGF0aCI6Ii8xNDU4MDg4ODMvMzgyMTMyNzEyLTIyNjYxNzAwLThlYjMtNGIwZi05YTRiLTNiNDkzZmY3ODM3NS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQxMDMxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MTAzMVQyMjMzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT05M2EwOWIzYWFiNTM5NzVlYjJlMjg1MzhlNzBmMzA1YzI4ODA4ZjhiMmZjMmM2NTY3ZDVlYWJlMWNiYzliYTlkJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.CIoyiokQ_A9m8MAPryTSD9c80TEbsVrUhduhGXY7n-o)
+
+## 4. Usage  
+
+### Similarity Search  
+FAISS enables similarity search by creating an index to retrieve vectors based on cosine similarity. The example below normalizes query and data vectors to ensure accurate search results.
+
+```python
+import numpy as np
+import faiss
+
+# Define vector dimensionality
+dimension = 128
+
+# Create an index for cosine similarity
+index = faiss.IndexFlatIP(dimension)
+
+# Generate random data, normalize it for cosine similarity, and add to index
+num_vectors = 1000
+vectors = np.random.random((num_vectors, dimension)).astype('float32')
+faiss.normalize_L2(vectors)
+index.add(vectors)
+print("FAISS index created and data added for similarity search.")
+
+# Define and normalize query vector
+query_vector = np.random.random((1, dimension)).astype('float32')
+faiss.normalize_L2(query_vector)
+
+# Search for the 5 most similar vectors
+k = 5
+distances, indices = index.search(query_vector, k)
+
+# Display search results
+print("Top 5 results (indices):", indices)
+print("Top 5 distances (similarities):", distances)
+```
+![5](https://private-user-images.githubusercontent.com/145808883/382132692-b2dad5f5-7eda-4304-8e7e-49111acc47a1.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA0MTQzMjYsIm5iZiI6MTczMDQxNDAyNiwicGF0aCI6Ii8xNDU4MDg4ODMvMzgyMTMyNjkyLWIyZGFkNWY1LTdlZGEtNDMwNC04ZTdlLTQ5MTExYWNjNDdhMS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQxMDMxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MTAzMVQyMjMzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0wMjhhMGEzNzI4YTFjNWY4MjU5ODg3ZjIwOTE5ZDNmOGFhN2NkYzIwMWYxM2Y3Y2I2MWYxYjE5ZDQ1ZWUzMTBmJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.atY9DtKOrp-cC1S6I4FiL_cpPFrGQXeER3LahqoxIhs)
