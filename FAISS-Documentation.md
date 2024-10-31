@@ -55,3 +55,26 @@ print("Directory setup complete.")
 ```
 ![2](https://private-user-images.githubusercontent.com/145808883/382132708-859fbb5f-3e98-4946-841a-e186540730a2.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA0MTQzMjYsIm5iZiI6MTczMDQxNDAyNiwicGF0aCI6Ii8xNDU4MDg4ODMvMzgyMTMyNzA4LTg1OWZiYjVmLTNlOTgtNDk0Ni04NDFhLWUxODY1NDA3MzBhMi5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQxMDMxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MTAzMVQyMjMzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT00ZWJkZDg0ZWE4YzU0MzEyN2VkMWFlY2I0N2ExNTk3OWU2NzM4YTc4M2E3ZTYxZjBjNGUwOWY4Y2Y3MmEzZTg0JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.fKRkFd7cdI2I_Zkq4u2Se92PKFjUayk0w5GiBH_trh8)
 
+## 3. Implementation  
+Before utilizing FAISS, you must create an index and populate it with data. Below is an example of setting up a FAISS index with random data using cosine similarity.
+
+```python
+import numpy as np
+import faiss
+
+# Define the dimensionality of the vectors
+dimension = 128  # Example vector dimension
+
+# Create a FAISS index with cosine similarity
+index = faiss.IndexFlatIP(dimension)
+
+# Generate random vectors, normalize them, and add to index
+num_vectors = 1000
+vectors = np.random.random((num_vectors, dimension)).astype('float32')
+faiss.normalize_L2(vectors)
+
+# Add vectors to the FAISS index
+index.add(vectors)
+print("FAISS index created and data added.")
+```
+![3](https://private-user-images.githubusercontent.com/145808883/382132710-217ab09f-4274-4d75-91a5-51a72a3d19b3.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA0MTQzMjYsIm5iZiI6MTczMDQxNDAyNiwicGF0aCI6Ii8xNDU4MDg4ODMvMzgyMTMyNzEwLTIxN2FiMDlmLTQyNzQtNGQ3NS05MWE1LTUxYTcyYTNkMTliMy5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQxMDMxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MTAzMVQyMjMzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT01YjIwNTljMTdkYWQ4MDRjMzYxMjEwYjFkMjliYjMwNzM3ZDZmYTY0YTA0MDg1ZTEzYzVjMGMxYzNhNjI4YmE5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.wv3iyAa6xrEpC8hqB97A8PZZ1KhAjwtmcbf7BsFxmQA)
