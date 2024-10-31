@@ -184,8 +184,10 @@ print("Index path:", index_path)
 print("FAISS index configuration:", index)
 ```
 
+- **Confirm Dimensions**: To avoid dimension mismatch errors, check that the dimensions of vectors align with the index's configuration. For example, if the index is set up for 128 dimensions, ensure all vectors have 128 dimensions.
+
+- **Reinstall Libraries**: If import errors occur, it can be helpful to reinstall libraries to ensure compatibility. Run:
+
 ```python
-print("Directory path:", directory_path)
-print("Index path:", index_path)
-print("FAISS index configuration:", index)
+pip install --upgrade faiss-cpu numpy
 ```
