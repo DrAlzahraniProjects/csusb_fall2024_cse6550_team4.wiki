@@ -78,3 +78,38 @@ index.add(vectors)
 print("FAISS index created and data added.")
 ```
 ![3](https://private-user-images.githubusercontent.com/145808883/382132710-217ab09f-4274-4d75-91a5-51a72a3d19b3.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA0MTQzMjYsIm5iZiI6MTczMDQxNDAyNiwicGF0aCI6Ii8xNDU4MDg4ODMvMzgyMTMyNzEwLTIxN2FiMDlmLTQyNzQtNGQ3NS05MWE1LTUxYTcyYTNkMTliMy5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQxMDMxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MTAzMVQyMjMzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT01YjIwNTljMTdkYWQ4MDRjMzYxMjEwYjFkMjliYjMwNzM3ZDZmYTY0YTA0MDg1ZTEzYzVjMGMxYzNhNjI4YmE5JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.wv3iyAa6xrEpC8hqB97A8PZZ1KhAjwtmcbf7BsFxmQA)
+
+Loading the FAISS Index
+After creating an index, you can save it to a file and load it as needed. The example below demonstrates saving and loading the FAISS index.
+
+```python
+import numpy as np
+import faiss
+import os
+
+# Define dimensions and create cosine similarity index
+dimension = 128
+index = faiss.IndexFlatIP(dimension)
+
+# Generate and normalize data, then add to index
+num_vectors = 1000
+vectors = np.random.random((num_vectors, dimension)).astype('float32')
+faiss.normalize_L2(vectors)
+index.add(vectors)
+print("FAISS index created and populated.")
+
+# Set up directory path for saving
+directory_path = "faiss_indexes_cosine"
+if not os.path.exists(directory_path):
+    os.makedirs(directory_path)
+
+# Save the FAISS index
+index_path = os.path.join(directory_path, "my_faiss_cosine_index.index")
+faiss.write_index(index, index_path)
+print(f"FAISS index saved at {index_path}.")
+
+# Load the FAISS index from file
+loaded_index = faiss.read_index(index_path)
+print(f"FAISS index loaded from {index_path}.")
+```
+![4](https://private-user-images.githubusercontent.com/145808883/382132712-22661700-8eb3-4b0f-9a4b-3b493ff78375.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA0MTQzMjYsIm5iZiI6MTczMDQxNDAyNiwicGF0aCI6Ii8xNDU4MDg4ODMvMzgyMTMyNzEyLTIyNjYxNzAwLThlYjMtNGIwZi05YTRiLTNiNDkzZmY3ODM3NS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQxMDMxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MTAzMVQyMjMzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT05M2EwOWIzYWFiNTM5NzVlYjJlMjg1MzhlNzBmMzA1YzI4ODA4ZjhiMmZjMmM2NTY3ZDVlYWJlMWNiYzliYTlkJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.CIoyiokQ_A9m8MAPryTSD9c80TEbsVrUhduhGXY7n-o)
