@@ -169,12 +169,12 @@ If you face import errors, check that all required libraries are installed. You 
 pip install faiss-cpu numpy
 ```
 
-Debugging Tips
+### Debugging Tips
 
-Check Vector Count: Use index.ntotal to verify the total number of vectors in the index, ensuring data has been added correctly:
+- **Check Vector Count**: Use `index.ntotal` to verify the total number of vectors in the index. This ensures that data has been added correctly:
 
-```python
-print("Total vectors in index:", index.ntotal)
+  ```python
+  print("Total vectors in index:", index.ntotal)
 ```
 
 Print Paths and Configurations: Add print statements to verify paths, configurations, and other important variables during troubleshooting:
