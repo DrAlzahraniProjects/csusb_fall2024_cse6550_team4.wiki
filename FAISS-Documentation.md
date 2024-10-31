@@ -26,3 +26,32 @@ pip install faiss-cpu
 
 ![faiss installation](https://private-user-images.githubusercontent.com/145808883/382132702-5f8d3f4a-8642-482e-a481-b5ab42def44e.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA0MTQzMjYsIm5iZiI6MTczMDQxNDAyNiwicGF0aCI6Ii8xNDU4MDg4ODMvMzgyMTMyNzAyLTVmOGQzZjRhLTg2NDItNDgyZS1hNDgxLWI1YWI0MmRlZjQ0ZS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQxMDMxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MTAzMVQyMjMzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT02ZDhkNDQ0OGM4ODIyY2QxMTE0YjFhMjNjNzhmOTI5Nzc4MzE1NDY4MTRiMGU1M2JlM2NjYmY1MGNjZGQ0NTAxJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.a6gYu38bgjpbvViXkXVH11qw_FljyHQseh0mmJS7r34)
 
+## 2. Configuration  
+FAISS offers flexibility in configurations, allowing for various index types based on your data requirements. You can configure indexes and directories to store data efficiently.
+
+### Index Types  
+FAISS provides multiple index types that support different data sizes and retrieval needs:
+
+- **IndexFlatL2**: Employs exact nearest neighbor search with Euclidean distance, ideal for smaller datasets.
+- **IndexIVFFlat**: Suitable for large datasets that require approximate nearest neighbor searches, providing a good balance between speed and accuracy.
+- **IndexHNSWFlat**: Uses hierarchical graph-based search for efficient and accurate searches.
+
+### Directory Setup for FAISS Indexes  
+To manage FAISS indexes, create a designated directory for storing them:
+
+```python
+import os
+
+# Define the directory path for storing FAISS index
+directory_path = "faiss_indexes"
+
+# Create the directory if it does not exist
+if not os.path.exists(directory_path):
+    os.makedirs(directory_path)
+
+# Specify the full path for the index file
+index_path = os.path.join(directory_path, "faiss_index.index")
+print("Directory setup complete.")
+```
+![2](https://private-user-images.githubusercontent.com/145808883/382132708-859fbb5f-3e98-4946-841a-e186540730a2.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA0MTQzMjYsIm5iZiI6MTczMDQxNDAyNiwicGF0aCI6Ii8xNDU4MDg4ODMvMzgyMTMyNzA4LTg1OWZiYjVmLTNlOTgtNDk0Ni04NDFhLWUxODY1NDA3MzBhMi5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQxMDMxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MTAzMVQyMjMzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT00ZWJkZDg0ZWE4YzU0MzEyN2VkMWFlY2I0N2ExNTk3OWU2NzM4YTc4M2E3ZTYxZjBjNGUwOWY4Y2Y3MmEzZTg0JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.fKRkFd7cdI2I_Zkq4u2Se92PKFjUayk0w5GiBH_trh8)
+
