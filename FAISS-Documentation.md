@@ -149,3 +149,36 @@ print("Top 5 results (indices):", indices)
 print("Top 5 distances (similarities):", distances)
 ```
 ![5](https://private-user-images.githubusercontent.com/145808883/382132692-b2dad5f5-7eda-4304-8e7e-49111acc47a1.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA0MTQzMjYsIm5iZiI6MTczMDQxNDAyNiwicGF0aCI6Ii8xNDU4MDg4ODMvMzgyMTMyNjkyLWIyZGFkNWY1LTdlZGEtNDMwNC04ZTdlLTQ5MTExYWNjNDdhMS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQxMDMxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MTAzMVQyMjMzNDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0wMjhhMGEzNzI4YTFjNWY4MjU5ODg3ZjIwOTE5ZDNmOGFhN2NkYzIwMWYxM2Y3Y2I2MWYxYjE5ZDQ1ZWUzMTBmJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.atY9DtKOrp-cC1S6I4FiL_cpPFrGQXeER3LahqoxIhs)
+
+## 5. Troubleshooting  
+
+### Directory Not Found  
+If you encounter an error such as “No such file or directory,” ensure that the directory for the index path exists before attempting to save the FAISS index:
+
+```python
+if not os.path.exists(directory_path):
+    os.makedirs(directory_path)
+```
+
+Dimension Mismatch
+Make sure that the vector dimensionality matches the index configuration. For example, if you have created an index with dimension = 128, ensure all vectors being added to the index have 128 dimensions.
+
+Import Errors
+If you face import errors, check that all required libraries are installed. You can install FAISS and numpy using the following command:
+```python
+pip install faiss-cpu numpy
+```
+
+Debugging Tips
+Check Vector Count: Use index.ntotal to verify the total number of vectors in the index, ensuring data has been added correctly:
+
+```python
+print("Total vectors in index:", index.ntotal)
+Print Paths and Configurations: Add print statements to verify paths, configurations, and other important variables during troubleshooting:
+```
+
+```python
+print("Directory path:", directory_path)
+print("Index path:", index_path)
+print("FAISS index configuration:", index)
+```
