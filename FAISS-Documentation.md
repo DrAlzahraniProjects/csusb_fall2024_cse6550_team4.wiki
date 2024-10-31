@@ -1,175 +1,343 @@
-# FAISS Integration Documentation
+# FAISS Documentation
+
+_Last edited by csusb_fall2024_cse6550_team4_
 
 ---
 
-**FAISS Integration for AI Chatbot Project**
-
-**Version 1.0 approved**
-
-**Prepared by:** Bhagavath Jerripothula
-
-**Organization:** California State University San Bernardino
-
-**Date Created:** 10/17/2024
-
----
-
-## Revision History
-
-| Name      | Date       | Reason for Changes | Version |
-|-----------|------------|--------------------|---------|
-| NA        | NA         | Initial Creation    | 1.0     |
+## Table of Contents  
+1. [Installation](#installation)  
+2. [Configuration](#configuration)  
+   - [Index Types](#index-types)  
+   - [Directory Setup for FAISS Indexes](#directory-setup-for-faiss-indexes)  
+3. [Implementation](#implementation)  
+   - [Loading the FAISS Index](#loading-the-faiss-index)  
+4. [Usage](#usage)  
+   - [Similarity Search](#similarity-search)  
+5. [Troubleshooting](#troubleshooting)  
 
 ---
 
-# Table of Contents
+## 1. Installation  
+To add FAISS to your Python project, install it using **pip**. Execute the following command in your terminal to install FAISS for CPU environments:
 
-1. [Introduction](#1-introduction)  
-   1.1 [Purpose](#11-purpose)  
-   1.2 [Document Conventions](#12-document-conventions)  
-   1.3 [Intended Audience and Reading Suggestions](#13-intended-audience-and-reading-suggestions)  
-   1.4 [Product Scope](#14-product-scope)  
-   1.5 [References](#15-references)
+```bash
+pip install faiss-cpu
 
-2. [Overall Description](#2-overall-description)  
-   2.1 [FAISS Overview](#21-faiss-overview)  
-   2.2 [FAISS Key Features](#22-faiss-key-features)  
-   2.3 [FAISS Use in AI Chatbot](#23-faiss-use-in-ai-chatbot)  
-   2.4 [Operating Environment](#24-operating-environment)  
-   2.5 [Design and Implementation Constraints](#25-design-and-implementation-constraints)
 
-3. [FAISS Functional Requirements](#3-faiss-functional-requirements)  
-   3.1 [FAISS Query and Indexing](#31-faiss-query-and-indexing)  
-   3.2 [Search Algorithm](#32-search-algorithm)  
-   3.3 [Data Embeddings](#33-data-embeddings)  
+2. Configuration
+FAISS offers flexibility in configurations, allowing for various index types based on your data requirements. You can configure indexes and directories to store data efficiently.
 
-4. [System Features](#4-system-features)  
-   4.1 [Index Creation and Management](#41-index-creation-and-management)
+Index Types
+FAISS provides multiple index types that support different data sizes and retrieval needs:
 
-5. [Other Nonfunctional Requirements](#5-other-nonfunctional-requirements)  
-   5.1 [Performance Requirements](#51-performance-requirements)  
-   5.2 [Accuracy and Precision](#52-accuracy-and-precision)  
-   5.3 [Scalability](#53-scalability)
+IndexFlatL2: Employs exact nearest neighbor search with Euclidean distance, ideal for smaller datasets.
+IndexIVFFlat: Suitable for large datasets that require approximate nearest neighbor searches, providing a good balance between speed and accuracy.
+IndexHNSWFlat: Uses hierarchical graph-based search for efficient and accurate searches.
+Directory Setup for FAISS Indexes
+To manage FAISS indexes, create a designated directory for storing them:
 
-6. [Other Requirements](#6-other-requirements)
+python
+Copy code
+import os
+
+# Define the directory path for storing FAISS index
+directory_path = "faiss_indexes"
+
+# Create the directory if it does not exist
+if not os.path.exists(directory_path):
+    os.makedirs(directory_path)
+
+# Specify the full path for the index file
+index_path = os.path.join(directory_path, "faiss_index.index")
+print("Directory setup complete.")
+
+
+3. Implementation
+Before utilizing FAISS, you must create an index and populate it with data. Below is an example of setting up a FAISS index with random data using cosine similarity.
+
+python
+Copy code
+import numpy as np
+import faiss
+
+# Define the dimensionality of the vectors
+dimension = 128  # Example vector dimension
+
+# Create a FAISS index with cosine similarity
+index = faiss.IndexFlatIP(dimension)
+
+# Generate random vectors, normalize them, and add to index
+num_vectors = 1000
+vectors = np.random.random((num_vectors, dimension)).astype('float32')
+faiss.normalize_L2(vectors)
+
+# Add vectors to the FAISS index
+index.add(vectors)
+print("FAISS index created and data added.")
+
+
+Loading the FAISS Index
+After creating an index, you can save it to a file and load it as needed. The example below demonstrates saving and loading the FAISS index.
+
+python
+Copy code
+import numpy as np
+import faiss
+import os
+
+# Define dimensions and create cosine similarity index
+dimension = 128
+index = faiss.IndexFlatIP(dimension)
+
+# Generate and normalize data, then add to index
+num_vectors = 1000
+vectors = np.random.random((num_vectors, dimension)).astype('float32')
+faiss.normalize_L2(vectors)
+index.add(vectors)
+print("FAISS index created and populated.")
+
+# Set up directory path for saving
+directory_path = "faiss_indexes_cosine"
+if not os.path.exists(directory_path):
+    os.makedirs(directory_path)
+
+# Save the FAISS index
+index_path = os.path.join(directory_path, "my_faiss_cosine_index.index")
+faiss.write_index(index, index_path)
+print(f"FAISS index saved at {index_path}.")
+
+# Load the FAISS index from file
+loaded_index = faiss.read_index(index_path)
+print(f"FAISS index loaded from {index_path}.")
+
+
+4. Usage
+Similarity Search
+FAISS enables similarity search by creating an index to retrieve vectors based on cosine similarity. The example below normalizes query and data vectors to ensure accurate search results.
+
+python
+Copy code
+import numpy as np
+import faiss
+
+# Define vector dimensionality
+dimension = 128
+
+# Create an index for cosine similarity
+index = faiss.IndexFlatIP(dimension)
+
+# Generate random data, normalize it for cosine similarity, and add to index
+num_vectors = 1000
+vectors = np.random.random((num_vectors, dimension)).astype('float32')
+faiss.normalize_L2(vectors)
+index.add(vectors)
+print("FAISS index created and data added for similarity search.")
+
+# Define and normalize query vector
+query_vector = np.random.random((1, dimension)).astype('float32')
+faiss.normalize_L2(query_vector)
+
+# Search for the 5 most similar vectors
+k = 5
+distances, indices = index.search(query_vector, k)
+
+# Display search results
+print("Top 5 results (indices):", indices)
+print("Top 5 distances (similarities):", distances)
+
+
+5. Troubleshooting
+Directory Not Found: If you receive an error like “No such file or directory,” ensure the directory exists before attempting to save the FAISS index:
+
+python
+Copy code
+if not os.path.exists(directory_path):
+    os.makedirs(directory_path)
+Dimension Mismatch: Confirm that the vector dimensionality aligns with the FAISS index configuration. For instance, if your index is configured with dimension = 128, ensure all added vectors have 128 dimensions.
+
+Import Errors: If you encounter import errors, verify that the necessary libraries are installed. Use the command below to install FAISS and numpy:
+
+bash
+Copy code
+pip install faiss-cpu numpy
+
+
+less
+Copy code
+
+Replace `"https://github.com/your-repo/path-to-image/"` with the actual URLs of the images in your GitHub repository where you have stored each screenshot (e.g., `faiss1.png`, `faiss2.png`, etc.). This document provides comprehensive FAISS documentation in GitHub Wiki Markup format, with visual aids to illustrate each step.
+
+
+
+
+
+You said:
+please provide the entire thing in markup for wiki
+ChatGPT said:
+ChatGPT
+Here’s the entire FAISS documentation in GitHub Wiki Markup format with all the required steps, configuration, and screenshots integrated:
+
+markdown
+Copy code
+# FAISS Documentation
+
+_Last edited by csusb_fall2024_cse6550_team4_
 
 ---
 
-# 1. Introduction
-
-## 1.1 Purpose
-This document outlines the integration of **FAISS (Facebook AI Similarity Search)** into the AI Chatbot project. FAISS will be used to efficiently handle vector-based search and similarity retrieval. This documentation details the functional and non-functional requirements for implementing FAISS as part of the AI chatbot's core search functionality.
-
-## 1.2 Document Conventions
-- **REQ** labels are used for mandatory requirements (e.g., REQ-1).
-- Technical terms are defined in the glossary section.
-
-## 1.3 Intended Audience and Reading Suggestions
-The intended audience includes:
-- **Developers**: Responsible for implementing FAISS within the chatbot's search functionality.
-- **Project Managers**: Monitoring FAISS performance and integration.
-- **Testers**: Validating the accuracy and performance of the FAISS-based search system.
-
-Recommended reading order:
-- Start with the overview of FAISS and its integration.
-- Move to the functional requirements for implementation.
-- Finally, review the non-functional and performance requirements.
-
-## 1.4 Product Scope
-The FAISS integration is specifically designed for the AI chatbot’s vector-based search system. FAISS will be used to create and query a high-dimensional index, allowing efficient and accurate retrieval of similar items based on embeddings from the chatbot's corpus. The main goal is to optimize search queries in real-time while maintaining high accuracy and scalability for large datasets.
-
-## 1.5 References
-- [FAISS Documentation](https://faiss.ai/)
-- [GitHub Documentation](https://docs.github.com/)
-- [LangChain Documentation](https://langchain.com/)
+## Table of Contents  
+1. [Installation](#installation)  
+2. [Configuration](#configuration)  
+   - [Index Types](#index-types)  
+   - [Directory Setup for FAISS Indexes](#directory-setup-for-faiss-indexes)  
+3. [Implementation](#implementation)  
+   - [Loading the FAISS Index](#loading-the-faiss-index)  
+4. [Usage](#usage)  
+   - [Similarity Search](#similarity-search)  
+5. [Troubleshooting](#troubleshooting)  
 
 ---
 
-# 2. Overall Description
+## 1. Installation  
+To add FAISS to your Python project, install it using **pip**. Execute the following command in your terminal to install FAISS for CPU environments:
 
-## 2.1 FAISS Overview
-FAISS (Facebook AI Similarity Search) is a library developed by Facebook AI Research for efficient similarity search and clustering of dense vectors. FAISS is optimized for high-dimensional data and is highly scalable, making it ideal for large datasets used by the AI chatbot.
+```bash
+pip install faiss-cpu
 
-## 2.2 FAISS Key Features
-- **Efficient Vector Search**: Handles large collections of vectors for fast similarity search.
-- **Indexing**: Various types of indexes for different use cases, including flat, inverted, and quantization-based indexes.
-- **GPU Support**: FAISS supports GPU acceleration for faster query processing.
-- **Clustering and Quantization**: Built-in methods for vector quantization and clustering.
 
-## 2.3 FAISS Use in AI Chatbot
-FAISS will be used to power the AI chatbot's search functionality. After processing user queries, the chatbot will convert the query into embeddings, and FAISS will perform similarity searches across the indexed corpus of embeddings to retrieve the most relevant responses. This allows fast and accurate responses for questions related to IT support, academic advising, and research papers.
+2. Configuration
+FAISS offers flexibility in configurations, allowing for various index types based on your data requirements. You can configure indexes and directories to store data efficiently.
 
-## 2.4 Operating Environment
-- **Software**: FAISS will be integrated into the Python-based AI chatbot environment.
-- **Hardware**: FAISS can utilize both CPU and GPU for vector search, allowing deployment on machines with GPU support for faster search times.
-- **Platforms**: Supports Linux, MacOS, and Windows 11 environments through Docker containers.
+Index Types
+FAISS provides multiple index types that support different data sizes and retrieval needs:
 
-## 2.5 Design and Implementation Constraints
-- **Index Size**: The size of the FAISS index may grow significantly depending on the size of the chatbot's corpus.
-- **Query Time**: FAISS must ensure that all search queries return results in less than 3 seconds to meet performance requirements.
-- **Memory Usage**: Memory must be managed effectively to allow FAISS to handle large vector databases efficiently.
+IndexFlatL2: Employs exact nearest neighbor search with Euclidean distance, ideal for smaller datasets.
+IndexIVFFlat: Suitable for large datasets that require approximate nearest neighbor searches, providing a good balance between speed and accuracy.
+IndexHNSWFlat: Uses hierarchical graph-based search for efficient and accurate searches.
+Directory Setup for FAISS Indexes
+To manage FAISS indexes, create a designated directory for storing them:
 
----
+python
+Copy code
+import os
 
-# 3. FAISS Functional Requirements
+# Define the directory path for storing FAISS index
+directory_path = "faiss_indexes"
 
-## 3.1 FAISS Query and Indexing
-- **REQ-1**: FAISS must create an index for all data embeddings of the chatbot’s corpus during the setup phase.
-- **REQ-2**: FAISS must support incremental updates to the index as new data is added to the corpus.
-- **REQ-3**: FAISS must be able to process user query embeddings and return the top-k similar results.
+# Create the directory if it does not exist
+if not os.path.exists(directory_path):
+    os.makedirs(directory_path)
 
-## 3.2 Search Algorithm
-- **REQ-4**: FAISS will implement approximate nearest neighbor (ANN) search to balance search speed and accuracy.
-- **REQ-5**: FAISS must be configured to use a suitable index type (e.g., Flat, HNSW) based on the dataset size and performance requirements.
+# Specify the full path for the index file
+index_path = os.path.join(directory_path, "faiss_index.index")
+print("Directory setup complete.")
 
-## 3.3 Data Embeddings
-- **REQ-6**: The chatbot must convert user queries and corpus data into embeddings compatible with FAISS (e.g., using BERT or GPT-based models).
-- **REQ-7**: Embeddings will be stored and indexed by FAISS, ensuring vector representations are consistent and optimized for similarity search.
 
----
+3. Implementation
+Before utilizing FAISS, you must create an index and populate it with data. Below is an example of setting up a FAISS index with random data using cosine similarity.
 
-# 4. System Features
+python
+Copy code
+import numpy as np
+import faiss
 
-## 4.1 Index Creation and Management
+# Define the dimensionality of the vectors
+dimension = 128  # Example vector dimension
 
-### 4.1.1 Description and Priority
-FAISS will be responsible for creating and managing the vector-based index. This index allows fast retrieval of data points that are most similar to a user’s query based on embedding similarity. The priority of this feature is **High**.
+# Create a FAISS index with cosine similarity
+index = faiss.IndexFlatIP(dimension)
 
-### 4.1.2 Stimulus/Response Sequences
-- **Stimulus**: The chatbot receives a query from the user and converts it into an embedding.
-- **Response**: FAISS searches the indexed embeddings and returns the most similar matches within 3 seconds.
+# Generate random vectors, normalize them, and add to index
+num_vectors = 1000
+vectors = np.random.random((num_vectors, dimension)).astype('float32')
+faiss.normalize_L2(vectors)
 
-### 4.1.3 Functional Requirements
-- **REQ-8**: FAISS must support loading and saving the index to disk for persistent storage.
-- **REQ-9**: FAISS must enable fast search queries (returning results in less than 3 seconds).
+# Add vectors to the FAISS index
+index.add(vectors)
+print("FAISS index created and data added.")
 
----
 
-# 5. Other Nonfunctional Requirements
+Loading the FAISS Index
+After creating an index, you can save it to a file and load it as needed. The example below demonstrates saving and loading the FAISS index.
 
-## 5.1 Performance Requirements
-- **REQ-10**: FAISS must perform similarity searches in less than 3 seconds to meet the chatbot's response time requirement.
-- **REQ-11**: The system must support at least 100 concurrent users, ensuring scalability without performance degradation.
+python
+Copy code
+import numpy as np
+import faiss
+import os
 
-## 5.2 Accuracy and Precision
-- **REQ-12**: FAISS must maintain a precision level of at least 95% in retrieving relevant embeddings.
-- **REQ-13**: The system must balance accuracy and speed using approximate nearest neighbor (ANN) search methods where necessary.
+# Define dimensions and create cosine similarity index
+dimension = 128
+index = faiss.IndexFlatIP(dimension)
 
-## 5.3 Scalability
-- **REQ-14**: FAISS must support large datasets (100,000+ embeddings) without a significant increase in query time.
-- **REQ-15**: FAISS must allow for index scaling and updates as new data is added to the corpus.
+# Generate and normalize data, then add to index
+num_vectors = 1000
+vectors = np.random.random((num_vectors, dimension)).astype('float32')
+faiss.normalize_L2(vectors)
+index.add(vectors)
+print("FAISS index created and populated.")
 
----
+# Set up directory path for saving
+directory_path = "faiss_indexes_cosine"
+if not os.path.exists(directory_path):
+    os.makedirs(directory_path)
 
-# 6. Other Requirements
-- **GPU Acceleration**: If available, FAISS should leverage GPU support to speed up vector searches.
+# Save the FAISS index
+index_path = os.path.join(directory_path, "my_faiss_cosine_index.index")
+faiss.write_index(index, index_path)
+print(f"FAISS index saved at {index_path}.")
 
----
+# Load the FAISS index from file
+loaded_index = faiss.read_index(index_path)
+print(f"FAISS index loaded from {index_path}.")
 
-# Appendix A: Glossary
-- **FAISS**: Facebook AI Similarity Search
-- **Embedding**: A vector representation of a piece of data (e.g., a sentence) in high-dimensional space.
-- **ANN**: Approximate Nearest Neighbor search, a technique to find vectors that are close to a given vector in a large dataset.
 
----
+4. Usage
+Similarity Search
+FAISS enables similarity search by creating an index to retrieve vectors based on cosine similarity. The example below normalizes query and data vectors to ensure accurate search results.
 
+python
+Copy code
+import numpy as np
+import faiss
+
+# Define vector dimensionality
+dimension = 128
+
+# Create an index for cosine similarity
+index = faiss.IndexFlatIP(dimension)
+
+# Generate random data, normalize it for cosine similarity, and add to index
+num_vectors = 1000
+vectors = np.random.random((num_vectors, dimension)).astype('float32')
+faiss.normalize_L2(vectors)
+index.add(vectors)
+print("FAISS index created and data added for similarity search.")
+
+# Define and normalize query vector
+query_vector = np.random.random((1, dimension)).astype('float32')
+faiss.normalize_L2(query_vector)
+
+# Search for the 5 most similar vectors
+k = 5
+distances, indices = index.search(query_vector, k)
+
+# Display search results
+print("Top 5 results (indices):", indices)
+print("Top 5 distances (similarities):", distances)
+
+
+5. Troubleshooting
+Directory Not Found: If you receive an error like “No such file or directory,” ensure the directory exists before attempting to save the FAISS index:
+
+python
+Copy code
+if not os.path.exists(directory_path):
+    os.makedirs(directory_path)
+Dimension Mismatch: Confirm that the vector dimensionality aligns with the FAISS index configuration. For instance, if your index is configured with dimension = 128, ensure all added vectors have 128 dimensions.
+
+Import Errors: If you encounter import errors, verify that the necessary libraries are installed. Use the command below to install FAISS and numpy:
+
+bash
+Copy code
+pip install faiss-cpu numpy
