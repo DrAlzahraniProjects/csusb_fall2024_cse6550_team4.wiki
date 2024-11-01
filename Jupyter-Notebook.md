@@ -91,6 +91,4 @@ This is **bold text** and a code block:
 ```python
 print("Hello, World!")
 ```
-```
 
-Feel free to adjust any part of this text to better fit your needs! If you need more help, just let me know.
