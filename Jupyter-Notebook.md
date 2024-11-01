@@ -84,4 +84,34 @@ Jupyter Notebook supports Markdown, allowing you to document your code effective
   print("Hello, Jupyter!")
   ```
 
+Here's a rewritten version of the troubleshooting section for your wiki:
+
+---
+
+## Troubleshooting
+This section includes solutions to common issues in Jupyter Notebook.
+
+### 1. Issue: `jupyter: command not found`
+- **Solution**: Ensure Jupyter is installed. Run:
+  ```bash
+  pip install jupyter
+  ```
+- If you have multiple Python versions, try:
+  ```bash
+  pip3 install jupyter
+  ```
+
+### 2. Issue: Jupyter Notebook does not open in the browser
+- **Solution**: Manually open it by copying the URL provided in the terminal (e.g., `http://localhost:8888`).
+
+### 3. Issue: Kernel Error when running code
+- **Solution**: Kernel errors are often caused by version conflicts. To fix:
+  - **Step 1**: Check if Python and your packages are compatible.
+  - **Step 2**: Update Jupyter Notebook:
+    ```bash
+    pip install --upgrade notebook
+    ```
+  - **Step 3**: Restart Jupyter Notebook after updating.
+
+---
 
