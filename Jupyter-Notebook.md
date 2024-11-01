@@ -59,4 +59,38 @@ Open any `.ipynb` file from the dashboard. Run cells in sequence by pressing `Sh
 
 ### Usage
 #### Keyboard Shortcuts
-- `Shift + Enter`: Run Cell and Move to the next cell.
+Here's a rewritten version of the selected text that you can use for your wiki:
+
+---
+
+### Keyboard Shortcuts
+#### Shortcut Actions
+- `Shift + Enter`: Run Cell and Move to Next
+- `A`: Insert Cell Above
+- `B`: Insert Cell Below
+- `D, D` (press twice): Delete Cell
+- `M`: Convert to Markdown
+
+**Tip**: Press `H` in Jupyter Notebook to see a full list of shortcuts.
+
+### Using Markdown Cells
+Jupyter Notebook supports Markdown, allowing you to document your code effectively.
+
+#### Common Markdown Syntax
+- **Headers**: `# Header`
+- **Bold Text**: `**Bold Text**`
+- **Code Blocks**:
+  ```python
+  print("Hello, Jupyter!")
+  ```
+
+#### Markdown Example
+```markdown
+# Example Header
+This is **bold text** and a code block:
+```python
+print("Hello, World!")
+```
+```
+
+Feel free to adjust any part of this text to better fit your needs! If you need more help, just let me know.
