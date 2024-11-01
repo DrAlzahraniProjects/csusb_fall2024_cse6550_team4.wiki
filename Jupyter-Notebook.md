@@ -122,3 +122,13 @@ This section includes solutions to common issues in Jupyter Notebook.
 
 ---
 
+Here's a rewritten version of the selected text for your wiki:
+
+---
+
+- **Official Jupyter Documentation**: Provides in-depth guides and API references.
+- **Jupyter Notebook Extensions**: Enhance notebook functionality.
+- **Python Virtual Environments**: Learn to manage dependencies per project.
+- **Markdown Guide**: Explore Markdown syntax for better documentation.
+
+---
