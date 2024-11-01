@@ -60,16 +60,3 @@ Open any `.ipynb` file from the dashboard. Run cells in sequence by pressing `Sh
 ### Usage
 #### Keyboard Shortcuts
 - `Shift + Enter`: Run Cell and Move to the next cell.
-
----
-
-Feel free to adjust any part of this text to better fit your needs! If you need more help, just let me know.
-
-Source: Conversation with Copilot, 31/10/2024
-(1) Jupyter Notebook Tutorial: Introduction, Setup, and Walkthrough. https://www.youtube.com/watch?v=HW29067qVWk.
-(2) How to Install Jupyter Notebook in Windows 10 - Fully Explained. https://www.youtube.com/watch?v=c4o7rR-iLuI.
-(3) How to Install Jupyter Notebook on Windows 11. https://www.youtube.com/watch?v=ClTWPoDHY_s.
-(4) Installing Jupyter - Project Jupyter. https://jupyter.org/install.
-(5) Jupyter Notebook: How to Install and Use • Python Land Tutorial. https://python.land/data-science/jupyter-notebook.
-(6) Install Jupyter Notebook: Easy Step-by-Step Guide - Hands-On.Cloud. https://hands-on.cloud/install-jupyter-notebook/.
-(7) Jupyter/IPython Notebook Quick Start Guide. http://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/.
