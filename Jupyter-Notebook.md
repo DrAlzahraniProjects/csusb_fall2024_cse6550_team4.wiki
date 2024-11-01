@@ -59,6 +59,8 @@ This command opens the Jupyter dashboard in your default browser.
 
 #### Running Notebooks
 Open any `.ipynb` file from the dashboard. Run cells in sequence by pressing `Shift + Enter` or using the Run button. Review outputs and make code modifications as necessary. 
+![Screenshot 2024-10-16 005750](https://github.com/user-attachments/assets/159c8acb-b0c8-4389-a8fd-bd722278ff44)
+
 
 **Pro Tip**: Save your work frequently by pressing `Ctrl + S` or clicking the Save icon.
 
