@@ -60,8 +60,6 @@ Open any `.ipynb` file from the dashboard. Run cells in sequence by pressing `Sh
 
 ### Usage
 #### Keyboard Shortcuts
-Here's a rewritten version of the selected text that you can use for your wiki:
-
 ---
 
 ### Keyboard Shortcuts
