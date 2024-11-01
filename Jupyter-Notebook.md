@@ -1,7 +1,5 @@
 
 
-I understand you need to paste the content into a wiki. Here’s a rewritten version that you can use:
-
 ---
 
 ### Table of Contents
