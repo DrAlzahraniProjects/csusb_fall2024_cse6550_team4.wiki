@@ -2,17 +2,15 @@ Installation
 This section covers installing Jupyter Notebook and setting up your environment.
 
 1. Prerequisites
-Ensure you have:
+Make sure you have:
 
-Python 3.6 or later.
-pip (Python's package manager), which usually comes with Python.
-2. Install Jupyter Notebook
-To install Jupyter, run the following command in your terminal:
+Python 3.6 or newer.
+pip (Python's package installer), typically included with Python.
+2. Installing Jupyter Notebook
+To install Jupyter, execute the following command in your terminal:
 
-bash
-Copy code
 pip install jupyter
-After installation, you can verify it by running jupyter --version to check the installed version.
+Post-installation, confirm the installation by running jupyter --version to see the installed version.
 
 Configuration
 After installing Jupyter Notebook, configure it according to your project needs.
