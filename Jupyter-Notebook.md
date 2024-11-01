@@ -107,6 +107,7 @@ This section includes solutions to common issues in Jupyter Notebook.
 
 ### 2. Issue: Jupyter Notebook does not open in the browser
 - **Solution**: Manually open it by copying the URL provided in the terminal (e.g., `http://localhost:8888`).
+![image](https://github.com/user-attachments/assets/f7c5933e-424a-4e88-bd91-2e316e18af07)
 
 ### 3. Issue: Kernel Error when running code
 - **Solution**: Kernel errors are often caused by version conflicts. To fix:
