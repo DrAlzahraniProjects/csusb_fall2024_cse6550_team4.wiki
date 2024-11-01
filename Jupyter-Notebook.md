@@ -34,6 +34,8 @@ To use Jupyter Notebook, you need:
 To customize settings, generate a configuration file with:
 ```bash
 jupyter notebook --generate-config
+![image](https://github.com/user-attachments/assets/948e4b41-fdd6-4612-b0c4-21bab95931c7)
+
 ```
 This creates a file named `jupyter_notebook_config.py` in your home directory (`~/.jupyter/`). You can edit this file to adjust settings like the notebook directory, IP addresses, and more.
 
