@@ -11,9 +11,7 @@
 This section covers installing Jupyter Notebook and setting up your environment.
 
 ## 1. Prerequisites
-Before installing Jupyter Notebook, ensure you have the following installed:
-
-Python 3.6 or later is required, along with pip, the Python package manager.
+Ensure you have Python 3.6 or later and pip (Python's package manager).
 
 ## 2. Install Jupyter Notebook
 Use the following command to install Jupyter Notebook:
