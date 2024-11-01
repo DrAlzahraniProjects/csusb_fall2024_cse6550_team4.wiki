@@ -20,3 +20,28 @@ print("Hello, Jupyter!")
 This is <span class="hljs-strong">**bold text**</span> and a code block:
 <span class="hljs-code">```python
 print("Hello, World!")</span></code></div></div></pre><!--EndFragment-->
+
+### Troubleshooting
+Here are some common issues you might encounter with Jupyter Notebook and how to resolve them:
+
+#### 1. Issue: `jupyter: command not found`
+   - **Solution**: Ensure Jupyter is installed by running:
+     ```bash
+     pip install jupyter
+     ```
+   - If you have multiple Python versions, use:
+     ```bash
+     pip3 install jupyter
+     ```
+
+#### 2. Issue: Jupyter Notebook does not open in the browser.
+   - **Solution**: Manually open it using the local URL provided in the terminal, such as `http://localhost:8888`.
+
+#### 3. Issue: Kernel Error when running code.
+   - **Solution**: This issue often occurs due to version conflicts in Python libraries.
+     - **Step 1**: Verify your Python and package versions are compatible.
+     - **Step 2**: Update packages if necessary:
+       ```bash
+       pip install --upgrade notebook
+       ```
+     - **Step 3**: Restart Jupyter Notebook after updating.
