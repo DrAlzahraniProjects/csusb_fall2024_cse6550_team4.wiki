@@ -53,6 +53,8 @@ To open Jupyter Notebook, navigate to the directory where your notebooks are sto
 ```bash
 jupyter notebook
 ```
+![image](https://github.com/user-attachments/assets/e4813bff-38c6-4ead-bd66-ae6ab7c7cda6)
+![image](https://github.com/user-attachments/assets/a20ab90c-0c37-4dd6-963a-309a3464002b)
 This command opens the Jupyter dashboard in your default browser.
 
 #### Running Notebooks
