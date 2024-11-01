@@ -84,11 +84,4 @@ Jupyter Notebook supports Markdown, allowing you to document your code effective
   print("Hello, Jupyter!")
   ```
 
-#### Markdown Example
-```markdown
-# Example Header
-This is **bold text** and a code block:
-```python
-print("Hello, World!")
-```
 
