@@ -217,6 +217,7 @@ docker logs <container_id>
 ```
 Logs can also seen in docker app
 ![image](https://github.com/user-attachments/assets/f69cb135-848a-4cc4-a50c-05715cd81f64)
+
 ## Troubleshooting
 Common Issues:
 Docker Daemon Not Starting:
