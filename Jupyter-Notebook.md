@@ -1,16 +1,26 @@
+
+
+</html>Table of Contents
+[Installation](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#installation)
+[Configuration](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#configuration)
+[Implementation](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#implementation)
+[Usage](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#usage)
+[Troubleshooting](https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Jupyter-Notebook/_edit#troubleshooting)
 Installation
 This section covers installing Jupyter Notebook and setting up your environment.
 
 1. Prerequisites
-Make sure you have:
+Ensure you have:
 
-Python 3.6 or newer.
-pip (Python's package installer), typically included with Python.
-2. Installing Jupyter Notebook
-To install Jupyter, execute the following command in your terminal:
+Python 3.6 or later.
+pip (Python's package manager), which usually comes with Python.
+2. Install Jupyter Notebook
+To install Jupyter, run the following command in your terminal:
 
+bash
+Copy code
 pip install jupyter
-Post-installation, confirm the installation by running jupyter --version to see the installed version.
+After installation, you can verify it by running jupyter --version to check the installed version.
 
 Configuration
 After installing Jupyter Notebook, configure it according to your project needs.
@@ -50,62 +60,32 @@ Tip: Always save your notebook frequently by clicking the Save icon or pressing 
 
 Usage
 Learn how to effectively use Jupyter Notebook with keyboard shortcuts and Markdown for documentation.
-1.Keyboard Shortcuts
-Shortcut | Action
----------|--------
-Shift + Enter | Run Cell and Select Below
-A | Insert a Cell Above
-B | Insert a Cell Below
-D, D (press D twice) | Delete Selected Cell
-M | Change Cell to Markdown
 
-Note: To see all the shortcuts, press 'H' while in a notebook.
+1. Keyboard Shortcuts
+Shortcut	Action
+Shift + Enter	Run Cell and Go to Next
+A	Insert Cell Above
+B	Insert Cell Below
+D, D (press twice)	Delete Cell
+M	Convert to Markdown
+Note: You can view all shortcuts by pressing H within a notebook.
+
 2. Markdown Cells
 You can document your notebooks using Markdown cells. Here are some common Markdown options:
 
 Headers: # Header
 Bold Text: **Bold Text**
 Code Block:
+markdown
+Copy code
 ```python
 print("Hello, Jupyter!")
+Copy code
 Example of Markdown documentation:
+
+markdown
+Copy code
 # Example Header
 This is **bold text** and a code block:
 ```python
 print("Hello, World!")
-
-### Troubleshooting
-Here are some common issues you might encounter with Jupyter Notebook and how to resolve them:
-
-#### 1. Issue: `jupyter: command not found`
-   - **Solution**: Ensure Jupyter is installed by running:
-     ```bash
-     pip install jupyter
-     ```
-   - If you have multiple Python versions, use:
-     ```bash
-     pip3 install jupyter
-     ```
-
-#### 2. Issue: Jupyter Notebook does not open in the browser.
-   - **Solution**: Manually open it using the local URL provided in the terminal, such as `http://localhost:8888`.
-
-#### 3. Issue: Kernel Error when running code.
-   - **Solution**: This issue often occurs due to version conflicts in Python libraries.
-     - **Step 1**: Verify your Python and package versions are compatible.
-     - **Step 2**: Update packages if necessary:
-       ```bash
-       pip install --upgrade notebook
-       ```
-     - **Step 3**: Restart Jupyter Notebook after updating.
-
-> **Additional Tip**: You can check the Jupyter log in your terminal for more details on errors.
-
----
-
-This documentation now has enhanced clarity, formatting, and helpful examples, making it beginner-friendly and comprehensive.
-
-
-
-
-
