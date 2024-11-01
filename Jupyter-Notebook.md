@@ -19,7 +19,7 @@ To install Jupyter, run the following command in your terminal:
 pip install jupyter
 <img width="963" alt="jupyter install" src="https://github.com/user-attachments/assets/1a268e2a-9265-428c-9046-3e0a4988e472">
 
-## Configuration
+### Configuration
 After installing Jupyter Notebook, configure it for your project needs.
 
 ## 1. Setting Up Jupyter Notebook Configuration File
