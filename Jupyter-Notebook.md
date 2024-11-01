@@ -132,37 +132,21 @@ print("Hello, World!")
 </span></code></div></div></pre><pre class="!overflow-visible"><div class="contain-inline-size rounded-md border-[0.5px] border-token-border-medium relative bg-token-sidebar-surface-primary dark:bg-gray-950"><div class="flex items-center text-token-text-secondary px-4 py-2 text-xs font-sans justify-between rounded-t-md h-9 bg-token-sidebar-surface-primary dark:bg-token-main-surface-secondary">yaml</div><div class="sticky top-9 md:top-[5.75rem]"><div class="absolute bottom-0 right-2 flex h-9 items-center"><div class="flex items-center rounded bg-token-sidebar-surface-primary px-2 font-sans text-xs text-token-text-secondary dark:bg-token-main-surface-secondary"><span class="" data-state="closed"><button class="flex gap-1 items-center py-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon-sm"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 5C7 3.34315 8.34315 2 10 2H19C20.6569 2 22 3.34315 22 5V14C22 15.6569 20.6569 17 19 17H17V19C17 20.6569 15.6569 22 14 22H5C3.34315 22 2 20.6569 2 19V10C2 8.34315 3.34315 7 5 7H7V5ZM9 7H14C15.6569 7 17 8.34315 17 10V15H19C19.5523 15 20 14.5523 20 14V5C20 4.44772 19.5523 4 19 4H10C9.44772 4 9 4.44772 9 5V7ZM5 9C4.44772 9 4 9.44772 4 10V19C4 19.5523 4.44772 20 5 20H14C14.5523 20 15 19.5523 15 19V10C15 9.44772 14.5523 9 14 9H5Z" fill="currentColor"></path></svg>Copy code</button></span></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="!whitespace-pre hljs language-yaml">
 <span class="hljs-meta">---
 </span>
-<span class="hljs-comment">### Troubleshooting</span>
-<span class="hljs-attr">Here are some common issues you might encounter with Jupyter Notebook and how to resolve them:</span>
+<span class="hljs-comment">### Troubleshooting
+Here are some common issues you might encounter with Jupyter Notebook and how to resolve them:
 
-<span class="hljs-comment">#### 1. Issue: `jupyter: command not found`</span>
-   <span class="hljs-bullet">-</span> <span class="hljs-string">**Solution**:</span> <span class="hljs-attr">Ensure Jupyter is installed by running:</span>
-     <span class="hljs-string">```bash</span>
-     <span class="hljs-string">pip</span> <span class="hljs-string">install</span> <span class="hljs-string">jupyter</span>
-     <span class="hljs-string">```</span>
-   <span class="hljs-bullet">-</span> <span class="hljs-string">If</span> <span class="hljs-string">you</span> <span class="hljs-string">have</span> <span class="hljs-string">multiple</span> <span class="hljs-string">Python</span> <span class="hljs-string">versions,</span> <span class="hljs-attr">use:</span>
-     <span class="hljs-string">```bash</span>
-     <span class="hljs-string">pip3</span> <span class="hljs-string">install</span> <span class="hljs-string">jupyter</span>
-     <span class="hljs-string">```</span>
+#### 1. Issue: `jupyter: command not found`
+   - **Solution**: Ensure Jupyter is installed by running:
+     ```bash
+     pip install jupyter
+     ```
+   - If you have multiple Python versions, use:
+     ```bash
+     pip3 install jupyter
+     ```
 
-<span class="hljs-comment">#### 2. Issue: Jupyter Notebook does not open in the browser.</span>
-   <span class="hljs-bullet">-</span> <span class="hljs-string">**Solution**:</span> <span class="hljs-string">Manually</span> <span class="hljs-string">open</span> <span class="hljs-string">it</span> <span class="hljs-string">using</span> <span class="hljs-string">the</span> <span class="hljs-string">local</span> <span class="hljs-string">URL</span> <span class="hljs-string">provided</span> <span class="hljs-string">in</span> <span class="hljs-string">the</span> <span class="hljs-string">terminal,</span> <span class="hljs-string">such</span> <span class="hljs-string">as</span> <span class="hljs-string">`http://localhost:8888`.</span>
+#### 2. Issue: Jupyter Notebook does not open in the browser.
+   - **Solution**: Manually open it using the local URL provided in the terminal, such as `http://localhost:8888`.
 
-<span class="hljs-comment">#### 3. Issue: Kernel Error when running code.</span>
-   <span class="hljs-bullet">-</span> <span class="hljs-string">**Solution**:</span> <span class="hljs-string">This</span> <span class="hljs-string">issue</span> <span class="hljs-string">often</span> <span class="hljs-string">occurs</span> <span class="hljs-string">due</span> <span class="hljs-string">to</span> <span class="hljs-string">version</span> <span class="hljs-string">conflicts</span> <span class="hljs-string">in</span> <span class="hljs-string">Python</span> <span class="hljs-string">libraries.</span>
-     <span class="hljs-bullet">-</span> <span class="hljs-string">**Step</span> <span class="hljs-number">1</span><span class="hljs-string">**:</span> <span class="hljs-string">Verify</span> <span class="hljs-string">your</span> <span class="hljs-string">Python</span> <span class="hljs-string">and</span> <span class="hljs-string">package</span> <span class="hljs-string">versions</span> <span class="hljs-string">are</span> <span class="hljs-string">compatible.</span>
-     <span class="hljs-bullet">-</span> <span class="hljs-string">**Step</span> <span class="hljs-number">2</span><span class="hljs-string">**:</span> <span class="hljs-attr">Update packages if necessary:</span>
-       <span class="hljs-string">```bash</span>
-       <span class="hljs-string">pip</span> <span class="hljs-string">install</span> <span class="hljs-string">--upgrade</span> <span class="hljs-string">notebook</span>
-       <span class="hljs-string">```</span>
-     <span class="hljs-bullet">-</span> <span class="hljs-string">**Step</span> <span class="hljs-number">3</span><span class="hljs-string">**:</span> <span class="hljs-string">Restart</span> <span class="hljs-string">Jupyter</span> <span class="hljs-string">Notebook</span> <span class="hljs-string">after</span> <span class="hljs-string">updating.</span>
-
-<span class="hljs-string">&gt;</span> <span class="hljs-string">**Additional</span> <span class="hljs-string">Tip**:</span> <span class="hljs-string">You</span> <span class="hljs-string">can</span> <span class="hljs-string">check</span> <span class="hljs-string">the</span> <span class="hljs-string">Jupyter</span> <span class="hljs-string">log</span> <span class="hljs-string">in</span> <span class="hljs-string">your</span> <span class="hljs-string">terminal</span> <span class="hljs-string">for</span> <span class="hljs-string">more</span> <span class="hljs-string">details</span> <span class="hljs-string">on</span> <span class="hljs-string">errors.</span>
-
-<span class="hljs-meta">---
-</span>
-<span class="hljs-string">This</span> <span class="hljs-string">documentation</span> <span class="hljs-string">now</span> <span class="hljs-string">has</span> <span class="hljs-string">enhanced</span> <span class="hljs-string">clarity,</span> <span class="hljs-string">formatting,</span> <span class="hljs-string">and</span> <span class="hljs-string">helpful</span> <span class="hljs-string">examples,</span> <span class="hljs-string">making</span> <span class="hljs-string">it</span> <span class="hljs-string">beginner-friendly</span> <span class="hljs-string">and</span> <span class="hljs-string">comprehen</span></code></div></div></pre><!--EndFragment-->
-</body>
-</html>
-
-
+#### 3. Issue: Kernel Error when running code.
+   -
