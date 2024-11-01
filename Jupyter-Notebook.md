@@ -116,6 +116,8 @@ This section includes solutions to common issues in Jupyter Notebook.
     ```bash
     pip install --upgrade notebook
     ```
+![image](https://github.com/user-attachments/assets/e6f0af6a-8b4a-4b33-8ca4-d0f7ec37654f)
+![image](https://github.com/user-attachments/assets/ca91ec28-7819-4549-8371-d62a5ded5a88)
   - **Step 3**: Restart Jupyter Notebook after updating.
 
 ---
