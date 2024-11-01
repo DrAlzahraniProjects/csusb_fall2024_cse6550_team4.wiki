@@ -21,7 +21,8 @@ To use Jupyter Notebook, you need:
    ```bash
    pip install jupyter
    ```
-![image](https://github.com/user-attachments/assets/6914175b-99c9-4c5c-87e6-70feca508cac)
+![image](https://github.com/user-attachments/assets/603b44fb-b757-4999-8634-6f55b905dfaa)
+
 3. Verify the installation by running:
    ```bash
    jupyter --version
