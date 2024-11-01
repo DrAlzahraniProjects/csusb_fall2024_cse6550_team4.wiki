@@ -8,6 +8,8 @@
 - Implementation
 - Usage
 - Troubleshooting
+- Best practices
+- Additional resources
 
 ### Installation
 #### Prerequisites
@@ -121,14 +123,30 @@ This section includes solutions to common issues in Jupyter Notebook.
   - **Step 3**: Restart Jupyter Notebook after updating.
 
 ---
-
 Here's a rewritten version of the selected text for your wiki:
 
 ---
 
-- **Official Jupyter Documentation**: Provides in-depth guides and API references.
+### Best Practices
+Follow these best practices to optimize your Jupyter Notebook experience:
+
+- **Organize Code Cells**: Break down code into small, well-labeled cells to improve readability.
+- **Use Version Control**: Track changes to `.ipynb` files with Git to manage versions.
+- **Use Virtual Environments**: Avoid package conflicts by creating a dedicated environment for each project.
+  ```bash
+  python -m venv myenv
+  source myenv/bin/activate
+  ```
+- **Clear Outputs Before Sharing**: Remove outputs (`Kernel > Restart & Clear Output`) before sharing to reduce file size.
+- **Backup Regularly**: Use GitHub or cloud storage to back up important notebooks.
+
+### Additional Resources
+For further learning and resources:
+
+- **Official Jupyter Documentation**: In-depth guides and API references.
 - **Jupyter Notebook Extensions**: Enhance notebook functionality.
 - **Python Virtual Environments**: Learn to manage dependencies per project.
 - **Markdown Guide**: Explore Markdown syntax for better documentation.
 
 ---
+
