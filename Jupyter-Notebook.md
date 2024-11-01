@@ -1,74 +1,75 @@
 
-Table of Contents
-1.Installation
-2.Configuration
-3.Implementation
-4.Usage
-5.Troubleshooting
 
-Installation
-This section covers installing Jupyter Notebook and setting up your environment.
+I understand you need to paste the content into a wiki. Here’s a rewritten version that you can use:
 
-1. Prerequisites
-Before installing Jupyter Notebook, ensure you have the following installed:
+---
 
-Python 3.6 or later is required, along with pip, the Python package manager.
+### Table of Contents
+- Installation
+- Configuration
+- Implementation
+- Usage
+- Troubleshooting
 
-2. Install Jupyter Notebook
-Use the following command to install Jupyter Notebook:
+### Installation
+#### Prerequisites
+To use Jupyter Notebook, you need:
+- Python 3.6 or later.
+- `pip` (Python's package manager), which is usually included with Python.
 
-To install Jupyter, you can run the following command in your terminal: pip install jupyter. jupyter install
+#### Install Jupyter Notebook
+1. Open your terminal.
+2. Run the following command to install Jupyter Notebook:
+   ```bash
+   pip install jupyter
+   ```
+3. Verify the installation by running:
+   ```bash
+   jupyter --version
+   ```
+   This command checks if Jupyter is installed and displays the version.
 
-Configuration
-After installing Jupyter Notebook, configure it for your project needs.
-
-1. Setting Up Jupyter Notebook Configuration File
-To customize Jupyter Notebook settings, you can generate a configuration file using the following command:
-
+### Configuration
+#### Generate Configuration File
+To customize settings, generate a configuration file with:
+```bash
 jupyter notebook --generate-config
-config
-This command will create a configuration file (jupyter_notebook_config.py) in your home directory (~/.jupyter/).
+```
+This creates a file named `jupyter_notebook_config.py` in your home directory (`~/.jupyter/`). You can edit this file to adjust settings like the notebook directory, IP addresses, and more.
 
-To set a password and secure your Jupyter Notebook:
-
+#### Set a Password for Security
+To set a password for Jupyter Notebook:
+```bash
 jupyter notebook password
-password
-Implementation
-This section covers implementing the Jupyter Notebook to run your project files.
+```
+Follow the prompts to enter and confirm a password, adding a security layer for remote access.
 
-1.open a Jupyter Notebook, and navigate to the directory containing your notebooks:
-Then, execute the following command:
-
+### Implementation
+#### Launch Jupyter Notebook
+To open Jupyter Notebook, navigate to the directory where your notebooks are stored and enter:
+```bash
 jupyter notebook
-implementation
-Jupyter will start in your default web browser, displaying the Jupyter Notebook dashboard image
+```
+This command opens the Jupyter dashboard in your default browser.
 
-2. Running the Notebook
-To run the notebook, open any .ipynb file and execute the cells sequentially by pressing Shift + Enter or clicking the Run button. Examine the outputs and modify the code if necessary.
+#### Running Notebooks
+Open any `.ipynb` file from the dashboard. Run cells in sequence by pressing `Shift + Enter` or using the Run button. Review outputs and make code modifications as necessary. 
 
-Screenshot 2024-10-16 005750
+**Pro Tip**: Save your work frequently by pressing `Ctrl + S` or clicking the Save icon.
 
-Usage
-Learn how to effectively use Jupyter Notebook for your project.
+### Usage
+#### Keyboard Shortcuts
+- `Shift + Enter`: Run Cell and Move to the next cell.
 
-1. Keyboard Shortcuts
-Some useful Jupyter shortcuts:
+---
 
-Run Cell and Go to Next: Shift + Enter Insert Cell Above: A Insert Cell Below: B Delete Cell: D (press twice) Convert to Markdown: M image
+Feel free to adjust any part of this text to better fit your needs! If you need more help, just let me know.
 
-2. Markdown Cells
-You can document your notebooks using Markdown cells. For example:
-
-Headers: # Header Bold Text: bold Code Block: Copy code print("Hello World!") Copy code
-
-Troubleshooting
-1. Common Issues and Solutions
-Here are some common issues you might encounter and how to resolve them:
-
-Issue: jupyter: command not found
-
-iss
-Solution: Ensure Jupyter is installed correctly. Try pip install jupyter or use pip3 if you have multiple versions of Python. Issue: Jupyter Notebook does not open in the browser. prob
-
-Solution: Manually open it using the local URL provided in the terminal (e.g., http://localhost:5004). Issue: Kernel Error when running code.
-
+Source: Conversation with Copilot, 31/10/2024
+(1) Jupyter Notebook Tutorial: Introduction, Setup, and Walkthrough. https://www.youtube.com/watch?v=HW29067qVWk.
+(2) How to Install Jupyter Notebook in Windows 10 - Fully Explained. https://www.youtube.com/watch?v=c4o7rR-iLuI.
+(3) How to Install Jupyter Notebook on Windows 11. https://www.youtube.com/watch?v=ClTWPoDHY_s.
+(4) Installing Jupyter - Project Jupyter. https://jupyter.org/install.
+(5) Jupyter Notebook: How to Install and Use • Python Land Tutorial. https://python.land/data-science/jupyter-notebook.
+(6) Install Jupyter Notebook: Easy Step-by-Step Guide - Hands-On.Cloud. https://hands-on.cloud/install-jupyter-notebook/.
+(7) Jupyter/IPython Notebook Quick Start Guide. http://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/.
