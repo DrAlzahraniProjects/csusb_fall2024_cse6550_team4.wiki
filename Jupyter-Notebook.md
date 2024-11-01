@@ -123,10 +123,6 @@ This section includes solutions to common issues in Jupyter Notebook.
   - **Step 3**: Restart Jupyter Notebook after updating.
 
 ---
-Here's a rewritten version of the selected text for your wiki:
-
----
-
 ### Best Practices
 Follow these best practices to optimize your Jupyter Notebook experience:
 
