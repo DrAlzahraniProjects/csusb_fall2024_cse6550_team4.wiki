@@ -94,6 +94,8 @@ Jupyter Notebook supports Markdown, allowing you to document your code effective
 This section includes solutions to common issues in Jupyter Notebook.
 
 ### 1. Issue: `jupyter: command not found`
+![Screenshot 2024-10-16 004656](https://github.com/user-attachments/assets/22a76a72-2228-44ef-bf18-3408b68987a2)
+
 - **Solution**: Ensure Jupyter is installed. Run:
   ```bash
   pip install jupyter
