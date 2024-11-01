@@ -43,6 +43,8 @@ To set a password for Jupyter Notebook:
 ```bash
 jupyter notebook password
 ```
+![image](https://github.com/user-attachments/assets/661aaa5d-deae-4884-a24a-61aeff957277)
+
 Follow the prompts to enter and confirm a password, adding a security layer for remote access.
 
 ### Implementation
