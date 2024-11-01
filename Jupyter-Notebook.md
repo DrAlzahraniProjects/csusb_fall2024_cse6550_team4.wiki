@@ -82,9 +82,6 @@ Jupyter Notebook supports Markdown, allowing you to document your code effective
   ```python
   print("Hello, Jupyter!")
   ```
-
-Here's a rewritten version of the troubleshooting section for your wiki:
-
 ---
 
 ## Troubleshooting
