@@ -455,112 +455,43 @@ Below are the usage steps to effectively use ZAP for web application security te
 
 * After the testing, analyze the vulnerabilities detected and take steps to fix them based on the remediation advice provided by ZAP or security best practices.
 
+### Troubleshooting Guide for Chatbot AI Process
 
+#### 1. Initial Setup Issues
+**Common Errors**:
+- **Environment Setup Errors**: Missing dependencies or incorrect versions.
+- **File Not Found Errors**: Code cannot locate files or resources.
 
+**Troubleshooting Steps**:
+- **Check Environment**: Ensure the correct Python environment is activated using `conda activate <env_name>` or `source venv/bin/activate`.
+- **Verify Dependencies**: Use `pip freeze` to confirm all required packages are installed.
 
+#### 2. API Integration Errors
+**Common Errors**:
+- **Invalid API Key**: The chatbot fails to authenticate with the API provider.
+- **Request Timeout**: API requests may time out if the server or internet connection is slow.
 
+**Troubleshooting Steps**:
+- **Verify API Key**: Ensure the key is correctly set in environment variables or configuration files.
+- **Check Rate Limits**: Review the API documentation for rate limits to avoid exceeding request quotas.
 
-# Troubleshooting
+#### 3. Model Training & Response Issues
+**Common Errors**:
+- **Poor Model Performance**: Responses may be irrelevant or incoherent.
+- **Training Errors**: Model fails to train due to incorrect data formats or missing files.
 
-Troubleshooting issues with Zed Attack Proxy (ZAP) involves understanding common problems related to the tool's functionality, configuration, and environment. Here are some steps to troubleshoot ZAP:
+**Troubleshooting Steps**:
+- **Check Data Quality**: Verify that the training data is clean and well-structured.
+- **Tune Hyperparameters**: Adjust learning rate, batch size, or epochs for better performance.
 
-**1. Verify ZAP Installation**
+#### 4. Deployment Problems
+**Common Errors**:
+- **Server Not Responding**: The server where the chatbot is deployed may go down or be unresponsive.
+- **Scaling Issues**: High traffic may cause slower response times.
 
-* Ensure that ZAP is installed correctly and that you're using the latest version. You can download it from the official OWASP ZAP site.
-
-* Run ZAP with administrator privileges if necessary to ensure full access to network configurations.
-
-**2. verify java version**
-
-* [Java Runtime Environment](https://support.bluelab.com/hc/en-us/articles/360000820255-the-install4j-wizard-could-not-find-a-java-tm-runtime-environment-on-your-system-)
-
-* Note: We use the 32-bit Java Runtime for Windows, since it allows one installer for both 32-bit and 64-bit Windows installations
-
-* check your browser version and install java accordingly
-
-**2. Check Proxy Settings**
-
-* **Proxy not working:** Make sure that ZAP is configured to intercept web traffic properly.
-
-   * _Go to Tools > Options > Local Proxy_ and check if the proxy is set to a port (e.g., 8080 or 8081).
-
-   * Ensure that the browser is configured to use ZAP's proxy (IP: 127.0.0.1 or localhost and the port ZAP is using).
-
-**3. Check SSL/TLS Settings**
-
-* **SSL certificate not trusted:** ZAP acts as a man-in-the-middle, and it needs its SSL certificate installed in the browser for HTTPS traffic.
-
-   * Install ZAP’s certificate in your browser (usually located in Tools > Options > Dynamic SSL Certificates).
-
-   * Ensure that the SSL certificate is configured correctly in your browser’s settings.
-
-**4. Ensure Java is Installed**
-
-* **ZAP does not start or crashes:** ZAP is built on Java, so ensure that you have a compatible Java version installed.
-
-  * Run java -version to check if Java is installed and its version. ZAP typically requires Java 8 or higher.
-
-  * Reinstall or update Java if it's outdated or missing.
-
-**5. Performance Issues**
-
-* **Slow performance:** ZAP may consume a significant amount of system resources when scanning large applications.
-
-   * Increase memory allocation by editing the ZAP.sh (Linux) or ZAP.bat (Windows) file and adjusting the -Xmx option (for example, -Xmx2G to allocate 2 GB of RAM).
-
-   * Disable unnecessary plugins that may slow down ZAP.
-
-**6. Check the Logs**
-
-* **Error logs:** If ZAP is not working as expected, check the logs for more information.
-
-   * Go to Help > View > Show Debugging Output to see the logs.
-
-   * Look for any errors or warnings related to your issue.
-
-**7. Update Add-ons and Plugins**
-
-* **Issues with specific features:** ZAP supports many add-ons, and issues may arise due to outdated or incompatible plugins.
-
-  * Go to Manage Add-ons and update any available extensions.
-
-  * Disable any suspicious or unused add-ons and test ZAP functionality.
-
-**8. Inspect Scan Policies**
-
-* **Scan not detecting vulnerabilities:** Ensure that the correct scan policies are in place.
-
-  * Under Scan Policy, verify that you have enabled the appropriate rules and tests for your scan.
-
-  * Customize the scan to target specific vulnerabilities (e.g., XSS, SQL Injection).
-
-**9. Firewall or Network Issues**
-
-* Cannot capture traffic: Ensure no firewall or network security policy is blocking ZAP from intercepting traffic.
-
-   * Temporarily disable firewalls or configure exceptions to allow ZAP to function.
-
-   * Verify that you’re using the right network interface in ZAP (under Options > Network Settings).
-
-**10. Check for Conflicting Tools**
-
-* **Other tools conflict:** If you are running other proxy tools (e.g., Burp Suite) or VPNs, they might conflict with ZAP.
-
-  * Ensure only ZAP is using the designated proxy port.
-
-  * Check for conflicts with other tools that might capture or interfere with network traffic.
-
-**11. Reinstall ZAP**
-
-* **Corrupted installation:** If ZAP behaves abnormally, try reinstalling the tool.
-
-  * Uninstall the current version, clear configuration files, and reinstall the latest version of ZAP.
-
-**12. Ask for Help in the Community**
-
-* If you're still experiencing issues, refer to ZAP's official documentation or ask questions in the OWASP ZAP User Group.
-
-
+**Troubleshooting Steps**:
+- **Check Server Logs**: Inspect logs for errors in startup scripts or Docker.
+- **Monitor Resources**: Use tools like `htop` or cloud monitoring to ensure the server has sufficient resources.
 
 
 
