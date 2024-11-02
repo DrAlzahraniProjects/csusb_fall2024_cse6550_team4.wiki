@@ -259,6 +259,8 @@ response = retrieval_chain.invoke({"input": f"{query}"})
 ```
 *Usage*: Executes the retrieval chain with the user query to generate a response based on retrieved context.
 
+![Screenshot 2024-11-01 233604](https://github.com/user-attachments/assets/c9c21197-2e5c-4fcf-b450-6bc78463da29)
+
 #### Step 10: Extract and Format Sources
 ```bash
 python
@@ -266,6 +268,8 @@ for i in range(max_relevant_sources):
     source = response["context"][i].metadata["source"]
 ```
 *Usage*: Extracts metadata sources from the retrieved documents to enhance the response with references.
+
+![Screenshot 2024-11-01 233707](https://github.com/user-attachments/assets/cbfe7e17-a1a8-4b14-9924-75f62bfa5dd4)
 
 #### Step 11: Define the Prompt Template
 ```bash
@@ -280,6 +284,8 @@ def create_prompt():
 ```
 *Usage*: Defines a prompt template for structuring responses from the AI assistant.
 
+![Screenshot 2024-11-01 233825](https://github.com/user-attachments/assets/8f3ecfe6-9e51-49a9-a639-15d929982d27)
+
 #### Step 12: Initialize Milvus Database
 ```bash
 python
@@ -287,6 +293,8 @@ def initialize_milvus(uri: str=MILVUS_URI):
     embeddings = get_embedding_function()
 ```
 *Usage*: Prepares to load documents and set up the Milvus database for storing embeddings.
+
+![Screenshot 2024-11-01 233915](https://github.com/user-attachments/assets/06b01eef-84bf-4ee9-ae75-b8b549837682)
 
 #### Step 13: Load Documents from the Web
 ```bash
