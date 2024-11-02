@@ -308,11 +308,11 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
 
 12. *Chat History Management*:
     ```bash
-    st.session_state.chat_history.append({"role": "user", "content": user_input})
+    st.session_state.chat_history.append({"role": "user", "content": feedback_message})
     ```
    - Session state manages chat history, preserving context for conversations.
 
-![Screenshot 2024-10-28 014253](https://github.com/user-attachments/assets/d2c5ae58-0465-497f-85c6-97f782d23287)
+![Screenshot 2024-11-01 184656](https://github.com/user-attachments/assets/1aabdb17-6858-440a-a551-d383caab05b6)
 
 
 ## Troubleshooting
@@ -340,7 +340,6 @@ If you encounter issues while using Streamlit, consider the following solutions:
        # Simulate a long loading process
        return pd.read_csv("large_file.csv")
  ```  
-![Screenshot 2024-11-01 181937](https://github.com/user-attachments/assets/f6ea94df-e615-40b9-9221-0f3b560420fd)
 
 4. *Streamlit App Not Responding:*
    - Ensure you are not running too many heavy computations in the main thread. Offload heavy tasks to background processes if needed.
