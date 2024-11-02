@@ -305,6 +305,8 @@ def load_documents_from_web():
 ```
 *Usage*: Uses WebBaseLoader to fetch documents from specified URLs for processing.
 
+![Screenshot 2024-11-01 234037](https://github.com/user-attachments/assets/a61ac9f1-6a84-468d-ab6b-e385cd41dd1f)
+
 #### Step 14: Split Documents into Chunks
 ```bash
 python
@@ -314,6 +316,8 @@ text_splitter = RecursiveCharacterTextSplitter(
 )
 ```
 *Usage*: Initializes a text splitter to divide documents into manageable chunks for better retrieval and processing.
+
+![Screenshot 2024-11-01 234130](https://github.com/user-attachments/assets/40da1186-953d-48a8-8027-d466078b0a5f)
 
 #### Step 15: Create or Load Vector Store
 ```bash
@@ -339,6 +343,7 @@ def load_exisiting_db(uri=MILVUS_URI):
 ```
 *Usage*: Loads an existing vector store from the Milvus database to access previously stored embeddings.
 
+![Screenshot 2024-11-01 234321](https://github.com/user-attachments/assets/c2d83e95-beb7-4549-9594-bf17144a42f7)
 
   
 ### *Troubleshooting*
