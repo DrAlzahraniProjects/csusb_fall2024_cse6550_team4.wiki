@@ -372,90 +372,53 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
 
 # Usage
 
-Below are the usage steps to effectively use ZAP for web application security testing:
+Here's a summary of the selected text for your wiki page:
 
-**1. Install ZAP**
+---
 
-* **Download:** Visit the OWASP ZAP official website and download the version compatible with your operating system (Windows, macOS, or Linux).
+### Scanning and Analyzing with OWASP ZAP
 
-* **Install:** Follow the installation instructions for your specific OS.
+#### Step 1: Scanning
+**Scanning** helps identify security vulnerabilities in web applications. ZAP provides two main types of scanning methods:
 
-* **Launch ZAP:** Open the ZAP application after installation.
+- **Passive Scanning**:
+  - Automatic, non-intrusive process analyzing HTTP traffic without direct interaction with the target application.
+  - Runs in the background and detects issues like weak HTTP headers, insecure cookie attributes, and information leakage.
+  - Safe for production environments as it doesn't send additional requests.
 
-**2. Set Up ZAP for Proxy**
+  ![Passive Scanning](https://www.zaproxy.org/img/docs/passive-scanning.png)
 
-* **Configure Browser:** ZAP works as a proxy between your browser and the web application. Set your browser to use ZAP as a proxy:
+- **Active Scanning**:
+  - Manual, intrusive process where ZAP sends additional requests to probe for deeper vulnerabilities.
+  - Useful for detecting high-risk issues such as SQL Injection, Cross-Site Scripting (XSS), and file inclusion vulnerabilities.
+  - Should be used after passive scanning, especially in testing or staging environments.
 
-  * Open your browser’s proxy settings.
+  ![Active Scanning](https://www.zaproxy.org/img/docs/active-scanning.png)
 
-  * Set the proxy to **localhost** and port **8080** (ZAP’s default port).
+**Initiating Active Scan**:
+- After the Spider completes its task, click on "+" and select Active Scan to start an active scan.
+- ZAP will perform vulnerability tests on your website.
 
-  * Alternatively, use ZAP’s browser plugin if available.
+#### Step 2: Analyzing Results
+**Results**:
+- ZAP logs any security issues in the Alerts tab.
+- Detailed information about each alert, including the level of risk and suggested solutions, is available.
 
-* **SSL Certificates:** If testing HTTPS, download and install ZAP's root certificate in your browser to avoid SSL certificate warnings.
+**Generating a Report**:
+- Click on the Report menu and select Generate Report.
+- Specify the report name and directory, then click Generate Report.
 
-**3. Explore Your Target Application**
+  ![Generating Report](https://www.zaproxy.org/img/docs/generate-report.png)
 
-* **Manual Exploration:** Use ZAP's integrated browser (or your configured browser) to manually navigate the target web application. ZAP will record the traffic as you interact with the application.
+**Review Alerts**:
+- The report provides comprehensive information about the detected vulnerabilities.
+- ZAP categorizes the vulnerabilities and specifies the API call that caused each issue.
 
-* Automated Spidering: Use ZAP’s "Spider" tool to automatically crawl the website and discover its pages and forms.
+---
 
-  * **Start Spidering:** Right-click on the target domain in the "Sites" tree in ZAP and select "_Attack" -> "Spider_."
+This summary provides a clear overview of the scanning and analysis process using OWASP ZAP. Let me know if you need any further details or additional sections!.
 
-**4. Active Scanning**
-
-* Active Scan: After exploring the web application, ZAP can actively scan for vulnerabilities. This process will send additional requests to the server to test for common vulnerabilities like SQL Injection, XSS, and more.
-
-  * Select the target domain in the "Sites" tree, right-click, and choose "Attack" -> "Active Scan."
-
-  * Configure scan settings as needed and begin the scan.
-
-  * **Important:** Active scanning may be intrusive, so ensure you have permission to test the application.
-
-**5. Review Scan Results**
-
-* **Alerts Tab:** Once the scan completes, check the "Alerts" tab for identified vulnerabilities.
-
-   * Each alert will have a severity level (Low, Medium, High) and a description of the issue.
-
-   * ZAP will also provide remediation advice for each vulnerability.
-
-**6. Perform Passive Scanning**
-
-* **Passive Scan:** ZAP also passively scans traffic passing through it for vulnerabilities without sending extra requests to the server.
-
-   * Passive scan results are automatically updated in the "Alerts" tab as you browse the application.
-
-**7. **Use Additional Tools****
-
-* **Forced Browsing:** ZAP can try to access hidden or non-linked resources using a wordlist. Right-click the target site and select "Attack" -> "Forced Browse" to run this.
-![Screenshot (10)](https://github.com/user-attachments/assets/07b4fc9a-b1b1-4792-89b0-09ccce05c1ec)
-![image](https://github.com/user-attachments/assets/f1206813-eac7-4660-9a40-91c77e0ec7ab)
-
-* **Fuzzer:** Use the "Fuzzer" tool to perform parameter fuzzing on GET/POST parameters or headers. This is helpful in finding input validation vulnerabilities.
-
-* **Break Points:** Set breakpoints to intercept and modify requests before they are sent to the server, allowing deeper analysis or manipulation.
-
-**8. Generate Reports**
-
-* Export Report: After testing, ZAP allows you to generate and export reports in HTML, XML, or JSON formats.
-
-  * Go to "_Report" -> "Generate Report_" and choose the format.
-![image](https://github.com/user-attachments/assets/f273d500-a2f2-4a75-b63f-3e583d4539e5)
-![image](https://github.com/user-attachments/assets/1c7f2bc6-8b29-4a5a-a4d7-4078ebcae472)
-  * Review the detailed findings and use them for further remediation efforts.
-
-**9. Continuous Integration (Optional)**
-
-* Automate with Scripts: ZAP can be integrated into CI/CD pipelines. Use the ZAP Docker container or ZAP API to automate security testing during the build process.
-
-* Automation Framework: Leverage ZAP's Automation Framework to run predefined sets of tasks, including scans, using YAML configuration files.
-
-**10. Review & Remediate Vulnerabilities**
-
-* After the testing, analyze the vulnerabilities detected and take steps to fix them based on the remediation advice provided by ZAP or security best practices.
-
-### Troubleshooting Guide for Chatbot AI Process
+### Troubleshooting Guide 
 
 #### 1. Initial Setup Issues
 **Common Errors**:
