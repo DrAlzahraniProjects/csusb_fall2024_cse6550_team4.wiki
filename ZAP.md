@@ -383,6 +383,8 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
   - An automatic, non-intrusive process that analyzes HTTP traffic without interacting directly with the target application.
   - Operates in the background, identifying issues such as weak HTTP headers, insecure cookie attributes, and information leaks.
   - Considered safe for production environments since it does not generate additional traffic.
+     
+    ![image](https://github.com/user-attachments/assets/0166b768-1dd4-4470-b5b8-7830f8671ff4)
 
 - **Active Scanning**:
   - A manual, intrusive method where ZAP actively sends requests to uncover deeper vulnerabilities.
