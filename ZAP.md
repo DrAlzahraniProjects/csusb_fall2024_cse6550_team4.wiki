@@ -372,52 +372,39 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
 
 # Usage
 
-Here's a summary of the selected text for your wiki page:
-
 ---
 
-### Scanning and Analyzing with OWASP ZAP
+###Scanning and Analyzing with OWASP ZAP
 
 #### Step 1: Scanning
-**Scanning** helps identify security vulnerabilities in web applications. ZAP provides two main types of scanning methods:
+**Scanning** is crucial for identifying security vulnerabilities in web applications. ZAP offers two primary scanning methods:
 
 - **Passive Scanning**:
-  - Automatic, non-intrusive process analyzing HTTP traffic without direct interaction with the target application.
-  - Runs in the background and detects issues like weak HTTP headers, insecure cookie attributes, and information leakage.
-  - Safe for production environments as it doesn't send additional requests.
-
-  ![Passive Scanning](https://www.zaproxy.org/img/docs/passive-scanning.png)
+  - An automatic, non-intrusive process that analyzes HTTP traffic without interacting directly with the target application.
+  - Operates in the background, identifying issues such as weak HTTP headers, insecure cookie attributes, and information leaks.
+  - Considered safe for production environments since it does not generate additional traffic.
 
 - **Active Scanning**:
-  - Manual, intrusive process where ZAP sends additional requests to probe for deeper vulnerabilities.
-  - Useful for detecting high-risk issues such as SQL Injection, Cross-Site Scripting (XSS), and file inclusion vulnerabilities.
-  - Should be used after passive scanning, especially in testing or staging environments.
+  - A manual, intrusive method where ZAP actively sends requests to uncover deeper vulnerabilities.
+  - Effective for finding high-risk issues like SQL Injection, Cross-Site Scripting (XSS), and file inclusion vulnerabilities.
+  - Recommended for use following passive scanning, primarily in test or staging environments.
 
-  ![Active Scanning](https://www.zaproxy.org/img/docs/active-scanning.png)
-
-**Initiating Active Scan**:
-- After the Spider completes its task, click on "+" and select Active Scan to start an active scan.
-- ZAP will perform vulnerability tests on your website.
+**Initiating an Active Scan**:
+- Once the Spider has finished, click on the "+" button and select Active Scan to commence an active scan.
+- ZAP will then conduct vulnerability assessments on your website.
 
 #### Step 2: Analyzing Results
 **Results**:
-- ZAP logs any security issues in the Alerts tab.
-- Detailed information about each alert, including the level of risk and suggested solutions, is available.
+- Security issues detected by ZAP are recorded in the Alerts tab.
+- Each alert is detailed with information on risk level and potential solutions.
 
 **Generating a Report**:
-- Click on the Report menu and select Generate Report.
-- Specify the report name and directory, then click Generate Report.
+- Access the Report menu and choose Generate Report.
+- Enter the report name and directory, then select Generate Report.
 
-  ![Generating Report](https://www.zaproxy.org/img/docs/generate-report.png)
-
-**Review Alerts**:
-- The report provides comprehensive information about the detected vulnerabilities.
-- ZAP categorizes the vulnerabilities and specifies the API call that caused each issue.
-
----
-
-This summary provides a clear overview of the scanning and analysis process using OWASP ZAP. Let me know if you need any further details or additional sections!.
-
+**Reviewing Alerts**:
+- The report details all vulnerabilities found, providing extensive information.
+- ZAP sorts the vulnerabilities and indicates the API call responsible for each detected issue.
 ### Troubleshooting Guide 
 
 #### 1. Initial Setup Issues
