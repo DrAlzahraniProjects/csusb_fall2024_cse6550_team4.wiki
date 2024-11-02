@@ -212,7 +212,7 @@ The main feature of the SE Research Paper Chatbot is its ability to answer user 
 The chatbot has a feedback system that lets users rate responses as either “right” or “wrong.” This feedback is recorded and stored for future analysis, helping to improve the chatbot's accuracy over time. Users can also see aggregated feedback statistics through the user interface. These statistics offer insights into how well the chatbot is performing, including accuracy rates, user satisfaction levels, and common topics that users marked as correct or incorrect. By showing this feedback to users, the chatbot creates a transparent relationship between the system and its users, encouraging them to participate and trust in the chatbot's abilities.
 
 # Fig.2: Architecture Diagram
-![SRS](https://github.com/user-attachments/assets/4df035b5-6b51-47bf-be4d-19b741e31425)
+![SRS](![Se dia](https://github.com/user-attachments/assets/15250342-0aed-420c-bed1-ee2b6556a4c5))
 
 
 ---
