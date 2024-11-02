@@ -77,4 +77,6 @@ For example:
 - **Navigation of Suggestions:** Cycle through suggestions with arrow keys; accept with Tab.
 - **Automatic Documentation:** Generates documentation comments based on code context.
 
+![Screenshot (21)](https://github.com/user-attachments/assets/33c8430a-1b8f-4b11-be77-2635910cd566)
+
 Screenshot for the github copilot.
