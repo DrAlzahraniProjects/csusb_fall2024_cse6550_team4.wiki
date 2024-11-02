@@ -7,8 +7,6 @@ _Last edited by csusb_fall2024_cse6550_team4_
 ## Table of Contents  
 1. [Installation](#installation)  
 2. [Configuration](#configuration)  
-   - [Index Types](#index-types)  
-   - [Directory Setup for FAISS Indexes](#directory-setup-for-faiss-indexes)  
 3. [Implementation](#implementation)  
    - [Loading the FAISS Index](#loading-the-faiss-index)  
 4. [Usage](#usage)  
