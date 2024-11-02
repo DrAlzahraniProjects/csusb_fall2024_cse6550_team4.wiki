@@ -220,6 +220,8 @@ prompt = create_prompt()
 ```
 *Usage*: Calls the create_prompt function to create a structured prompt template for the AI model.
 
+![Screenshot 2024-11-01 232846](https://github.com/user-attachments/assets/852ba1c4-519b-40a6-a9b5-0680570f517a)
+
 #### Step 6: Load the Vector Store and Create the Retriever
 ```bash
 python
@@ -227,6 +229,8 @@ vector_store = load_exisiting_db(uri=MILVUS_URI)
 retriever = vector_store.as_retriever()
 ```
 *Usage*: Loads an existing vector store from Milvus and creates a retriever to fetch relevant documents.
+
+![Screenshot 2024-11-01 232917](https://github.com/user-attachments/assets/675d18f4-5ca0-4223-b169-5501d9300e9b)
 
 #### Step 7: Create Document Chain
 ```bash
@@ -236,6 +240,8 @@ print("Document Chain Created")
 ```
 *Usage*: Combines the AI model and the prompt template to create a document chain for generating responses.
 
+![Screenshot 2024-11-01 233003](https://github.com/user-attachments/assets/596a36c7-3e83-44e5-afdc-a9d7b8acb821)
+
 #### Step 8: Create Retrieval Chain
 ```bash
 python
@@ -243,6 +249,8 @@ retrieval_chain = create_retrieval_chain(retriever, document_chain)
 print("Retrieval Chain Created")
 ```
 *Usage*: Establishes a retrieval chain that connects the retriever with the document chain for effective document retrieval and answer generation.
+
+![Screenshot 2024-11-01 233031](https://github.com/user-attachments/assets/1cddd37a-99e5-43a8-8015-c86938ceced6)
 
 #### Step 9: Invoke the Retrieval Chain
 ```bash
