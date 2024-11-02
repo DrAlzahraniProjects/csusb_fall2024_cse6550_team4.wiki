@@ -173,7 +173,14 @@ Usage: This section loads environment variables, which may include API keys or c
 
 ![Screenshot 2024-11-01 230639](https://github.com/user-attachments/assets/4e21f4f9-f11c-4b6b-a441-ba26700430a2)
 
-#### 2. Creating Embeddings
+#### 2. Define Constants for Milvus and Model
+```bash
+python
+MILVUS_URI = "./milvus/milvus_vector.db"
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+```
+
+#### 3. Creating Embeddings
 ```bash
 python
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -190,7 +197,7 @@ Usage: This code creates an embedding function using a pre-trained model from Hu
 
 ![Screenshot 2024-11-01 230713](https://github.com/user-attachments/assets/5ee13da4-4281-4551-bf0b-89cb9336448d)
 
-#### 3. Retrieval-Augmented Generation (RAG)
+#### 4. Retrieval-Augmented Generation (RAG)
 ```bash
 python
 from langchain.chains.combine_documents import create_stuff_documents_chain
@@ -206,58 +213,55 @@ Usage: This initializes a conversational AI model and creates a document chain t
 
 ![Screenshot 2024-11-01 230927](https://github.com/user-attachments/assets/426f681c-a913-4132-89bd-4319cc56ab3b)
 
-#### 4. Document Loading and Processing
-```bash
-python
-from langchain_community.document_loaders import WebBaseLoader
-
-def load_documents_from_web():
-    documents = []
-    for url in CORPUS_SOURCE:
-        loader = WebBaseLoader(url)
-        ...
+#### Step 5: Create a Prompt Template
 ```
-Usage: This utilizes the WebBaseLoader to load documents from specified URLs, gathering information for the RAG system.
-
-#### 5. Splitting Documents
-```bash
 python
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-
-def split_documents(documents):
-    text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=2000,
-        chunk_overlap=200,
-        is_separator_regex=False,
-    )
-    docs = text_splitter.split_documents(documents)
-    return docs
+prompt = create_prompt()
 ```
-Usage: This code splits the loaded documents into smaller chunks to make them easier to process and retrieve relevant information.
+*Usage*: Calls the create_prompt function to create a structured prompt template for the AI model.
 
-#### 6. Vector Store Integration
+#### Step 6: Load the Vector Store and Create the Retriever
 ```bash
 python
-from langchain_milvus import Milvus
-from pymilvus import connections, utility
-
-def create_vector_store(docs, embeddings, uri):
-    ...
-    vector_store = Milvus.from_documents(
-        documents=docs,
-        embedding=embeddings,
-        collection_name="research_paper_chatbot",
-        connection_args={"uri": uri},
-        drop_old=True,
-    )
+vector_store = load_exisiting_db(uri=MILVUS_URI)
+retriever = vector_store.as_retriever()
 ```
-Usage: This connects to a Milvus database to create or load a vector store that holds the document embeddings for efficient retrieval.
+*Usage*: Loads an existing vector store from Milvus and creates a retriever to fetch relevant documents.
 
-#### 7. Prompt Creation
+#### Step 7: Create Document Chain
 ```bash
 python
-from langchain_core.prompts import PromptTemplate
+document_chain = create_stuff_documents_chain(model, prompt)
+print("Document Chain Created")
+```
+*Usage*: Combines the AI model and the prompt template to create a document chain for generating responses.
 
+#### Step 8: Create Retrieval Chain
+```bash
+python
+retrieval_chain = create_retrieval_chain(retriever, document_chain)
+print("Retrieval Chain Created")
+```
+*Usage*: Establishes a retrieval chain that connects the retriever with the document chain for effective document retrieval and answer generation.
+
+#### Step 9: Invoke the Retrieval Chain
+```bash
+python
+response = retrieval_chain.invoke({"input": f"{query}"})
+```
+*Usage*: Executes the retrieval chain with the user query to generate a response based on retrieved context.
+
+#### Step 10: Extract and Format Sources
+```bash
+python
+for i in range(max_relevant_sources):
+    source = response["context"][i].metadata["source"]
+```
+*Usage*: Extracts metadata sources from the retrieved documents to enhance the response with references.
+
+#### Step 11: Define the Prompt Template
+```bash
+python
 def create_prompt():
     PROMPT_TEMPLATE = """
     Human: You are an AI assistant...
@@ -265,94 +269,60 @@ def create_prompt():
     prompt = PromptTemplate(
         template=PROMPT_TEMPLATE, input_variables=["context", "question"]
     )
-    return prompt
 ```
-Usage: This defines a prompt template that formats user queries and context for the AI model's response.
+*Usage*: Defines a prompt template for structuring responses from the AI assistant.
 
-#### 8. Error Handling
+#### Step 12: Initialize Milvus Database
 ```bash
 python
-from requests.exceptions import HTTPError
-from httpx import HTTPStatusError
-
-try:
-    response = retrieval_chain.invoke({"input": f"{query}"})
-except HTTPStatusError as e:
-    print(f"HTTPStatusError: {e}")
+def initialize_milvus(uri: str=MILVUS_URI):
+    embeddings = get_embedding_function()
 ```
-Usage: This includes error handling for HTTP errors that may occur when querying the AI model, ensuring the system can gracefully handle issues
+*Usage*: Prepares to load documents and set up the Milvus database for storing embeddings.
 
-#### 9. Creating and Managing Retrieval Chains
+#### Step 13: Load Documents from the Web
 ```bash
 python
-from langchain.chains import create_retrieval_chain
-
-retrieval_chain = create_retrieval_chain(retriever, document_chain)
+def load_documents_from_web():
+    for url in CORPUS_SOURCE:
+        loader = WebBaseLoader(url)
 ```
-Usage: This code creates a retrieval chain that connects the retriever (which fetches relevant documents) and the document chain (which generates responses). This is essential in the RAG architecture to leverage both retrieval and generation capabilities.
+*Usage*: Uses WebBaseLoader to fetch documents from specified URLs for processing.
 
-#### 10. Loading Existing Vector Store
+#### Step 14: Split Documents into Chunks
+```bash
+python
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=2000,
+    chunk_overlap=200,
+)
+```
+*Usage*: Initializes a text splitter to divide documents into manageable chunks for better retrieval and processing.
+
+#### Step 15: Create or Load Vector Store
+```bash
+python
+def create_vector_store(docs, embeddings, uri):
+    vector_store = Milvus.from_documents(
+        documents=docs,
+        embedding=embeddings,
+        ...
+    )
+```
+*Usage*: Creates a new vector store from the provided documents or loads an existing one.
+
+#### Step 16: Load Existing Vector Store
 ```bash
 python
 def load_exisiting_db(uri=MILVUS_URI):
-    ...
     vector_store = Milvus(
         collection_name="research_paper_chatbot",
         embedding_function=get_embedding_function(),
         connection_args={"uri": uri},
     )
 ```
-Usage: This function loads an existing vector store from a Milvus database. It demonstrates how to retrieve and use previously stored embeddings and information, which is crucial for maintaining continuity in the application.
+*Usage*: Loads an existing vector store from the Milvus database to access previously stored embeddings.
 
-#### 11. Document Splitting Logic
-```bash
-python
-def split_documents(documents):
-    ...
-    docs = text_splitter.split_documents(documents)
-```
-Usage: The split_documents function shows how LangChain's RecursiveCharacterTextSplitter is utilized to divide large documents into smaller, manageable pieces. This enables better indexing and retrieval of information during query processing.
-
-#### 12. Handling Multiple Sources in Responses
-```bash
-python
-max_relevant_sources = 4  # number of sources at most to be added to the response
-for i in range(max_relevant_sources):
-    ...
-    source = response["context"][i].metadata["source"]
-```
-Usage: This code snippet demonstrates how to extract and format multiple sources from the retrieved documents. It enhances the response by providing users with references, thereby improving transparency and trust in the generated answers.
-
-#### 13. Custom Prompt Logic
-```bash
-python
-def create_prompt():
-    ...
-    prompt = PromptTemplate(
-        template=PROMPT_TEMPLATE, input_variables=["context", "question"]
-    )
-```
-Usage: The create_prompt function illustrates how to create a custom prompt using PromptTemplate. This flexibility allows the developer to define how input should be formatted for the AI model, tailoring the interaction to specific requirements.
-
-#### 14. Document Loading Error Handling
-```bash
-python
-try:
-    loaded_docs = loader.load()
-    documents.extend(loaded_docs)  # Add loaded documents to the main list
-except Exception as e:
-    print(f"Failed to load documents from {url}: {e}")
-```
-Usage: This code shows how to handle exceptions when loading documents using LangChain’s loaders. This is important for ensuring that the application can gracefully handle issues such as network problems or inaccessible URLs.
-
-#### 15. Initializing and Connecting to Milvus
-```bash
-python
-connections.connect("default", uri=uri)
-```
-Usage: This line demonstrates how to establish a connection to the Milvus database, which is crucial for managing vector storage and retrieval. It highlights the integration of LangChain with external databases for enhanced functionality.
-
-  
 
   
 ### *Troubleshooting*
