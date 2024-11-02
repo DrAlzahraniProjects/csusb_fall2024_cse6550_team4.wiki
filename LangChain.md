@@ -213,7 +213,7 @@ Usage: This initializes a conversational AI model and creates a document chain t
 
 ![Screenshot 2024-11-01 230927](https://github.com/user-attachments/assets/426f681c-a913-4132-89bd-4319cc56ab3b)
 
-#### Step 5: Create a Prompt Template
+#### 5. Create a Prompt Template
 ```
 python
 prompt = create_prompt()
@@ -222,7 +222,7 @@ prompt = create_prompt()
 
 ![Screenshot 2024-11-01 232846](https://github.com/user-attachments/assets/852ba1c4-519b-40a6-a9b5-0680570f517a)
 
-#### Step 6: Load the Vector Store and Create the Retriever
+#### 6. Load the Vector Store and Create the Retriever
 ```bash
 python
 vector_store = load_exisiting_db(uri=MILVUS_URI)
@@ -232,7 +232,7 @@ retriever = vector_store.as_retriever()
 
 ![Screenshot 2024-11-01 232917](https://github.com/user-attachments/assets/675d18f4-5ca0-4223-b169-5501d9300e9b)
 
-#### Step 7: Create Document Chain
+#### 7. Create Document Chain
 ```bash
 python
 document_chain = create_stuff_documents_chain(model, prompt)
@@ -242,7 +242,7 @@ print("Document Chain Created")
 
 ![Screenshot 2024-11-01 233003](https://github.com/user-attachments/assets/596a36c7-3e83-44e5-afdc-a9d7b8acb821)
 
-#### Step 8: Create Retrieval Chain
+#### 8. Create Retrieval Chain
 ```bash
 python
 retrieval_chain = create_retrieval_chain(retriever, document_chain)
@@ -252,7 +252,7 @@ print("Retrieval Chain Created")
 
 ![Screenshot 2024-11-01 233031](https://github.com/user-attachments/assets/1cddd37a-99e5-43a8-8015-c86938ceced6)
 
-#### Step 9: Invoke the Retrieval Chain
+#### 9. Invoke the Retrieval Chain
 ```bash
 python
 response = retrieval_chain.invoke({"input": f"{query}"})
@@ -261,7 +261,7 @@ response = retrieval_chain.invoke({"input": f"{query}"})
 
 ![Screenshot 2024-11-01 233604](https://github.com/user-attachments/assets/c9c21197-2e5c-4fcf-b450-6bc78463da29)
 
-#### Step 10: Extract and Format Sources
+#### 10. Extract and Format Sources
 ```bash
 python
 for i in range(max_relevant_sources):
@@ -271,7 +271,7 @@ for i in range(max_relevant_sources):
 
 ![Screenshot 2024-11-01 233707](https://github.com/user-attachments/assets/cbfe7e17-a1a8-4b14-9924-75f62bfa5dd4)
 
-#### Step 11: Define the Prompt Template
+#### 11. Define the Prompt Template
 ```bash
 python
 def create_prompt():
@@ -286,7 +286,7 @@ def create_prompt():
 
 ![Screenshot 2024-11-01 233825](https://github.com/user-attachments/assets/8f3ecfe6-9e51-49a9-a639-15d929982d27)
 
-#### Step 12: Initialize Milvus Database
+#### 12. Initialize Milvus Database
 ```bash
 python
 def initialize_milvus(uri: str=MILVUS_URI):
@@ -296,7 +296,7 @@ def initialize_milvus(uri: str=MILVUS_URI):
 
 ![Screenshot 2024-11-01 233915](https://github.com/user-attachments/assets/06b01eef-84bf-4ee9-ae75-b8b549837682)
 
-#### Step 13: Load Documents from the Web
+#### 13. Load Documents from the Web
 ```bash
 python
 def load_documents_from_web():
@@ -307,7 +307,7 @@ def load_documents_from_web():
 
 ![Screenshot 2024-11-01 234037](https://github.com/user-attachments/assets/a61ac9f1-6a84-468d-ab6b-e385cd41dd1f)
 
-#### Step 14: Split Documents into Chunks
+#### 14. Split Documents into Chunks
 ```bash
 python
 text_splitter = RecursiveCharacterTextSplitter(
@@ -319,7 +319,7 @@ text_splitter = RecursiveCharacterTextSplitter(
 
 ![Screenshot 2024-11-01 234130](https://github.com/user-attachments/assets/40da1186-953d-48a8-8027-d466078b0a5f)
 
-#### Step 15: Create or Load Vector Store
+#### 15. Create or Load Vector Store
 ```bash
 python
 def create_vector_store(docs, embeddings, uri):
@@ -331,7 +331,7 @@ def create_vector_store(docs, embeddings, uri):
 ```
 *Usage*: Creates a new vector store from the provided documents or loads an existing one.
 
-#### Step 16: Load Existing Vector Store
+#### 16. Load Existing Vector Store
 ```bash
 python
 def load_exisiting_db(uri=MILVUS_URI):
