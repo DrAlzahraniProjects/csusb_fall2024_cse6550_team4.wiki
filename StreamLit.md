@@ -312,7 +312,7 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
     ```
    - Session state manages chat history, preserving context for conversations.
 
-![Screenshot 2024-11-01 184656](https://github.com/user-attachments/assets/1aabdb17-6858-440a-a551-d383caab05b6)
+![Screenshot 2024-11-01 185455](https://github.com/user-attachments/assets/a9c8453d-e898-4117-a2b8-46544e1011e1)
 
 
 ## Troubleshooting
