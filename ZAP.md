@@ -406,7 +406,7 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
 - The report details all vulnerabilities found, providing extensive information.
 - ZAP sorts the vulnerabilities and indicates the API call responsible for each detected issue.
 
-#Troubleshooting Guide 
+# Troubleshooting 
 
 #### 1. Initial Setup Issues
 **Common Errors**:
