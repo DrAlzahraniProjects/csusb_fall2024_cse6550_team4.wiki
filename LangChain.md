@@ -171,6 +171,8 @@ MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
 ```
 Usage: This section loads environment variables, which may include API keys or configuration settings necessary for the application.
 
+![Screenshot 2024-11-01 230639](https://github.com/user-attachments/assets/4e21f4f9-f11c-4b6b-a441-ba26700430a2)
+
 #### 2. Creating Embeddings
 ```bash
 python
@@ -186,6 +188,8 @@ def get_embedding_function():
 ```
 Usage: This code creates an embedding function using a pre-trained model from Hugging Face, transforming text into vector representations for later retrieval.
 
+![Screenshot 2024-11-01 230713](https://github.com/user-attachments/assets/5ee13da4-4281-4551-bf0b-89cb9336448d)
+
 #### 3. Retrieval-Augmented Generation (RAG)
 ```bash
 python
@@ -199,6 +203,8 @@ def query_rag(query):
     document_chain = create_stuff_documents_chain(model, prompt)
 ```
 Usage: This initializes a conversational AI model and creates a document chain that combines the model with the defined prompt for generating answers.
+
+![Screenshot 2024-11-01 230927](https://github.com/user-attachments/assets/426f681c-a913-4132-89bd-4319cc56ab3b)
 
 #### 4. Document Loading and Processing
 ```bash
