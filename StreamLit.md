@@ -340,6 +340,7 @@ If you encounter issues while using Streamlit, consider the following solutions:
        # Simulate a long loading process
        return pd.read_csv("large_file.csv")
  ```  
+![Screenshot 2024-11-01 181937](https://github.com/user-attachments/assets/f6ea94df-e615-40b9-9221-0f3b560420fd)
 
 4. *Streamlit App Not Responding:*
    - Ensure you are not running too many heavy computations in the main thread. Offload heavy tasks to background processes if needed.
