@@ -35,7 +35,9 @@ These essentials ensure you can effectively set up and use GitHub Copilot within
 * Search for “GitHub Copilot”.
 * Click “Install” to add it to your IDE.
 
-image
+![Screenshot 2024-11-01 184451](https://github.com/user-attachments/assets/769dcfc3-bb51-4f38-9bc0-259be5165a4c)
+
+                                   Image:Install Github Copilot
 
 ### 1.2 Usage Section in GitHub Copilot
 
