@@ -20,6 +20,11 @@ This wiki provides a guide for setting up and running Nemo Guardrails to docker 
 
 ![image](https://github.com/user-attachments/assets/7d18504a-169f-4565-b3a1-fda22995bf07)
 
+```bash
+# Update requirements
+RUN pip install -r requirements.txt
+```
+
 2. Check base image and dependencies
 
 ![image](https://github.com/user-attachments/assets/1f168c55-b505-4307-9b65-d10e3f55d824)
@@ -54,6 +59,20 @@ Copy requirements into the docker by following command
 
 ![image](https://github.com/user-attachments/assets/9610c3f0-c292-4753-9e3a-1b51c3563d1a)
 
+- Setting up NeMo environment
+```bash
+# `environment.yaml` - setting up NeMo environment
+name: team4_env
+dependencies:
+  - python=3.8
+  - pip
+  - nemo-guardrails
+```
+- To check if the environment is properly set up
+
+```bash
+conda env list | grep team4_env
+```
 
 # Implementation
 
@@ -94,7 +113,12 @@ You can now interact with the chatbot by sending POST requests to the Flask API
 curl -X POST http://localhost:5004/chat -H "Content-Type: application/json" -d '{"input": "Can you summarize the findings of this research paper?"}'
 
 ```
+- Running the NeMo Guardrails setup within the conda environment
 
+```bash
+conda activate team4_env
+python -m nemo_guardrails.main --environment-file /app/environment.yaml
+```
 # Usage
 - Performing NeMo Guardrails inference
 Once NeMo Guardrails is set up, you can run inference on chatbot input data
@@ -147,11 +171,19 @@ guard = guardrails.RailManager.from_environment_file('/app/environment.yaml')
 
 ![image](https://github.com/user-attachments/assets/63d27671-2ebf-490b-82b3-b80f263e5da1)
 
+- Common Errors and Checks: Provide specific commands to help diagnose common issue
 
+```bash
+# Verify environment.yaml is in the correct path
+ls /app/environment.yaml
+```
+- Configuration Not Loaded: Provide examples of error messages related to misconfigured paths or missing dependencies and how to resolve them.
+- Dependency Checks: Guide users on how to confirm that each dependency is installed correctly in the Docker container, such as using `pip` list to check for specific packages:
 
-
-
-
+```bash
+# Check for installed packages
+pip list | grep nemo
+```
 
 
 
