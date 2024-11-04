@@ -384,12 +384,12 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
   - Operates in the background, identifying issues such as weak HTTP headers, insecure cookie attributes, and information leaks.
   - Considered safe for production environments since it does not generate additional traffic.
      
-    ![image](https://github.com/user-attachments/assets/0166b768-1dd4-4470-b5b8-7830f8671ff4)
 
 - **Active Scanning**:
   - A manual, intrusive method where ZAP actively sends requests to uncover deeper vulnerabilities.
   - Effective for finding high-risk issues like SQL Injection, Cross-Site Scripting (XSS), and file inclusion vulnerabilities.
   - Recommended for use following passive scanning, primarily in test or staging environments.
+![image](https://github.com/user-attachments/assets/89a3f900-3da6-47b9-9a2b-02ae20f0e816)
 
 **Initiating an Active Scan**:
 - Once the Spider has finished, click on the "+" button and select Active Scan to commence an active scan.
@@ -400,13 +400,20 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
 - Security issues detected by ZAP are recorded in the Alerts tab.
 - Each alert is detailed with information on risk level and potential solutions.
 
+
 **Generating a Report**:
 - Access the Report menu and choose Generate Report.
 - Enter the report name and directory, then select Generate Report.
+![image](https://github.com/user-attachments/assets/11285e15-f8f4-4707-acac-ab23dba6c59d)
+
+![image](https://github.com/user-attachments/assets/b920334c-bd27-45b6-9d9e-678746146b01)
+
 
 **Reviewing Alerts**:
 - The report details all vulnerabilities found, providing extensive information.
 - ZAP sorts the vulnerabilities and indicates the API call responsible for each detected issue.
+![image](https://github.com/user-attachments/assets/687078a7-0c84-4495-9e89-dc83040a6c88)
+
 
 # Troubleshooting 
 
