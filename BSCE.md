@@ -113,22 +113,31 @@ You can also click on the HTTP History tab to view the list of request history.
 
 - Burp Suite provides various features for web application testing. Here are some essential functionalities:
 
- #### Intercepting Requests
+ #### Intercepting Requests:
+
+![image] (img width="1440" alt="Screenshot 2024-11-04 at 12 45 29 PM" src="https://github.com/user-attachments/assets/33b958ac-b338-439e-a7b6-65614b835439")
 
 1. Ensure the Proxy is active and your browser is configured.
 2. Use the browser to navigate to a web application.
 3. Burp will intercept the requests, allowing you to analyze and modify them before they reach the server.
 
- #### Spidering a Website
+ #### Spidering a Website:
+
+![image] (img width="1440" alt="Screenshot 2024-11-04 at 12 52 44 PM" src="https://github.com/user-attachments/assets/2641c52a-7bdb-420b-9946-0065a303a0a3")
 
 1. Navigate to the Target tab.
 2. Right-click on the target site and select Spider this host.
 3. Burp will start crawling the website to discover additional endpoints.
 
-#### Scanning for Vulnerabilities
+#### Scanning for Vulnerabilities:
+
+![image] (img width="1440" alt="Screenshot 2024-11-04 at 1 14 05 PM" src="https://github.com/user-attachments/assets/f8698bb1-5e4f-4db3-ae0a-a2d9d6e25e08")
 
 1. Go to the Scanner tab.
 2. Right-click on the target and select Scan.
+
+![image] (img width="1440" alt="Screenshot 2024-11-04 at 1 08 13 PM" src="https://github.com/user-attachments/assets/e99c6619-0c04-45ab-bffd-e57ca043aa5f")
+
 3. Review the findings for potential vulnerabilities.
 
 ## Troubleshooting
