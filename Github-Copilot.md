@@ -1,3 +1,10 @@
+This wiki provides a guide to setting up and the usage of the github copilot
+# Table of contents
+1. [Installation](#Installation)
+2. [Configuration](#Configuration)
+3. [Implementation](#Implementation)
+4. [Usage](#Usage)
+5. [Troubleshooting](#Troubleshooting)
 ## 1. GitHub Copilot
 
 Role: Real-time coding assistance
@@ -18,7 +25,9 @@ Here’s a clearer breakdown of how GitHub Copilot works:
 
 In essence, GitHub Copilot acts like an intelligent coding partner, enhancing productivity by reducing repetitive coding tasks, helping discover best practices, and offering helpful suggestions to improve code quality. 
 
-### 1.1 Setup for github copilot
+# Installation
+
+### Setup for github copilot
 
 1. Prerequisites
 
@@ -28,7 +37,7 @@ In essence, GitHub Copilot acts like an intelligent coding partner, enhancing pr
 
 These essentials ensure you can effectively set up and use GitHub Copilot within your development workflow.
 
-2. Installing gitHub copilot
+Installing gitHub copilot
 
 * Open Visual Studio Code.
 * Press Ctrl + Shift + X to open Extensions.
@@ -39,7 +48,86 @@ These essentials ensure you can effectively set up and use GitHub Copilot within
 
                                    Image:Install Github Copilot
 
-### 1.2 Usage Section in GitHub Copilot
+# Configuration
+### Configuring GitHub Copilot in Visual Studio Code
+Open Settings in VS Code
+
+You can access the settings by clicking on File > Preferences > Settings (or use the shortcut Ctrl+, on Windows/Linux or Cmd+, on Mac).
+Search for GitHub Copilot Settings
+
+In the search bar at the top of the Settings panel, type GitHub Copilot to filter the settings related to the extension.
+Available GitHub Copilot Configuration Options:
+
+Here are some key settings you can modify for GitHub Copilot to tailor it to your workflow:
+
+github.copilot.enable: Enables or disables GitHub Copilot suggestions entirely.
+
+Default: true
+Configuration: Set to false if you want to temporarily turn off Copilot suggestions.
+github.copilot.showInEditor: Controls whether GitHub Copilot’s suggestions appear inline with your code.
+
+Default: true
+Configuration: Set to false if you want to disable inline suggestions, but keep the editor suggestions available through a separate UI.
+github.copilot.suggestionDelay: Adjusts the time delay (in milliseconds) before GitHub Copilot starts showing suggestions after you begin typing.
+
+Default: 50 ms
+Configuration: You can increase the delay if Copilot is too eager to suggest code, or reduce the delay to get quicker responses.
+github.copilot.showMethodSignatures: Enables or disables the display of method signatures in suggestions.
+
+Default: true
+Configuration: Set to false if you prefer not to see method signatures while using Copilot suggestions.
+github.copilot.experimental.enableV2: Enables the new version (V2) of GitHub Copilot, which may offer improved suggestions based on larger code context and deeper understanding.
+
+Default: false
+Configuration: Set to true to experiment with the V2 version (recommended for advanced users).
+github.copilot.maxCompletions: Defines the maximum number of completions GitHub Copilot will provide for a given input.
+
+Default: 5
+Configuration: You can adjust this value to show more or fewer completions, based on your preference.
+github.copilot.acceptSuggestionOnEnter: Controls whether pressing Enter will accept a suggestion from GitHub Copilot.
+
+Default: false
+Configuration: Set to true if you want Enter to accept the current suggestion, making coding faster.
+github.copilot.inlineSuggest.enabled: This option enables or disables inline suggestions entirely, such as completing a function or a code block.
+
+Default: true
+Configuration: Set to false if you prefer to disable inline suggestions and only receive suggestions through the suggestion list.
+Advanced Configuration via settings.json
+
+For more advanced users, you can directly edit your settings.json file to configure GitHub Copilot. To do this:
+
+Open the Command Palette (Ctrl+Shift+P or Cmd+Shift+P).
+
+Type and select Preferences: Open Settings (JSON).
+
+Add or modify any of the settings listed above in the JSON format. For example:
+
+```bash
+{
+  "github.copilot.enable": true,
+  "github.copilot.showInEditor": true,
+  "github.copilot.suggestionDelay": 100,
+  "github.copilot.showMethodSignatures": false,
+  "github.copilot.experimental.enableV2": true,
+  "github.copilot.maxCompletions": 3,
+  "github.copilot.acceptSuggestionOnEnter": true
+}
+```
+After editing your settings.json, save the file, and your settings will be applied immediately.
+# Implementation
+
+After installation, GitHub Copilot needs to be authenticated with your GitHub account. Here’s how you can activate it:
+
+Sign In to GitHub: Once the extension is installed, you should see a prompt asking you to sign in to GitHub. If you don’t see it, you can also go to the Extensions pane, find GitHub Copilot, and click the Sign in button.
+
+Authorization:
+
+A browser window will pop up. Log in to your GitHub account and authorize Visual Studio Code to use GitHub Copilot.
+If you are using a trial or a paid plan, make sure your Copilot subscription is active. You’ll be redirected back to VS Code once authentication is complete.
+Confirmation: After logging in, you’ll see a notification in VS Code indicating that GitHub Copilot is successfully authenticated.
+
+# Usage
+### Usage Section in GitHub Copilot
 
 - **Getting Started:** Instructions for installation and setup in your IDE.
 - **Basic Commands:** Key commands for accepting (Tab) and navigating (arrow keys) suggestions.
@@ -80,3 +168,88 @@ For example:
 ![Screenshot (21)](https://github.com/user-attachments/assets/33c8430a-1b8f-4b11-be77-2635910cd566)
 
 Screenshot for the github copilot.
+
+# Troubleshooting
+### Possible Causes and Solutions:
+#### Copilot Suggestion Delay
+
+Cause: GitHub Copilot might have a delay in providing suggestions due to the AI model fetching data from GitHub's servers.
+Solution:
+If you notice a long delay before suggestions appear, check your internet connection.
+You can adjust the suggestion delay by modifying the github.copilot.suggestionDelay setting in VS Code (increase the delay if suggestions are coming too quickly).
+Too Many Extensions or Heavy Load
+
+Cause: Running many extensions, especially in large codebases, can slow down VS Code.
+Solution:
+Disable unnecessary extensions to see if Copilot’s performance improves.
+Open the Command Palette (Ctrl+Shift+P or Cmd+Shift+P), type Disable All Extensions, and check if Copilot’s speed improves. If it does, re-enable extensions one by one to pinpoint the conflicting one.
+High CPU Usage
+
+Cause: High CPU usage by VS Code can cause performance issues with Copilot.
+Solution:
+Check the Activity Monitor (macOS) or Task Manager (Windows) to see if VS Code is using an unusually high amount of resources.
+Close any unnecessary applications to free up CPU and memory for VS Code.
+3. Copilot Showing Irrelevant or Wrong Suggestions
+Possible Causes and Solutions:
+Outdated Copilot Model
+
+Cause: Sometimes the suggestions might be outdated or irrelevant if you're working on a newer language feature that Copilot hasn’t been trained on yet.
+Solution:
+Ensure your VS Code and Copilot extension are both up to date. Go to Help > Check for Updates to make sure you're running the latest version of VS Code and the Copilot extension.
+Check GitHub’s [Copilot release notes](https://docs.github.com/en/copilot) for any model updates or improvements.
+Not Enough Context
+
+Cause: Copilot works best with sufficient context in your code (e.g., in the middle of a function or a comment describing the task).
+Solution:
+Provide more context for Copilot to work with, such as descriptive comments or function signatures.
+For example, write a comment explaining the problem, and Copilot will use that information to generate more relevant suggestions.
+GitHub Copilot Settings Misconfigured
+
+Cause: Copilot's behavior may be modified by specific settings that make suggestions less relevant.
+Solution:
+Review your settings, especially github.copilot.suggestionMode and github.copilot.languageFilter.
+Ensure that suggestions in comments are enabled, and that language-specific settings match the language you're coding in.
+4. GitHub Copilot Is Unresponsive or Crashes VS Code
+Possible Causes and Solutions:
+Extension Conflicts
+
+Cause: Other VS Code extensions may interfere with GitHub Copilot.
+Solution:
+Try disabling other extensions to identify the conflict.
+Open the Extensions pane and disable extensions that are not essential for your current task, especially those related to linting, debugging, or code completion.
+Corrupted Cache
+
+Cause: VS Code’s cache or GitHub Copilot’s local data may have become corrupted.
+Solution:
+Clear Cache: Close VS Code, navigate to the VS Code user data folder, and clear the cache or local storage files.
+Reopen VS Code and re-enable GitHub Copilot.
+Reinstall GitHub Copilot
+
+Cause: A corrupted installation can cause Copilot to malfunction.
+Solution:
+Go to Extensions, search for GitHub Copilot, click Uninstall, and then reinstall the extension.
+After reinstalling, restart VS Code and sign in again to GitHub.
+5. GitHub Copilot Doesn't Work in Some Projects
+Possible Causes and Solutions:
+Workspace-Specific Settings
+
+Cause: GitHub Copilot may be disabled in a particular workspace due to settings in the .vscode/settings.json file.
+Solution:
+Open the .vscode/settings.json file for your workspace and check for the github.copilot.enable setting. Ensure it’s set to true:
+json
+Copy code
+{
+  "github.copilot.enable": true
+}
+Language-Specific Configuration
+
+Cause: GitHub Copilot may be disabled for certain languages in the workspace settings.
+Solution:
+Check the github.copilot.languageFilter setting in your workspace’s settings.json. Ensure that the language you're working with is included in the allowed languages.
+6. Other Common Issues
+GitHub Copilot Not Providing Suggestions for Existing Code
+
+Solution: Copilot typically provides suggestions based on the code you're currently writing. However, it might not provide suggestions for code that is already present. Try modifying the existing code or start typing new code to see suggestions.
+GitHub Copilot Can't Work Without Active Internet
+
+Solution: GitHub Copilot requires an internet connection for accessing the AI model. Ensure you're connected to the internet. If you're behind a corporate firewall, check your proxy settings.
