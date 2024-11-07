@@ -1,80 +1,139 @@
+# Milvus Documentation
 
-## Table of Contents
-1. [Milvus Overview](#milvusoverview)
-2. [Installation](#installation)
-3. [Implementation](#implementation)
-4. [Configuration](#configuration)
-5. [Troubleshooting](#troubleshooting)
-6. [Usage](#usage)
-## 1.Milvus Overview
+_Last edited by csusb_fall2024_cse6550_team4_
 
-- Milvus is an open-source vector database specifically built to handle scalable similarity searches and analytics. This document offers a detailed guide on integrating Milvus with a chatbot application powered by Streamlit. The chatbot utilizes state-of-the-art natural language processing (NLP) models from Hugging Face to generate meaningful, contextually aware responses to user queries. By integrating Milvus, the system efficiently stores, retrieves, and manages high-dimensional vector embeddings, significantly improving the chatbot's ability to comprehend and respond accurately. The guide delves into the system architecture, key implementation steps, deployment techniques, and best practices, ensuring the development of a robust, efficient, and scalable chatbot solution. Additionally, it highlights performance optimizations and strategies for maintaining the application's responsiveness as data grows.
+---
 
-## 2.Installation
+## Table of Contents  
+1. [Installation](#installation)  
+2. [Configuration](#configuration)  
+   - [Setting Up Milvus Environment](#setting-up-milvus-environment)  
+3. [Implementation](#implementation)  
+   - [Creating and Managing Collections](#creating-and-managing-collections)  
+4. [Usage](#usage)  
+   - [Inserting and Querying Data](#inserting-and-querying-data)  
+5. [Troubleshooting](#troubleshooting)  
 
-- The Milvus standalone distribution, consisting of three key services—etcd, MinIO, and standalone—was obtained from Docker images available on the official Milvus website (https://milvus.io/). These images were used to deploy Milvus, with a Docker Compose file (docker-compose.yaml) created to ensure that each service is introduced as part of the application. This approach allows all services to run efficiently through a single Docker configuration, streamlining the deployment process.
-![ss9](https://github.com/user-attachments/assets/c7f4d0d5-4fec-474c-a0e6-b540f023867d)
+---
 
-
-
-
-
-### To build and launch the Docker file, the following command should be used
-
-```bash 
-  docker-compose up --build -d
-```
-
-- A screenshot of the build process as displayed in the command-line interface (CLI)
-
-![Screenshot (6)](https://github.com/user-attachments/assets/677a91cf-5e16-45b3-a461-e22cdd5ad9c8)
-
-## 3.Implementation
-
-- Installation of pymilvus Client to access the Milvus Server
-
-![Screenshot (7)](https://github.com/user-attachments/assets/94bbe6a9-b23a-42cd-98d5-935a776680a6)
-
-- Milvus Connection and Collection Setup
-
-![ss5](https://github.com/user-attachments/assets/cfd75059-d41f-48ea-862b-6fc26aca7096)
-
-
-## 4.Configuration
-
-- **docker-compose.yml**: Manages and defines the setup for multiple containers.
-- **.env.local and .env.prod**: Store environment-specific variables such as MILVUS_HOST, MILVUS_PORT, and HUGGINGFACE_TOKEN.
-- **config.toml**: Configures Streamlit settings, enabling auto-reload and specifying server parameters.
-
-## 5.Troubleshooting
-
-### Security Consideration
-- **HTTPS Configuration**: Ensure the SSL certificate is properly installed, paths are correct, and HTTPS port 443 is open
-
-### Performance Optimization
-- **Indexing**: Select the most suitable indexing method (e.g., IVF_FLAT, HNSW) based on your data and query requirements to enhance query performance and reduce search times.
-
-![Screenshot (9)](https://github.com/user-attachments/assets/c0aa7e5f-4f6d-4c1e-a914-1b185f665f5b)
-
-
-
-
-
-
-## 6.Usage
+## 1. Installation  
+To use Milvus, install the required libraries, including `pymilvus`, which allows Python applications to communicate with a Milvus server. Run the following command to install it:
 
 ```bash
-def insert_data(collection, texts, model):
-    # Encode texts to get embeddings
-    embeddings = model.encode(texts).tolist()
+pip install pymilvus
+```
 
-    # Prepare data for insertion
-    data = [
-        texts,
-        embeddings
-    ]
+## 2. Configuration  
+Milvus requires setting up a server to handle vector storage and search. The recommended setup involves using Docker to ensure compatibility and ease of deployment.
 
-    # Insert data into Milvus
-    collection.insert(data)
-    print(f"Inserted {len(texts)} records into '{collection.name}'.")
+### Setting Up Milvus Environment  
+The preferred method for setting up Milvus is through Docker. Use the commands below to pull the Milvus Docker image and run it as a container:
+
+```bash
+# Pull the Milvus Docker image
+docker pull milvusdb/milvus
+```
+
+```bash
+# Start the Milvus container
+docker run -d --name milvus-server -p 19530:19530 milvusdb/milvus
+```
+
+This will download the Milvus image and start it on port 19530, enabling connections to the Milvus server.
+
+## 3. Implementation  
+After setting up Milvus, you can create and manage collections, which are used to store vector data for fast and efficient retrieval.
+
+### Creating and Managing Collections  
+To get started with Milvus, connect to the server, define a schema, and create a collection. Below is an example of how to establish a connection, define fields, and create a collection:
+
+```python
+from pymilvus import connections, Collection, FieldSchema, CollectionSchema, DataType
+
+# Connect to the Milvus server
+connections.connect("default", host="localhost", port="19530")
+
+# Define schema for the collection
+field1 = FieldSchema(name="id", dtype=DataType.INT64, is_primary=True)
+field2 = FieldSchema(name="embedding", dtype=DataType.FLOAT_VECTOR, dim=128)
+schema = CollectionSchema(fields=[field1, field2], description="Example collection for vector search")
+
+# Create the collection
+collection = Collection(name="example_collection", schema=schema)
+print("Collection created successfully.")
+```
+
+This code establishes a connection to Milvus, defines a schema with an ID and a vector field, and creates a new collection named "example_collection".
+
+## 4. Usage  
+
+### Inserting and Querying Data  
+Milvus allows you to insert vector data into a collection and perform efficient similarity searches. Below is an example of how to insert data and run a query.
+
+```python
+import numpy as np
+
+# Generate random data for insertion
+data = [
+    [i for i in range(1000)],  # IDs
+    np.random.random([1000, 128]).tolist()  # Vectors
+]
+
+# Insert data into the collection
+collection.insert(data)
+print("Data inserted successfully.")
+
+# Load the collection into memory for querying
+collection.load()
+
+# Define a query vector and search parameters
+query_vector = [np.random.random(128).tolist()]
+search_params = {"metric_type": "L2", "params": {"nprobe": 10}}
+
+# Perform the search
+results = collection.search(query_vector, "embedding", param=search_params, limit=5, output_fields=["id"])
+for result in results[0]:
+    print(f"ID: {result.id}, Distance: {result.distance}")
+```
+
+This code demonstrates generating random vectors, inserting them into a Milvus collection, and performing a similarity search to retrieve the most similar vectors.
+
+## 5. Troubleshooting  
+
+### Connection Issues  
+If you encounter connection errors, confirm that the Milvus server is running and accessible at the specified host and port. You can verify this with the following command:
+
+```bash
+docker ps
+```
+
+This command checks if the Milvus container is active. Ensure that the container’s status and port mappings are correct.
+
+### Import Errors
+If you experience import errors with pymilvus, make sure it is correctly installed:
+
+```bash
+pip install pymilvus
+```
+
+This command reinstalls the necessary library to resolve import issues.
+
+### Debugging Tips  
+
+- **Check Collection Information**: Use print statements to review the collection schema and configuration, ensuring the setup is accurate.
+
+```python
+print("Collection info:", collection.schema)
+```
+
+- **Verify Insertions**: After adding data to the collection, confirm the entity count to ensure that all data was inserted correctly.
+
+```python
+print("Total entities:", collection.num_entities)
+```
+
+- **Reinstall Libraries**: If issues persist, reinstalling `pymilvus` and updating dependencies can help resolve compatibility problems and ensure stable operation.
+
+```python
+pip install --upgrade pymilvus
 ```
