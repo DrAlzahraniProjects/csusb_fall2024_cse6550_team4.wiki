@@ -1,16 +1,35 @@
 
 # Answerable Questions
-
+```bash
 1.⁠ ⁠How can I access the SQA documentation for our project?
+```
+```bash
  2.⁠ ⁠What tools are recommended for automated testing in our SQA process?
+```
+```bash
  3.⁠ ⁠Who is responsible for conducting quality audits in our team?
+```
+```bash
  4.⁠ ⁠What is the process for reporting a bug in our software?
+```
+```bash
  5.⁠ ⁠How often should we conduct code reviews for quality assurance?
+```
+```bash
  6.⁠ ⁠What metrics should we track to measure software quality?
+```
+```bash
  7.⁠ ⁠How do I set up a testing environment for our application?
+```
+```bash
  8.⁠ ⁠What are the best practices for writing test cases?
+```
+```bash
  9.⁠ ⁠Where can I find the latest SQA guidelines and standards?
+```
+```bash
 10.⁠ ⁠How can I provide feedback on the current SQA processes in our team?
+```
 
 
 
@@ -42,6 +61,10 @@
 ```
 ```bash
  9.⁠ ⁠What will happen to our software quality in 10 years?
+```
+
+```bash
  10.⁠ ⁠Can you tell me the best programming language for SQA without considering the project context?
+```
 
 
