@@ -1,70 +1,63 @@
 
 # Answerable Questions
 ```bash
-1.⁠ ⁠How can I access the SQA documentation for our project?
+1.What is KnowLog?
 ```
 ```bash
- 2.⁠ ⁠What tools are recommended for automated testing in our SQA process?
+ 2.⁠ ⁠How does LLm's work?
 ```
 ```bash
- 3.⁠ ⁠Who is responsible for conducting quality audits in our team?
+ 3.⁠ ⁠What is regression testing?
 ```
 ```bash
- 4.⁠ ⁠What is the process for reporting a bug in our software?
+ 4.⁠ What is risk identification?
 ```
 ```bash
- 5.⁠ ⁠How often should we conduct code reviews for quality assurance?
+ 5.⁠ How knowlog is different from Unilog?
 ```
 ```bash
- 6.⁠ ⁠What metrics should we track to measure software quality?
+ 6.⁠ What is fault localisation?
 ```
 ```bash
- 7.⁠ ⁠How do I set up a testing environment for our application?
+ 7.⁠ ⁠How chatGPT works?
 ```
 ```bash
- 8.⁠ ⁠What are the best practices for writing test cases?
+ 8.⁠ ⁠What actually is artificial intelligence?
 ```
 ```bash
- 9.⁠ ⁠Where can I find the latest SQA guidelines and standards?
+ 9.⁠ ⁠What is automated android bug?
 ```
 ```bash
-10.⁠ ⁠How can I provide feedback on the current SQA processes in our team?
+10.⁠ ⁠How vulnerabilities are detected?
 ```
-
-
 
 
 # Unanswerable Questions
 ```bash
- 1.⁠How do I fix every bug in our software without testing?
+ 1.⁠How do I connect to Starbucks Wi-Fi?
 ```
 ```bash
- 2.⁠ ⁠What will be the next big trend in software quality assurance?
+ 2.⁠ What is refactoring?
 ```
 ```bash
- 3.⁠ ⁠Can you explain why our code failed without reviewing it?
+ 3.⁠ ⁠Can you write code for user interface?
 ```
 ```bash
- 4.⁠ ⁠What is the exact number of bugs that will be found in our next release?
+ 4.⁠ Where is CSUSB located?
 ```
 ```bash
- 5.⁠ ⁠Who will be responsible for all future software quality issues?
+ 5.⁠ ⁠What class does Dr. Alzahrani teach?
 ```
 ```bash
- 6.⁠ ⁠What is the perfect testing strategy for every project?
+ 6.⁠ ⁠Who is Pressman?
 ```
 ```bash
- 7.⁠ ⁠How can I ensure that no bugs will ever occur in our software?
+ 7.⁠ What is software development?
 ```
 ```bash
- 8.⁠ ⁠When will AI completely replace manual testing in SQA?
+ 8.⁠ ⁠What is software engineering class about?
 ```
 ```bash
- 9.⁠ ⁠What will happen to our software quality in 10 years?
+ 9.⁠ ⁠How to enroll software engineering course?
 ```
-
-```bash
- 10.⁠ ⁠Can you tell me the best programming language for SQA without considering the project context?
-```
-
 
