@@ -6,12 +6,9 @@ _Last edited by csusb_fall2024_cse6550_team4_
 
 ## Table of Contents  
 1. [Installation](#installation)  
-2. [Configuration](#configuration)  
-   - [Setting Up Milvus Environment](#setting-up-milvus-environment)  
+2. [Configuration](#configuration)
 3. [Implementation](#implementation)  
-   - [Creating and Managing Collections](#creating-and-managing-collections)  
 4. [Usage](#usage)  
-   - [Inserting and Querying Data](#inserting-and-querying-data)  
 5. [Troubleshooting](#troubleshooting)  
 
 ---
