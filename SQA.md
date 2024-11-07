@@ -28,10 +28,19 @@
 ```bash
  4.⁠ ⁠What is the exact number of bugs that will be found in our next release?
 ```
+```bash
  5.⁠ ⁠Who will be responsible for all future software quality issues?
+```
+```bash
  6.⁠ ⁠What is the perfect testing strategy for every project?
+```
+```bash
  7.⁠ ⁠How can I ensure that no bugs will ever occur in our software?
+```
+```bash
  8.⁠ ⁠When will AI completely replace manual testing in SQA?
+```
+```bash
  9.⁠ ⁠What will happen to our software quality in 10 years?
  10.⁠ ⁠Can you tell me the best programming language for SQA without considering the project context?
 
