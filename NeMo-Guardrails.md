@@ -45,6 +45,8 @@ Copy requirements into the docker by following command
 
 ![image](https://github.com/user-attachments/assets/3342887b-e43c-4e38-ad9a-db14b7aaa96b)
 
+**Image 4: Copying requirements file**
+
 5. Install NeMo Guardrail to docker by using following command
 
 - NeMo and its guardrails module are installed via ```pip```
@@ -52,6 +54,7 @@ Copy requirements into the docker by following command
 
 ![image](https://github.com/user-attachments/assets/57172cf1-5e07-4467-9a65-d5d84f4bc8e4)
 
+**Image 5: Install NeMo Guardrails**
 
 # Configuration
 
@@ -59,11 +62,15 @@ Copy requirements into the docker by following command
 
 ![image](https://github.com/user-attachments/assets/b306d12e-b6cc-4973-99c1-a362869c62d0)
 
+**Image 6: Environment path setup**
+
 - 2. Set Up the Guardrails in environment file (environment.yaml)
 
 ```environment.yml``` file should be updated to define the dependencies and configuration for the NeMo Guardrails chatbot
 
 ![image](https://github.com/user-attachments/assets/9610c3f0-c292-4753-9e3a-1b51c3563d1a)
+
+**Image 7: Add Nemo toolkit to environment YAML dependencies**
 
 - Setting up NeMo environment
 ```bash
@@ -84,12 +91,16 @@ conda env list | grep team4_env
 
 ![image](https://github.com/user-attachments/assets/c6af86f7-e966-478a-bd61-6328e36bb5d9)
 
+**Image 8: Clone and install Guardrails**
+
 - This line ensures that NeMo Guardrails is implemented in the specified Conda environment ```(team4_env)```
 
 ![image](https://github.com/user-attachments/assets/f931c8b9-9e89-4f5a-bd93-29414acc521d)
 
+**Image 9: Start NGINX, Streamlit, Jupyter, and NeMo Guardrails app**
+
 - These steps collectively set up NeMo Guardrails within a conda environment in the docker container
-- ### Running NeMo Guardrails: 
+### Running NeMo Guardrails
   To run NeMo Guardrails for controlling chatbot behavior, execute the following command inside the container
 
 ```bash
@@ -170,12 +181,16 @@ guard = guardrails.RailManager.from_environment_file('/app/environment.yaml')
 
 ![image](https://github.com/user-attachments/assets/bdd8124e-ebb6-41eb-a5ef-49539a7cc65a)
 
+**Image 10: Copy NeMo Guardrails files**
+
 4. NeMo Guardrails fails to start
 
 - The NeMo Guardrails service fails to start when running the docker container
 - Make sure you are correctly activating the environment and running the right startup commands in the Dockerfile
 
 ![image](https://github.com/user-attachments/assets/63d27671-2ebf-490b-82b3-b80f263e5da1)
+
+**Image 10: Start services and applications**
 
 - Common Errors and Checks: Provide specific commands to help diagnose common issue
 
@@ -190,9 +205,3 @@ ls /app/environment.yaml
 # Check for installed packages
 pip list | grep nemo
 ```
-
-
-
-
-
-
