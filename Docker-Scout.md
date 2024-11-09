@@ -4,7 +4,6 @@
 4. [Usage](#Usage)
 5. [Troubleshooting](#Troubleshooting)
 # Installation 
-I’ve gone through the process on Windows, macOS, and Linux, and I’m here to share how you can do it too. Let’s get started!
 
 # How to Install
 ## Windows
