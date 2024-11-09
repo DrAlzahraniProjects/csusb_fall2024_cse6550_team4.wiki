@@ -20,6 +20,8 @@ This wiki provides a guide for setting up and running Nemo Guardrails to docker 
 
 ![image](https://github.com/user-attachments/assets/7d18504a-169f-4565-b3a1-fda22995bf07)
 
+**Image 1: Added `nemo-toolkit[asr,nlp]` to requirements**
+
 ```bash
 # Update requirements
 RUN pip install -r requirements.txt
@@ -29,17 +31,21 @@ RUN pip install -r requirements.txt
 
 ![image](https://github.com/user-attachments/assets/1f168c55-b505-4307-9b65-d10e3f55d824)
 
+**Image 2: Dockerfile Setup with Python Base**
+
 3. Install NeMo Guardrail dependencies
 
 ![image](https://github.com/user-attachments/assets/4da5cbdb-4bbc-4573-af62-c9d89360f07f)
 
-3. . Modify the Dockerfile: To install NeMo Guardrails, you need to ensure that it's included in the environment setup.
+**Image 3: Install NeMo and Dependencies in Dockerfile**
+
+4. Modify the Dockerfile: To install NeMo Guardrails, you need to ensure that it's included in the environment setup.
 
 Copy requirements into the docker by following command
 
 ![image](https://github.com/user-attachments/assets/3342887b-e43c-4e38-ad9a-db14b7aaa96b)
 
-4. Install NeMo Guardrail to docker by using following command
+5. Install NeMo Guardrail to docker by using following command
 
 - NeMo and its guardrails module are installed via ```pip```
 - The repository is cloned and installed in editable mode
