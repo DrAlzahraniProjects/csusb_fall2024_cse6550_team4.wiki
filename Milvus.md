@@ -20,6 +20,8 @@ To use Milvus, install the required libraries, including `pymilvus`, which allow
 pip install pymilvus
 ```
 
+![1](https://drive.google.com/uc?export=download&id=1GtqayOmYee0gck2im_FwG7s1xeBUbH-i)
+
 ## 2. Configuration  
 Milvus requires setting up a server to handle vector storage and search. The recommended setup involves using Docker to ensure compatibility and ease of deployment.
 
