@@ -19,7 +19,7 @@ To use Mistral, first install the necessary dependencies. Mistral generally requ
 ```bash
 pip install transformers torch
 ```
-![1](https://drive.google.com/file/d/1nme_bY_gxo0CAvlsbAAtpIa9L7dw7jBw/view?usp=drive_link)
+![1](https://drive.google.com/uc?export=download&id=1nme_bY_gxo0CAvlsbAAtpIa9L7dw7jBw)
 
 ## 2. Configuration  
 To use Mistral effectively, specific configurations are needed, including environment setup and model directory management.
@@ -40,7 +40,7 @@ if not os.path.exists(mistral_dir):
 print("Mistral environment setup complete.")
 ```
 
-![2](https://drive.google.com/file/d/1R3TU5mizXOTTywcDiWUIe80gJ4WPTiyE/view?usp=drive_link)
+![2](https://drive.google.com/uc?export=download&id=1R3TU5mizXOTTywcDiWUIe80gJ4WPTiyE)
 
 This setup ensures efficient storage and management of model files in a designated directory, facilitating quick access and organized model handling.
 
