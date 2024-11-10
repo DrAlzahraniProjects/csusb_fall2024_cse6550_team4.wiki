@@ -19,6 +19,7 @@ To use Mistral, first install the necessary dependencies. Mistral generally requ
 ```bash
 pip install transformers torch
 ```
+![1](https://drive.google.com/file/d/1nme_bY_gxo0CAvlsbAAtpIa9L7dw7jBw/view?usp=sharing)
 
 ## 2. Configuration  
 To use Mistral effectively, specific configurations are needed, including environment setup and model directory management.
