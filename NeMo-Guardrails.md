@@ -190,7 +190,7 @@ guard = guardrails.RailManager.from_environment_file('/app/environment.yaml')
 
 ![image](https://github.com/user-attachments/assets/63d27671-2ebf-490b-82b3-b80f263e5da1)
 
-**Image 10: Start services and applications**
+**Image 11: Start services and applications**
 
 - Common Errors and Checks: Provide specific commands to help diagnose common issue
 
