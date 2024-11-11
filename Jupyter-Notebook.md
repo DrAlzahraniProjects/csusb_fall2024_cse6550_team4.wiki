@@ -9,7 +9,7 @@
 - Usage
 - Troubleshooting
 - Best practices
-- Additional resources
+
 
 ### Installation
 #### Prerequisites
