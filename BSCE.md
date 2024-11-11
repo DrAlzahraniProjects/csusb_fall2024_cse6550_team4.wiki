@@ -111,6 +111,7 @@ You can also click on the HTTP History tab to view the list of request history.
 
 ## Usage
 
+
 - Burp Suite provides various features for web application testing. Here are some essential functionalities:
 
  #### Intercepting Requests:
