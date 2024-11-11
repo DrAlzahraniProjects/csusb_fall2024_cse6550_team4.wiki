@@ -1,20 +1,40 @@
-The **OWASP Zed Attack Proxy (ZAP) Documentation** provides a comprehensive guide to using ZAP, an open-source web application security testing tool. It covers:
 
-- **Installation**: Step-by-step instructions to set up ZAP.
-- **Configuration**: How to configure ZAP for optimal use.
-- **Usage**: Detailed usage instructions for various features.
-- **Troubleshooting**: Tips and solutions for common issues.
 
-1. [Installation](Installation)
-2. [Configuration](Configuration)
-3. [Implementation](Implementation)
-4. [Usage](Usage)
-5. [Troubleshooting](troubleshooting)
+
+
+# Table of Contents
+1. [Introduction](Introduction)
+2. [Installation](Installation)
+3. [Configuration](Configuration)
+4. [Implementation](Implementation)
+5. [Usage](Usage)
+6. [Troubleshooting](troubleshooting)
+7. [Conclusion](Conclusion)
+
+Table of Contents
+Introduction
+Installation
+Windows Installation
+Linux Installation
+MacOS Installation
+Configuration
+Usage
+Passive Scanning
+Active Scanning
+Implementation
+Exploring Web Applications
+Analyzing Results
+Troubleshooting
+Conclusion
 
 # Introducing ZAP
 Zed Attack Proxy (ZAP), is a security tool for finding web vulnerabilities. The OWASP Zed Attack Proxy (ZAP) is a powerful web application security tool. It's open-source and designed to help developers identify vulnerabilities in their web applications. ZAP offers an intuitive interface and a variety of scanning tools, making it suitable for manual and automated testing. This helps enhance security throughout the development lifecycle.
+The **Key Features** of OWASP Zed Attack Proxy (ZAP) include:
 
-
+- **Automated Vulnerability Scanning**: Automatically detects common vulnerabilities.
+- **Easy-to-Use Interface**: Offers a user-friendly graphical interface and powerful command-line options.
+- **Extensive Plugin Support**: Allows you to extend ZAP's functionality with a wide range of add-ons.
+- **API Access**: Enables automation of security tests through ZAP's REST API.
 
 # Installation
 This guide aims to facilitate the installation of OWASP Zed Attack Proxy (ZAP), a tool for testing the security of your web applications during development and before deployment.
