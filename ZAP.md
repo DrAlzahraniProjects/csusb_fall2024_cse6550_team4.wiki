@@ -2,7 +2,7 @@
 2. [Configuration](Configuration)
 3. [Implementation](Implementation)
 4. [Usage](Usage)
-5. [Troubleshooting](troubleshooting
+5. [Troubleshooting](troubleshooting)
 
 
 # Introducing ZAP
