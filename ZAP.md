@@ -1,3 +1,10 @@
+The **OWASP Zed Attack Proxy (ZAP) Documentation** provides a comprehensive guide to using ZAP, an open-source web application security testing tool. It covers:
+
+- **Installation**: Step-by-step instructions to set up ZAP.
+- **Configuration**: How to configure ZAP for optimal use.
+- **Usage**: Detailed usage instructions for various features.
+- **Troubleshooting**: Tips and solutions for common issues.
+
 1. [Installation](Installation)
 2. [Configuration](Configuration)
 3. [Implementation](Implementation)
