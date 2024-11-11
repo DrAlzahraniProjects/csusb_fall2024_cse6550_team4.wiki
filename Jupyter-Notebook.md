@@ -9,6 +9,7 @@
 - Usage
 - Troubleshooting
 - Best practices
+- Additional Resources
 
 
 ### Installation
