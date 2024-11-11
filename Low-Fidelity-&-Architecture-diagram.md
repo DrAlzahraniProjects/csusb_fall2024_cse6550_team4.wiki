@@ -8,7 +8,7 @@ Low Fidelity
 The research paper chatbot is designed to provide quick and accurate responses to queries related to research papers, leveraging a retrieval-augmented generation (RAG) model. The architecture consists of three main components: Frontend, Backend, and Database. Each component is tailored to fulfill specific roles, ensuring efficient data flow and user interaction.
 
 ## What is an Architecture Diagram?
-An architecture diagram is a visual representation of a system's structure and organization. It illustrates the components, their relationships, and how they interact within the system.
+An architecture diagram is a visual representation of a system's structure and organization. It illustrates the components, their relationships, and how they interact within the system
 
 Purpose of an Architecture Diagram
 
