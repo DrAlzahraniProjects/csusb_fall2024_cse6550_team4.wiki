@@ -4,6 +4,17 @@
 4. [Usage](Usage)
 5. [Troubleshooting](troubleshooting)
 
+The OWASP Zed Attack Proxy (ZAP) is indeed a powerful tool for web application security. It's open-source and designed to help developers identify vulnerabilities in their web applications. ZAP offers an intuitive interface and a variety of scanning tools, making it suitable for both manual and automated testing. This helps enhance security throughout the development lifecycle.
+
+For more detailed information, you can check out the [official ZAP documentation](https://www.zaproxy.org/docs/)¹. It includes guides for getting started, in-depth usage, automation, and more.
+
+Is there something specific you would like to know about ZAP or how to use it?
+
+Source: Conversation with Copilot, [1](https://www.zaproxy.org/docs/)1/11/2024
+(1) Documentation - ZAP. https://www.zaproxy.org/docs/.
+(2) Zed Attack Proxy (ZAP). https://www.zaproxy.org/.
+(3) ZAP – The ZAP Desktop User Guide. https://www.zaproxy.org/docs/desktop/.
+(4) ZAP – ZAPping the OWASP Top 10 (2021). https://www.zaproxy.org/docs/guides/zapping-the-top-10-2021/.
 
 # Introducing ZAP
 Zed Attack Proxy (ZAP), a security tool for finding web vulnerabilities
