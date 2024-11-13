@@ -119,7 +119,7 @@ The only one listed is “base.” If we go to the associated directory path in 
 
 - To view the packages installed in your current environment, you can use the command:
 ```bash
-RUN mamba list
+mamba list
 ```
 This command will display a list of all installed packages along with their versions and build information.
 
@@ -134,7 +134,7 @@ This command will display a list of all installed packages along with their vers
       3.10:
 
 ```bash  
-RUN mamba create --name "pytorch-env" python=3.10
+mamba create --name "pytorch-env" python=3.10
 ```
 ![image](https://christianjmills.com/posts/mamba-getting-started-tutorial-windows/images/mamba-create-env-command.png)
 
@@ -146,7 +146,7 @@ RUN mamba create --name "pytorch-env" python=3.10
 - To activate the newly created environment, run:
 
  ```bash  
-RUN mamba activate myenv
+mamba activate myenv
 ``` 
 - When an environment is activated, all Mamba commands will apply to that environment.
 
@@ -155,7 +155,7 @@ RUN mamba activate myenv
 - To view all the environments you have created, use:
 
 ```bash  
-RUN mamba env list
+mamba env list
 ```  
 
 This command will list all existing environments along with their paths.
@@ -165,7 +165,7 @@ This command will list all existing environments along with their paths.
 - If you need to delete an environment, you can do so with:
   
  ``` bash 
-RUN mamba env remove -n myenv
+mamba env remove -n myenv
 ```
 
 - This command will completely remove the specified environment and all its packages.
