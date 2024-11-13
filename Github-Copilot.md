@@ -1,4 +1,7 @@
 This wiki provides a guide to setting up and the usage of the github copilot
+
+![github copilot](https://github.com/user-attachments/assets/230774c6-d34b-48f4-8c67-151e94877296)
+
 # Table of contents
 1. [Installation](#Installation)
 2. [Configuration](#Configuration)
@@ -44,89 +47,95 @@ Installing gitHub copilot
 * Search for “GitHub Copilot”.
 * Click “Install” to add it to your IDE.
 
-![Screenshot 2024-11-01 184451](https://github.com/user-attachments/assets/769dcfc3-bb51-4f38-9bc0-259be5165a4c)
+**Steps to Activate**
+* Install the GitHub Copilot extension in Visual Studio Code.
 
-                                   Image:Install Github Copilot
+![Screenshot (25)](https://github.com/user-attachments/assets/36d28850-435d-47ef-9e3b-8e4134758498)
+
+* Enable Copilot Chat from the extension’s settings.
+
+![Screenshot (26)](https://github.com/user-attachments/assets/939df187-8e38-4685-b39b-20990939f315)
+
+* Ask coding questions, get suggestions, or debug code using the chat window.
+
+![Screenshot (27)](https://github.com/user-attachments/assets/92faae2b-a618-4e7d-9758-04116e3f7457)
+
 
 # Configuration
+
 ### Configuring GitHub Copilot in Visual Studio Code
-Open Settings in VS Code
 
-You can access the settings by clicking on File > Preferences > Settings (or use the shortcut Ctrl+, on Windows/Linux or Cmd+, on Mac).
-Search for GitHub Copilot Settings
+You can access GitHub Copilot’s settings by navigating to File > Preferences > Settings (or use the shortcut Ctrl+, on Windows/Linux or Cmd+, on Mac). In the Settings panel, type "GitHub Copilot" in the search bar to filter for settings specific to the extension.
 
-In the search bar at the top of the Settings panel, type GitHub Copilot to filter the settings related to the extension.
-Available GitHub Copilot Configuration Options:
+Key Configuration Options:
+Enable or Disable Copilot
 
-Here are some key settings you can modify for GitHub Copilot to tailor it to your workflow:
-
-github.copilot.enable: Enables or disables GitHub Copilot suggestions entirely.
-
+Setting: github.copilot.enable
 Default: true
-Configuration: Set to false if you want to temporarily turn off Copilot suggestions.
-github.copilot.showInEditor: Controls whether GitHub Copilot’s suggestions appear inline with your code.
+Description: Toggle this setting to enable or disable Copilot suggestions entirely.
+Inline Suggestions
 
+Setting: github.copilot.showInEditor
 Default: true
-Configuration: Set to false if you want to disable inline suggestions, but keep the editor suggestions available through a separate UI.
-github.copilot.suggestionDelay: Adjusts the time delay (in milliseconds) before GitHub Copilot starts showing suggestions after you begin typing.
+Description: Controls whether Copilot’s suggestions appear inline with your code. Set to false to disable inline suggestions and keep them in a separate UI instead.
+Suggestion Delay
 
+Setting: github.copilot.suggestionDelay
 Default: 50 ms
-Configuration: You can increase the delay if Copilot is too eager to suggest code, or reduce the delay to get quicker responses.
-github.copilot.showMethodSignatures: Enables or disables the display of method signatures in suggestions.
+Description: Adjust the delay before Copilot starts suggesting code after you start typing. Increase the delay if suggestions appear too quickly.
+Method Signatures
 
+Setting: github.copilot.showMethodSignatures
 Default: true
-Configuration: Set to false if you prefer not to see method signatures while using Copilot suggestions.
-github.copilot.experimental.enableV2: Enables the new version (V2) of GitHub Copilot, which may offer improved suggestions based on larger code context and deeper understanding.
+Description: Toggle to display or hide method signatures in Copilot’s suggestions.
+Experimental Version
 
+Setting: github.copilot.experimental.enableV2
 Default: false
-Configuration: Set to true to experiment with the V2 version (recommended for advanced users).
-github.copilot.maxCompletions: Defines the maximum number of completions GitHub Copilot will provide for a given input.
+Description: Enable the experimental V2 version for improved suggestions. Recommended for advanced users.
+Maximum Completions
 
+Setting: github.copilot.maxCompletions
 Default: 5
-Configuration: You can adjust this value to show more or fewer completions, based on your preference.
-github.copilot.acceptSuggestionOnEnter: Controls whether pressing Enter will accept a suggestion from GitHub Copilot.
+Description: Specify the maximum number of completions Copilot will provide for each input.
 
-Default: false
-Configuration: Set to true if you want Enter to accept the current suggestion, making coding faster.
-github.copilot.inlineSuggest.enabled: This option enables or disables inline suggestions entirely, such as completing a function or a code block.
+**These are the other way of steps we can setup the configuration**
 
-Default: true
-Configuration: Set to false if you prefer to disable inline suggestions and only receive suggestions through the suggestion list.
-Advanced Configuration via settings.json
+* Enable/Disable Copilot: Toggle this to turn Copilot on or off.   
+* Inline Suggestions: Choose whether suggestions appear directly in your code editor or in a separate panel.
+* Suggestion Delay: Adjust the time delay before suggestions appear.
+* Method Signatures: Toggle the display of method signatures in suggestions.
+* Experimental Version: Enable the experimental version for potentially improved suggestions.
+* Maximum Completions: Set a limit on the number of suggestions provided for each prompt.
 
-For more advanced users, you can directly edit your settings.json file to configure GitHub Copilot. To do this:
+Refine Prompts: Provide more specific prompts to guide Copilot's suggestions.   
+Experiment with Settings: Adjust settings to find your preferred configuration.
+Leverage Copilot Chat: Use Copilot Chat for more complex queries and discussions.
 
-Open the Command Palette (Ctrl+Shift+P or Cmd+Shift+P).
-
-Type and select Preferences: Open Settings (JSON).
-
-Add or modify any of the settings listed above in the JSON format. For example:
-
-```bash
-{
-  "github.copilot.enable": true,
-  "github.copilot.showInEditor": true,
-  "github.copilot.suggestionDelay": 100,
-  "github.copilot.showMethodSignatures": false,
-  "github.copilot.experimental.enableV2": true,
-  "github.copilot.maxCompletions": 3,
-  "github.copilot.acceptSuggestionOnEnter": true
-}
-```
-After editing your settings.json, save the file, and your settings will be applied immediately.
 # Implementation
 
-After installation, GitHub Copilot needs to be authenticated with your GitHub account. Here’s how you can activate it:
+* Using Copilot for Code Completions
+Objective: Demonstrate how Copilot's code suggestions can be integrated into various stages of coding.
+Example: "You can use Copilot to autocomplete functions. Start by writing the beginning of a function, and Copilot will suggest the rest. For instance, typing def calculate_sum( will prompt Copilot to suggest parameter and body completions."
 
-Sign In to GitHub: Once the extension is installed, you should see a prompt asking you to sign in to GitHub. If you don’t see it, you can also go to the Extensions pane, find GitHub Copilot, and click the Sign in button.
+* Generating Functions from Prompts
+Objective: Show how to prompt Copilot to generate entire functions based on descriptions.
+Example: "Write a prompt like, Generate a function to fetch and display API data and Copilot will suggest a complete function definition. This approach saves time for repetitive or straightforward tasks, allowing you to focus on complex logic."
 
-Authorization:
+* Comment-Driven Development
+Objective: Explain the use of comments to guide Copilot in creating code that matches requirements.
+Example: "Add a comment explaining the function's purpose, e.g., # This function checks if a number is prime and Copilot will offer a code suggestion based on this comment. This is useful for developers who prefer to outline their functions before implementation."
 
-A browser window will pop up. Log in to your GitHub account and authorize Visual Studio Code to use GitHub Copilot.
-If you are using a trial or a paid plan, make sure your Copilot subscription is active. You’ll be redirected back to VS Code once authentication is complete.
-Confirmation: After logging in, you’ll see a notification in VS Code indicating that GitHub Copilot is successfully authenticated.
+* Improving Code Quality and Readability
+Objective: Describe how Copilot can suggest best practices for code structure and readability.
+Example: "Copilot can help format code by suggesting optimizations and refactoring. For instance, if you write inefficient or repetitive code, it may suggest a cleaner approach automatically."
+
+* Refining Suggestions with Context
+Objective: Show how providing detailed context improves suggestion accuracy.
+Example: "If you’re working with specific libraries, adding imports at the start of your file signals Copilot to suggest functions compatible with those libraries. For instance, importing pandas as pd will prompt Copilot to suggest pandas-related functions."
 
 # Usage
+
 ### Usage Section in GitHub Copilot
 
 - **Getting Started:** Instructions for installation and setup in your IDE.
@@ -167,243 +176,7 @@ For example:
 
 ![Screenshot (21)](https://github.com/user-attachments/assets/33c8430a-1b8f-4b11-be77-2635910cd566)
 
-Screenshot for the github copilot.
-
-# Troubleshooting
-### Possible Causes and Solutions:
-#### Copilot Suggestion Delay
-
-### Updated GitHub Copilot: Troubleshooting and Optimization Guide
-
----
-
-**Introduction**  
-This guide provides comprehensive instructions to install, configure, and optimize GitHub Copilot, as well as troubleshoot common issues. Follow these steps to enhance Copilot’s performance and effectiveness in various project environments.
-
----
-
-### 1. Installation
-
-To start using GitHub Copilot, make sure you have the latest version of Visual Studio Code (VS Code) and the GitHub Copilot extension.
-
-- **Step 1**: Install Visual Studio Code (VS Code) from [here](https://code.visualstudio.com/).
-- **Step 2**: Open VS Code and navigate to the Extensions view (use Ctrl+Shift+X on Windows/Linux or Cmd+Shift+X on macOS).
-- **Step 3**: Search for "GitHub Copilot" and click **Install**.
-- **Step 4**: Check for updates to ensure your extension is up-to-date by revisiting the Extensions view.
-
----
-
-### 2. Configuration
-
-Optimize GitHub Copilot's behavior and performance through configuration settings.
-
-#### Key Configuration Settings
-| Setting | Description | Example |
-|---------|-------------|---------|
-| github.copilot.suggestionDelay | Sets delay (in ms) for suggestions to appear. Increase if suggestions are too fast. | 300 |
-| github.copilot.suggestionMode | Controls if suggestions appear within comments. | "in-comments" |
-| github.copilot.languageFilter | Restricts suggestions to specific languages. | "javascript,python" |
-| github.copilot.logLevel | Sets logging level to aid in debugging. | "debug" |
-
-#### Configuring Suggestion Delay
-- Adjust if suggestions come in too fast or slow:  
-  
-json
-  {
-    "github.copilot.suggestionDelay": 300
-  }
-
-
-#### Enable/Disable Suggestions in Comments
-- If you want suggestions in comments, configure:
-  
-json
-  {
-    "github.copilot.suggestionMode": "in-comments"
-  }
-
-
-#### Language-Specific Configuration
-- For a targeted experience, set language preferences:
-  
-json
-  {
-    "github.copilot.languageFilter": "javascript,python"
-  }
-
-
-#### Advanced Configuration for Large Projects
-- For large codebases, prioritize languages or tools:
-  
-json
-  {
-    "github.copilot.enable": true,
-    "github.copilot.languageFilter": "javascript,typescript,python"
-  }
-
-
----
-
-### 3. Implementation
-
-GitHub Copilot uses context to suggest completions, making it helpful to set up your code effectively for more accurate suggestions.
-
-#### Providing Context
-- Add comments or function signatures to improve relevance.  
-  **Example**:
-  
-python
-  # Create a function that sorts a list of numbers
-  def sort_numbers(numbers):
-
-  Copilot can suggest a sorting logic based on the description.
-
-#### Working in Large Codebases
-- To ensure Copilot has relevant context, include comments and function docstrings.
-  **Example**:
-  
-python
-  # Fetch and process data for ML model
-  def fetch_and_process_data():
-
-  Copilot might suggest steps for fetching, transforming, and preparing data for ML.
-
----
-
-### 4. Usage
-
-Here are practical examples of GitHub Copilot in action across different projects.
-
-#### Example 1: Code Suggestion
-Start typing a function signature or a descriptive comment.
-**JavaScript Example**:
-javascript
-// Create a function to filter users over the age of 30
-function filterUsers(users) {
-
-
-#### Example 2: Language-Specific Usage
-In Python, for instance, while building an ML model:
-python
-# Load a dataset for training
-import pandas as pd
-df = pd.read_csv('data.csv')
-
-Copilot will suggest steps such as data cleaning or training model code.
-
-#### Example 3: Web Development in React
-**JavaScript Example**:
-javascript
-// Create a form to submit user details in React
-function UserForm() {
-
-Copilot might generate state hooks, event handlers, and submission logic for the form.
-
-#### Example 4: API Integration
-In Node.js, while making a GET request:
-javascript
-// Make a GET request to fetch user data from an API
-const fetchUserData = async () => {
-  const response = await fetch('https://api.example.com/users');
-}
-
-Copilot can help complete API response handling and error parsing.
-
----
-
-### 5. Troubleshooting
-
-# GitHub Copilot - Setup and Troubleshooting Guide
-
-This guide provides essential information on setting up, configuring, and troubleshooting GitHub Copilot for optimal performance.
-
----
-
-### 1. **Installation**
-
-Follow these steps to install GitHub Copilot:
-
-1. **Install GitHub Copilot** from the Visual Studio Code (VS Code) marketplace.
-2. **Authenticate with GitHub** if prompted to link your account.
-3. **Confirm Subscription**: Ensure you have an active subscription or trial for GitHub Copilot.
-4. **Restart VS Code** to initialize Copilot after installation.
-
----
-
-### 2. **Configuration**
-
-Configure GitHub Copilot settings to improve its functionality:
-
-- **Suggestion Delay**: Adjusts the delay in milliseconds before Copilot offers suggestions, which can help reduce distraction from frequent suggestions.
-    
-json
-    {
-      "github.copilot.suggestionDelay": 300
-    }
-
-
-- **Language Filter**: Limits suggestions to a specific language, improving relevance in multi-language environments.
-    
-json
-    {
-      "github.copilot.languageFilter": "javascript"
-    }
-
-
-- **Disabling Extensions**: To reduce potential conflicts, disable any non-essential extensions:
-    - Open Command Palette (Ctrl+Shift+P) > **Disable All Extensions**
-    - Enable extensions individually to identify conflicts.
-
----
-
-### 3. **Implementation**
-
-Optimize Copilot’s performance in larger projects:
-
-- **Project-Specific Configuration**: In multi-language or monorepo environments, set Copilot preferences for each primary language by using languageFilter or prioritizing preferred languages in your workspace settings.
-
-- **Detailed Comments for Relevant Suggestions**: Include descriptive comments in code where you want specific functionality; this provides Copilot with more context and increases the relevance of suggestions.
-
-![troubleshoot](https://github.com/user-attachments/assets/2dd9015c-17d6-4bc4-acb6-653c59353994)
-       
-    Image:here we can check for troubleshoot
-
-**Example Scenarios:**
-- **Monorepo Configuration**: Set different language filters in project subfolders, e.g., a languageFilter for JavaScript in a frontend folder and Python in a backend folder.
-- **Individual Preferences for Team Workflows**: When collaborating on code, team members can adjust their own suggestion delays or language filters to match individual coding speeds and preferences.
-
----
-
-### 4. **Usage Examples**
-
-Here are practical examples to illustrate Copilot's capabilities and uses in various project scenarios:
-
-1. **JavaScript Function Completion**: Start a function definition, and Copilot will suggest completion.
-   
-javascript
-   // Function to calculate the factorial of a number
-   function factorial(n) {
-       // Copilot will suggest the full function code
-   }
-
-
-2. **Multi-Language Support**: When working in projects with multiple languages, configure languageFilter to limit suggestions in each language:
-    - **Example**: Set "javascript" in JavaScript files and "python" in Python files to ensure relevant suggestions.
-
-    
-json
-    {
-      "github.copilot.languageFilter": "javascript"
-    }
-
-
-3. **Debugging Code Blocks**: Copilot can help identify and fix common errors. For example, add a comment highlighting an issue, such as “// fix syntax error,” and Copilot may suggest a correction.
-
-
-![degug](https://github.com/user-attachments/assets/71d2e3e8-674b-4570-bc2e-cf329a097854)
-
-                           Image: Here we can check the Debugging 
-
+                     Usage process for the github copilot.
 
 ### 5. **Troubleshooting**
 
@@ -445,3 +218,5 @@ Common issues with GitHub Copilot and solutions:
 By following these guidelines and examples, you can improve GitHub Copilot’s performance and efficiency in various project environments.
 
 ---
+
+
