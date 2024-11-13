@@ -99,6 +99,10 @@ Setting: github.copilot.maxCompletions
 Default: 5
 Description: Specify the maximum number of completions Copilot will provide for each input.
 
+![con](https://github.com/user-attachments/assets/a3bbbf5a-a4db-4678-89b9-a6dd7dda9158)
+ 
+                             Image for the github copliot configuration
+
 **These are the other way of steps we can setup the configuration**
 
 * Enable/Disable Copilot: Toggle this to turn Copilot on or off.   
