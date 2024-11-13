@@ -20,25 +20,25 @@ To install Burp Suite Community Edition, follow these steps:
 
 ## Configuration
 
-After installation, you need to configure Burp Suite to effectively use its features.
+After installation, you need to configure Burp Suite to effectively use its features
 
 
 
 
-1. Set up the Proxy: In order to intercept traffic, you need to configure the proxy settings in Burp Suite.
+1. Set up the Proxy: In order to intercept traffic, you need to configure the proxy settings in Burp Suite
 
 Go to the “Proxy” tab, then click on the sub-tab “Options/Proxy Setting”
 
 ![image](https://github.com/user-attachments/assets/b9d1db10-56cf-43e5-93e6-84b4254fe351)
 
 
-2. You should see an entry in the table with a ticked Checkbox in the Running column, and “127.0.0.1:8080” showing in the Interface column.
+2. You should see an entry in the table with a ticked Checkbox in the Running column, and “127.0.0.1:8080” showing in the Interface column
 
 ![image](https://github.com/user-attachments/assets/f0452d7a-d519-4d20-b09e-f04e334ceb62)
 
 `By default Burp Suite runs on port 8080`
 
-3. You can modify this setting for it to listen to other ports by just clicking on the “Edit”, button and changing the port number of the listener to a different number.
+3. You can modify this setting for it to listen to other ports by just clicking on the “Edit”, button and changing the port number of the listener to a different number
 
 ![image](https://github.com/user-attachments/assets/38d3d5e6-c29d-48a7-890c-17309b0cc7ba)
 
