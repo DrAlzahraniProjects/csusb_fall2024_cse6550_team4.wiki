@@ -15,31 +15,31 @@ Install Streamlit: Use pip to install Streamlit in your environment:
 ```bash
 pip install streamlit
 ```
-Verify the Installation: Check if Streamlit was installed successfully by checking its version:
+### Verify the Installation: Check if Streamlit was installed successfully by checking its version:
 
 ```bash
 streamlit --version
 ```
-Create a Virtual Environment (optional but recommended): This isolates dependencies for this project.
+### Create a Virtual Environment (optional but recommended): This isolates dependencies for this project.
 
 ```bash
 python -m venv streamlit_env
 source streamlit_env/bin/activate  # Mac/Linux
 streamlit_env\Scripts\activate     # Windows
 ```
-Install Additional Packages: If you have dependencies like numpy or pandas, install them as well:
+### Install Additional Packages: If you have dependencies like numpy or pandas, install them as well:
 
 ```bash
 pip install numpy pandas
 ```
-Test the Installation: Run a basic Streamlit app to make sure it’s working:
+### Test the Installation: Run a basic Streamlit app to make sure it’s working:
 
 ```bash
 streamlit hello
 ```
-If you see the Streamlit welcome screen in your browser, the installation was successful.
+### If you see the Streamlit welcome screen in your browser, the installation was successful.
 
-2. Configuration
+## 2. Configuration
 To customize Streamlit settings, like where it saves cache files or network options, configure the config.toml file.
 
 Steps:
