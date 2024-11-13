@@ -1,3 +1,11 @@
+# Streamlit Documentation
+
+## Table of Contents
+1. [Installation](#installation)
+2. [Configuration](#configuration)
+3. [Implementation](#implementation)
+4. [Usage](#usage)
+5. [Troubleshooting](#troubleshooting)
 1. Installation
 To begin, we’ll set up the environment and install Streamlit. This step ensures that you’re starting from a compatible system and that Streamlit is installed properly.
 
