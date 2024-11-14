@@ -1,29 +1,3 @@
-### Installation
-- **Prerequisites**: Ensure Java is installed, as ZAP requires it.
-- **Installation Steps**: Download ZAP from the [official website](https://www.zaproxy.org/download/) and follow the installation instructions for your OS.
-- **Verification**: Launch ZAP and check the version number to verify the installation.
-
-### Configuration
-- **Generate Configuration File**: Customize ZAP settings by creating a configuration file.
-- **Set a Password**: For security, especially in shared environments, set a password.
-
-### Implementation
-- **Launching**: Start ZAP from the applications menu or command line.
-- **Running Notebooks**: Integrate ZAP with Jupyter notebooks for automated testing.
-
-### Usage
-- **Keyboard Shortcuts**: Learn shortcuts to enhance efficiency.
-- **Using Markdown Cells**: Useful for documenting tests.
-
-### Troubleshooting
-- **Common Issues and Solutions**: Find solutions to frequent problems.
-- **Best Practices**: Follow these to use ZAP effectively and securely.
-
-### Additional Resources
-- **Guides and Tutorials**: Refer to the [ZAP documentation](https://www.zaproxy.org/docs/) for detailed guides and tutorials.
-
-If you need more detailed information on any of these sections, feel free to ask!
----
 
 ### Table of Contents
 - Installation
