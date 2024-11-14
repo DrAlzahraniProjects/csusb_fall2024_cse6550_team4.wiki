@@ -114,6 +114,18 @@ Refine Prompts: Provide more specific prompts to guide Copilot's suggestions.  
 Experiment with Settings: Adjust settings to find your preferred configuration.
 Leverage Copilot Chat: Use Copilot Chat for more complex queries and discussions.
 
+**And these are the tips for the configuration of github copilot**
+* Inline Suggestions: Toggle on/off
+* Suggestion Delay: Adjust time
+* Completions: Increase limit
+* Method Signatures: Enable/disable
+* Experimental Version: Enable V2
+* Comments/Names: Be specific
+* Language Filters: Set language
+* Copilot Chat: Use for complex queries
+* IDE Settings: Customize per IDE
+* Project Settings: Align with standards
+
 # Implementation
 
 * Using Copilot for Code Completions
