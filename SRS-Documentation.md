@@ -260,8 +260,7 @@ Any updates or changes to the chatbot need to be thoroughly tested in a staging 
 - **FAISS (Facebook AI Similarity Search)**: A tool for fast similarity searches and clustering of vectors, useful for efficient textbook content retrieval.  
 - **Docker**: A platform that packages applications and their dependencies into containers for easy deployment and scalability across environments.  
 - **StreamLit**: A Python-based framework for building interactive web applications, often used in data science and machine learning. It powers the chatbot's frontend interface.  
-- **NeMo Guardrails**: A tool ensuring AI systems adhere to predefined safety and interaction rules, providing appropriate responses.  
-- **NeMo Curator**: Manages large datasets efficiently, supporting retrieval and generation tasks by organizing data for optimal performance.  
+- **NeMo Guardrails**: A tool ensuring AI systems adhere to predefined safety and interaction rules, providing appropriate responses.    
 - **Jupyter Notebook**: An interactive development environment that allows developers to create and share live code, visualizations, and documentation. It helps document and test the chatbot’s functionalities.  
 - **DoS Protection (Denial-of-Service Protection)**: A security measure that limits the number of queries a user can submit in a short period to prevent server overload.  
 - **Python**: A high-level programming language used to develop the chatbot, known for its simplicity and extensive libraries for machine learning, AI, and web development.  
