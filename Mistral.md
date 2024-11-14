@@ -81,25 +81,30 @@ The `Dockerfile` ensures the entire application, including Mistral and its depen
 
 This Docker setup allows the Mistral chatbot application to run reliably in any Docker-compatible environment.
 
-## 4. Usage  
+## 4. Usage   
 
-### Text Generation  
-Once the Mistral model is loaded, you can generate text by providing a prompt. Below is an example of generating a response from a sample input.
+### Generating Responses with Mistral  
+In the chatbot application, Mistral is used to generate context-sensitive responses based on user input. The workflow for generating responses involves:
+
+1. **Receiving User Input**: The chatbot API receives a user’s message.
+2. **Tokenizing Input**: The input is tokenized using `AutoTokenizer` to prepare it for processing.
+3. **Generating a Response**: The tokenized input is passed to Mistral, which generates a response.
+4. **Returning the Response**: The chatbot decodes and returns the response to the user in real time.
+
+Here’s an example of how Mistral handles a prompt and generates a response:
 
 ```python
 # Sample text prompt
-prompt = "Explain the importance of clean coding practices."
+prompt = "What are the benefits of modular code?"
 
-# Tokenize and generate a response
+# Tokenize and generate response
 input_ids = tokenizer(prompt, return_tensors="pt").input_ids
 output = model.generate(input_ids, max_length=100)
-
-# Decode the generated text
 response = tokenizer.decode(output[0], skip_special_tokens=True)
 print("Generated response:", response)
 ```
 
-This code sends a prompt to the Mistral model and outputs a generated response based on the context provided.
+This process enables the chatbot to provide helpful, context-aware answers to user queries.
 
 ## 5. Troubleshooting  
 
