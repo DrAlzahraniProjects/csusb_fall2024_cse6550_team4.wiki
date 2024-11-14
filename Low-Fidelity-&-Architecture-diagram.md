@@ -73,9 +73,8 @@ Once the low-fidelity design receives approval, move on to high-fidelity develop
 - *Enhancing User Interactivity:* Implement animations and transitions to enrich user experience.
 - *Utilizing Real Content:* Replace placeholder content with actual text and images
 
-```bash
-![WhatsApp Image 2024-11-13 at 10 48 43 PM](https://github.com/user-attachments/assets/8f476b51-dfb3-4716-be43-a48029610046)
-```
+![WhatsApp Image 2024-11-13 at 10 48 43 PM](https://github.com/user-attachments/assets/9dc8932f-4d5b-41a4-a4d3-7bdc12540cb5)
+
 
 ## Usage of Low-Fidelity Design
 
@@ -114,9 +113,8 @@ Purpose of an Architecture Diagram
 * Design Planning: Helps in planning implementation by clarifying component interactions and dependencies
 * Analysis: Assists in identifying potential issues, scalability, and performance considerations during the design phase
 
-```bash
-![WhatsApp Image 2024-11-14 at 9 35 05 AM](https://github.com/user-attachments/assets/305e1c1a-c21a-468c-abc1-53c21e8a1734)
-```
+![WhatsApp Image 2024-11-14 at 9 35 05 AM](https://github.com/user-attachments/assets/df9c7dd8-80bc-4084-aadc-2765a5005310)
+
 
 ## Conclusion
 
