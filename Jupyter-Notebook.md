@@ -29,8 +29,6 @@ To use Jupyter Notebook, you need:
    ```
 ![image](https://github.com/user-attachments/assets/df5be720-57e0-4a64-b160-91a46f10778a)
 
-   This command checks if Jupyter is installed and displays the version.
-
 ### Configuration
 #### Generate Configuration File
 To customize settings, generate a configuration file with:
