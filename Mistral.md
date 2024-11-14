@@ -21,6 +21,8 @@ pip install transformers torch
 ```
 ![1](https://drive.google.com/uc?export=download&id=1nme_bY_gxo0CAvlsbAAtpIa9L7dw7jBw)
 
+![2](https://drive.google.com/uc?export=download&id=1RbK7Q4lJzApo3_PILMO8lrGu4hjsJhD-)
+
 ## 2. Configuration  
 To use Mistral effectively, specific configurations are needed, including environment setup and model directory management.
 
@@ -47,20 +49,37 @@ This setup ensures efficient storage and management of model files in a designat
 ## 3. Implementation  
 Once the environment is configured, you can load and use a Mistral model for generating text or other language-related tasks.
 
-### Loading and Running Mistral Models  
-The following example demonstrates how to load a Mistral model using the `transformers` library. This sample loads a pre-trained Mistral model to facilitate efficient text generation.
+### 1. Loading the Mistral Model  
+The Mistral model is loaded using `transformers` for natural language generation. The `AutoTokenizer` and `AutoModelForCausalLM` classes set up the model to handle user prompts effectively.
 
 ```python
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-# Load the tokenizer and model for Mistral
+# Load the Mistral model and tokenizer
 tokenizer = AutoTokenizer.from_pretrained("mistralai/mistral")
 model = AutoModelForCausalLM.from_pretrained("mistralai/mistral")
-
-print("Mistral model and tokenizer loaded successfully.")
 ```
 
-This setup prepares the model and tokenizer for generating responses based on provided prompts.
+This allows the chatbot to generate context-sensitive responses based on input queries.
+
+### 2. Integrating with Flask API  
+The Flask API is configured to communicate with the Mistral model, allowing it to receive user prompts and generate responses. When a user sends a request, the Flask API:
+
+1. Receives the user’s prompt.
+2. Tokenizes the prompt using `tokenizer`.
+3. Passes the tokenized input to the Mistral model for generating a response.
+4. Returns the response to the user in JSON format.
+
+This integration enables real-time interactions with the Mistral model, making it ideal for chatbot applications.
+
+### 3. Dockerizing the Application  
+The `Dockerfile` ensures the entire application, including Mistral and its dependencies, is packaged for consistent deployment across environments. Key steps in the Docker configuration include:
+
+- Installing essential libraries, such as `transformers` and `torch`.
+- Copying the application files into the Docker container.
+- Setting up the container to expose the necessary ports for the Flask API.
+
+This Docker setup allows the Mistral chatbot application to run reliably in any Docker-compatible environment.
 
 ## 4. Usage  
 
