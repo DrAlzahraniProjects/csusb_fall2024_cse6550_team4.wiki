@@ -181,7 +181,8 @@ The chatbot interface consists of a simple chat window where users can type ques
 The SE paper chatbot interface is simple and easy to use, making it accessible to people with different levels of technical experience. Built with StreamLit, the interface lets users type in questions, get quick answers, and use other features like giving feedback on how accurate the responses.
 
 # Fig. 1: Low-Fidelity Diagram for SE Research Paper Chatbot Interface
-![SRS image](https://github.com/user-attachments/assets/7543abe5-bf44-454d-9bc3-e72cacfb91ac)
+![SE chatbot](https://github.com/user-attachments/assets/f1b5b939-1fbb-4e49-94ea-e3cac7946c77)
+
 
 Along with handling queries, the user interface shows feedback statistics. These stats include how many questions have been asked, how accurate the chatbot's responses are, and the common keywords or topics users frequently ask about. There is also a performance dashboard that gives an overview of how well the chatbot is doing, displaying metrics like response times and user satisfaction levels. This dashboard is updated every day, so administrators always have the latest information about the system’s performance
 
