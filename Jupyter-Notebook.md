@@ -25,9 +25,10 @@ To use Jupyter Notebook, you need:
    jupyter --version
    ```
 ![image](https://github.com/user-attachments/assets/df5be720-57e0-4a64-b160-91a46f10778a)
-###Troubleshooting for Common Installation Errors
-    Incorporate a troubleshooting sub-section addressing typical installation issues, like permissions errors, dependency conflicts, or path-related 
-    issues, especially for beginners. Some examples:
+
+ ####Troubleshooting for Common Installation Errors
+      Incorporate a troubleshooting sub-section addressing typical installation issues, like permissions errors, dependency conflicts, or path-related 
+      issues, especially for beginners. Some examples:
 
 
 ### Configuration
