@@ -43,7 +43,7 @@ This will download the Milvus image and start it on port 19530, enabling connect
 ## 3. Implementation  
 After setting up Milvus, you can create and manage collections, which are used to store vector data for fast and efficient retrieval.
 
-### 1. Connecting to Milvus  
+### Connecting to Milvus  
 Milvus is connected using the `pymilvus` library. This allows the application to perform vector-based operations on stored data. The connection setup involves specifying the Milvus host and port.
 
 ```python
@@ -56,7 +56,7 @@ print("Connected to Milvus.")
 
 This setup initializes the connection, allowing the chatbot to interact with Milvus for data management.
 
-### 2. Creating and Managing Collections  
+### Creating and Managing Collections  
 Milvus organizes vector data into collections. The application sets up a collection schema to store data, including embeddings (vector data) and unique IDs, which facilitates quick similarity searches.
 
 ```python
@@ -73,7 +73,7 @@ print("Collection created successfully.")
 
 This schema allows the chatbot to store and query embeddings effectively, supporting efficient vector-based searches for chatbot interactions.
 
-### 3. Dockerizing the Application  
+### Dockerizing the Application  
 The `Dockerfile` packages the chatbot application along with Milvus dependencies, ensuring consistent deployment across different environments. Key steps in the Docker configuration include:
 
 - Installing necessary Python libraries such as `pymilvus` for Milvus integration.
