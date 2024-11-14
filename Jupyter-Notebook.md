@@ -5,7 +5,6 @@
 - Usage
 - Troubleshooting
 - Best practices
-- Additional Resources
 
 ### Installation
 #### Prerequisites
@@ -131,14 +130,4 @@ Follow these best practices to optimize your Jupyter Notebook experience:
   ```
 - **Clear Outputs Before Sharing**: Remove outputs (`Kernel > Restart & Clear Output`) before sharing to reduce file size.
 - **Backup Regularly**: Use GitHub or cloud storage to back up important notebooks.
-
-### Additional Resources
-For further learning and resources:
-
-- **Official Jupyter Documentation**: In-depth guides and API references.
-- **Jupyter Notebook Extensions**: Enhance notebook functionality.
-- **Python Virtual Environments**: Learn to manage dependencies per project.
-- **Markdown Guide**: Explore Markdown syntax for better documentation.
-
----
 
