@@ -49,7 +49,7 @@ This setup ensures efficient storage and management of model files in a designat
 ## 3. Implementation  
 Once the environment is configured, you can load and use a Mistral model for generating text or other language-related tasks.
 
-### 1. Loading the Mistral Model  
+### Loading the Mistral Model  
 The Mistral model is loaded using `transformers` for natural language generation. The `AutoTokenizer` and `AutoModelForCausalLM` classes set up the model to handle user prompts effectively.
 
 ```python
@@ -62,7 +62,7 @@ model = AutoModelForCausalLM.from_pretrained("mistralai/mistral")
 
 This allows the chatbot to generate context-sensitive responses based on input queries.
 
-### 2. Integrating with Flask API  
+### Integrating with Flask API  
 The Flask API is configured to communicate with the Mistral model, allowing it to receive user prompts and generate responses. When a user sends a request, the Flask API:
 
 1. Receives the user’s prompt.
@@ -72,7 +72,7 @@ The Flask API is configured to communicate with the Mistral model, allowing it t
 
 This integration enables real-time interactions with the Mistral model, making it ideal for chatbot applications.
 
-### 3. Dockerizing the Application  
+### Dockerizing the Application  
 The `Dockerfile` ensures the entire application, including Mistral and its dependencies, is packaged for consistent deployment across environments. Key steps in the Docker configuration include:
 
 - Installing essential libraries, such as `transformers` and `torch`.
