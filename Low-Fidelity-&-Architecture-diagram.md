@@ -29,11 +29,7 @@ Once objectives are set, identify the crucial components of your design:
 - *Core Functions:* Identify essential features like navigation, forms, and buttons.
 - *Content Arrangement:* Plan how text, images, and other content will be structured.
 
-### 3. Select Appropriate Tools
-
-Choose the right tools for creating low-fidelity designs based on project’s needs.
-
-### 4. Create Visualization Sketches
+### 3. Create Visualization Sketches
 
 Start sketching the layout using wireframes to map out the basic structure:
 
@@ -41,7 +37,7 @@ Start sketching the layout using wireframes to map out the basic structure:
 - *Placeholders:* Insert sample text and images to emphasize structure.
 - *Navigation Paths:* Use arrows to illustrate user navigation between screens.
 
-### 5. Develop User Journey Maps
+### 4. Develop User Journey Maps
 
 User journey maps visualize how users will navigate through the system:
 
@@ -49,7 +45,7 @@ User journey maps visualize how users will navigate through the system:
 - *Interactions:* Illustrate user actions such as clicking buttons or submitting forms.
 - *Decision Points:* Identify areas where users must make choices.
 
-### 6. Foster Iterative Feedback
+### 5. Foster Iterative Feedback
 
 Leverage the flexibility of low-fidelity designs to gather feedback continuously:
 
@@ -57,7 +53,7 @@ Leverage the flexibility of low-fidelity designs to gather feedback continuously
 - *User Testing:* Present designs to target users for usability feedback.
 - *Rapid Iterations:* Adjust designs based on feedback to improve usability.
 
-### 7. Refine and Develop Prototypes
+### 6. Refine and Develop Prototypes
 
 After collecting feedback, refine your designs and introduce basic interactivity:
 
@@ -65,7 +61,7 @@ After collecting feedback, refine your designs and introduce basic interactivity
 - *Organized Elements:* Group related items for intuitive navigation.
 - *Highlighting Key Features:* Make essential components clear to users.
 
-### 8. Transitioning to High-Fidelity Design
+### 7. Transitioning to High-Fidelity Design
 
 Once the low-fidelity design receives approval, move on to high-fidelity development by:
 
