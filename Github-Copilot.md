@@ -192,6 +192,53 @@ For example:
 
                      Usage process for the github copilot.
 
+*Here are some quick ways to use GitHub Copilot:*
+
+* Basic Completion
+Start writing a function or line, and Copilot will complete it.
+```
+javascript
+Copy code
+function add(a, b) { return 
+// Suggests: return a + b;
+```
+* Use Comments
+Describe code in a comment, and Copilot will generate it.
+```
+python
+Copy code
+# Calculate factorial
+def factorial(n):
+# Suggests recursive factorial code
+```
+* Boilerplate Code
+Write a common pattern, like setting up a server.
+```
+javascript
+Copy code
+// Create Express server
+const express = require('express');
+// Suggests basic server setup
+```
+* API Calls
+Automatically suggest API request patterns.
+```
+python
+Copy code
+def fetch_data(url):
+# Suggests requests.get with error handling
+```
+* Data Manipulation
+Quickly create data-processing functions.
+
+python
+Copy code
+```
+# Filter list for age > 18
+def filter_adults(data):
+# Suggests list comprehension
+```
+
 ### 5. **Troubleshooting**
 
 Common issues with GitHub Copilot and solutions:
