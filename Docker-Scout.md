@@ -6,7 +6,7 @@
 5. [Troubleshooting](#Troubleshooting)
 # Installation 
 
-# How to Instal
+# How to Install
 ## Windows
 - Go to the [Docker Scout Releases](https://github.com/docker/scout/releases) page
 - Find the latest Windows installer, usually named something like Docker-Scout-Setup.exe, and download it
