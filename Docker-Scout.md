@@ -1,6 +1,6 @@
 ## Table of contents
 1. [Installation](#Installation)
-2. [Configuration](#Configuration)
+2. [Configuration](#Configuration
 3. [Implementation](#Implementation)
 4. [Usage](#Usage)
 5. [Troubleshooting](#Troubleshooting)
