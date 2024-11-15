@@ -53,7 +53,7 @@ Verify Installation:
 ```
 docker --version
 ```
-## Configuratio
+## Configuration
 
 macOS and Windows:
 
