@@ -6,8 +6,8 @@
 5. [Troubleshooting](#Troubleshooting)
 # Installation 
 
-# How to Install
-## Windows
+# Installation steps
+## For Windows
 - Go to the [Docker Scout Releases](https://github.com/docker/scout/releases) page
 - Find the latest Windows installer, usually named something like Docker-Scout-Setup.exe, and download it
 - Open the downloaded Docker-Scout-Setup.exe file
@@ -25,7 +25,7 @@ Before configuring Docker Scout, ensure you have the following
 ```bash
 docker-scout --version
 ```
-## Windows
+## For Windows
 - Open Configuration File
 - Docker Scout uses a configuration file located at %APPDATA%\Docker\scout\config.yaml. Open this file with a text editor like Notepad or VS Code.
 - Edit Configuration Settings
