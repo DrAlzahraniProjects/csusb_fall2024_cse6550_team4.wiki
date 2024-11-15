@@ -3,7 +3,7 @@
 2. [Configuration](#Configuration)
 3. [Implementation](#Implementation)
 4. [Usage](#Usage)
-5. [Troubleshooting](#Troubleshooting
+5. [Troubleshooting](#Troubleshooting)
 # Installation 
 
 # How to Install
