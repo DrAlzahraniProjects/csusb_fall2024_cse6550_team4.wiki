@@ -49,7 +49,7 @@ Restart-Service Docker
 ```
 
 # Implementation
-## Windows
+## For Windows
 - After installation, Docker Scout can be accessed from the Start Menu
 - Customize Docker Scout settings to fit specific needs:
 - Open Configuration File
