@@ -7,23 +7,23 @@ This document provides a comprehensive guide to setting up, configuring, and usi
 
 The primary aim of low-fidelity design is to rapidly prototype and iterate on ideas. This method encourages collaboration among designers, stakeholders, and users, enabling them to refine key aspects of the project, such as layout and user flow, without the distraction of detailed visual design.
 
-Advantages of Low-Fidelity Design
+## Advantages of Low-Fidelity Design
 
-###1. Encourages Team Engagement
+### 1. Encourages Team Engagement
 
 Involves all stakeholders early in the design process, improving communication.
 
 
-###2. Minimizes Development Costs
+### 2. Minimizes Development Costs
 
 Identifies potential issues early, reducing the need for costly redesigns.
 
 
-###3. Focuses on User Needs
+### 3. Focuses on User Needs
 
 Gathers user feedback from the beginning, ensuring that user requirements are met
 
-###Low-Fidelity Design Example
+### Low-Fidelity Design Example
 
 A low-fidelity design for the chatbot might include:
 
@@ -89,22 +89,22 @@ Once the low-fidelity design receives approval, move on to high-fidelity develop
 - *Enhancing User Interactivity:* Implement animations and transitions to enrich user experience.
 - *Utilizing Real Content:* Replace placeholder content with actual text and images
 
-##Installation
+## Installation
 
 Follow these steps to set up the chatbot:
 
-###1. Clone the Repository:
+### 1. Clone the Repository:
 
 git clone https://github.com/your_username/research-paper-chatbot.git
 cd research-paper-chatbot
 
 
-###2. Install Dependencies: Use the package manager to install all required dependencies:
+### 2. Install Dependencies: Use the package manager to install all required dependencies:
 ```bash
 npm install
 ```
 
-###3. Set Up Environment Variables:
+### 3. Set Up Environment Variables:
 
 Create a .env file based on the provided .env.example template.
 
@@ -117,15 +117,15 @@ API_KEY: API key for external service integration.
 PORT: Port number for the server (default: 3000).
 ```
 
-###4. Run the Server: Start the server using:
+### 4. Run the Server: Start the server using:
 ```bash
 npm start
 ```
 
-###5. Verify Installation: Open a browser and navigate to http://localhost:3000 to confirm the chatbot is running.
+### 5. Verify Installation: Open a browser and navigate to http://localhost:3000 to confirm the chatbot is running.
 
 
-##Configuration
+## Configuration
 
 The chatbot's configuration is handled via the .env file. Below are the key settings:
 
@@ -144,11 +144,11 @@ MODEL_ENDPOINT: URL for the RAG model service.
 
 MAX_RESULTS: Maximum number of research papers to retrieve per query.
 
-##Implementation
+## Implementation
 
 Steps to Implement Low-Fidelity Design
 
-###1. Establish Clear Objectives:
+### 1. Establish Clear Objectives:
 
 Desired Outcome: Quickly deliver relevant research papers.
 
@@ -156,7 +156,7 @@ User Actions: Users should easily search, filter, and read papers.
 
 
 
-###2. Determine Essential Elements:
+### 2. Determine Essential Elements:
 
 Interfaces: Login, Chat Interface, Results Page.
 
@@ -164,7 +164,7 @@ Core Features: Search functionality, query suggestions, and user feedback forms.
 
 
 
-###3. Sketch Wireframes:
+### 3. Sketch Wireframes:
 
 Use tools like Balsamiq or Figma for wireframes.
 
@@ -172,7 +172,7 @@ Basic elements: Text boxes for queries, list views for results.
 
 
 
-###4. Develop User Journey Maps:
+### 4. Develop User Journey Maps:
 
 Starting Point: Homepage or Login Page.
 
@@ -180,19 +180,19 @@ User Flow: Query → Processing → Display Results → Feedback.
 
 
 
-###5. Iterate with Feedback:
+### 5. Iterate with Feedback:
 
 Share designs with stakeholders and users for improvement.
 
 
 
-###6. Refine Prototypes:
+### 6. Refine Prototypes:
 
 Transition from wireframes to clickable prototypes using tools like Adobe XD.
 
 
 
-###7. Transition to High-Fidelity Design:
+### 7. Transition to High-Fidelity Design:
 
 Add branding elements, detailed UI components, and responsive layouts.
 
@@ -216,34 +216,34 @@ Low-fidelity designs are particularly effective in various contexts because they
 - *Facilitate Team Communication:* Create a shared understanding of design concepts among all team members.
 - *Encourage Agility in Design:* Support quick modifications without the burden of detailed visuals.
 
-###Example Interactions
+### Example Interactions
 
 Basic Query:
 
-###1. User:
+### 1. User:
 "What are the latest papers on deep learning?"
 
 
-###2. Chatbot:
+### 2. Chatbot:
 "Here are the latest papers on deep learning:
 
-###Paper 1: 'Deep Learning Approaches for NLP' (2024).
+### Paper 1: 'Deep Learning Approaches for NLP' (2024).
 
-###Paper 2: 'Advances in Deep Neural Networks' (2024).
+### Paper 2: 'Advances in Deep Neural Networks' (2024).
 
-###Paper 3: 'Applications of Deep Learning in Healthcare' (2023).
+### Paper 3: 'Applications of Deep Learning in Healthcare' (2023).
 Would you like more details on any of these?"_
 
 
 
 
-###Advanced Interaction:
+### Advanced Interaction:
 
-###1. User:
+### 1. User:
 "Summarize 'Deep Learning Approaches for NLP' for me."
 
 
-###2. Chatbot:
+### 2. Chatbot:
 "'Deep Learning Approaches for NLP' discusses cutting-edge methods for text generation and understanding, including transformers and RNNs. Key contributions include... Would you like a full summary?"
 
 
@@ -269,20 +269,20 @@ If you’re ready to enhance your low-fidelity designs, consider the following n
 ## What is an Architecture Diagram?
 An architecture diagram is a visual representation of a system's structure and organization. It illustrates the components, their relationships, and how they interact within the system
 
-###Example Architecture Diagram
+### Example Architecture Diagram
 
 The system includes:
 
-###1. Frontend: Chat interface (React/Angular).
+### 1. Frontend: Chat interface (React/Angular).
 
 
-###2. Backend: API handling (Node.js).
+### 2. Backend: API handling (Node.js).
 
 
-###3. Database: Research papers repository (PostgreSQL).
+### 3. Database: Research papers repository (PostgreSQL).
 
 
-###4. Model Service: RAG model endpoint for query processing.
+### 4. Model Service: RAG model endpoint for query processing.
 
 Purpose of an Architecture Diagram
 
@@ -293,40 +293,40 @@ Purpose of an Architecture Diagram
 
 ![WhatsApp Image 2024-11-14 at 9 35 05 AM](https://github.com/user-attachments/assets/df9c7dd8-80bc-4084-aadc-2765a5005310)
 
-##Future Enhancements
+## Future Enhancements
 
-###1. Integration with ArXiv or Google Scholar for real-time updates.
-
-
-###2. Adding voice-based queries for accessibility.
+### 1. Integration with ArXiv or Google Scholar for real-time updates.
 
 
-###3. Expanding the chatbot's capabilities to include citation generation.
+### 2. Adding voice-based queries for accessibility.
 
 
-###4. Enhanced personalization with user-specific recommendations.
+### 3. Expanding the chatbot's capabilities to include citation generation.
 
 
-##Troubleshooting
+### 4. Enhanced personalization with user-specific recommendations.
+
+
+## Troubleshooting
 
 Common Issues and Solutions
 
-###1. Chatbot Not Responding:
+### 1. Chatbot Not Responding:
 
 Solution: Check if the backend server is running (npm start).
 
 
-###2. Database Connection Error:
+### 2. Database Connection Error:
 
 Solution: Verify DATABASE_URL in .env and ensure the database is active.
 
 
-###3. API Key Failure:
+### 3. API Key Failure:
 
 Solution: Confirm that the API key is valid and correctly set in the .env file.
 
 
-###4. Model Endpoint Timeout:
+### 4. Model Endpoint Timeout:
 
 Solution: Ensure the RAG model service is reachable and the URL is correct.
 
