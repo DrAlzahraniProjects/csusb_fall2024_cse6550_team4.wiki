@@ -62,6 +62,8 @@ model = AutoModelForCausalLM.from_pretrained("mistralai/mistral")
 
 This allows the chatbot to generate context-sensitive responses based on input queries.
 
+![](https://drive.google.com/uc?export=download&id=15P0lmakRiADHf2yEuRuLx4KP5zKbAQsl)
+
 ### Integrating with Flask API  
 The Flask API is configured to communicate with the Mistral model, allowing it to receive user prompts and generate responses. When a user sends a request, the Flask API:
 
@@ -105,6 +107,10 @@ print("Generated response:", response)
 ```
 
 This process enables the chatbot to provide helpful, context-aware answers to user queries.
+
+![](https://drive.google.com/uc?export=download&id=15NSN03ty7_CBLrxKVDDrl40_lD-ur2mO)
+
+![](https://drive.google.com/uc?export=download&id=15UOymbsRFx2xyVk-PKNRh1VZb-F3NLNs)
 
 ## 5. Troubleshooting  
 
