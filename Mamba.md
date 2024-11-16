@@ -223,3 +223,9 @@ If you encounter issues while using Mamba, consider the following troubleshootin
 ```bash
   mamba clean --all
 ```
+
+### Best Practices
+-*Separate Environments by Project: Avoid conflicts by creating a unique environment for each project.
+-*Export Dependencies: Use mamba list --explicit > requirements.txt for reproducibility.
+-*Update Regularly: Run mamba update --all periodically to keep packages secure.
+-*Minimize Base Modifications: Work within environments to avoid cluttering the base setup
