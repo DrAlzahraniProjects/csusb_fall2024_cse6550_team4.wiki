@@ -69,7 +69,8 @@ Once the low-fidelity design receives approval, move on to high-fidelity develop
 - *Enhancing User Interactivity:* Implement animations and transitions to enrich user experience.
 - *Utilizing Real Content:* Replace placeholder content with actual text and images
 
-![Screenshot 2024-11-15 201945](https://github.com/user-attachments/assets/b42ded02-8009-41f7-8744-44a79c6d5673)
+![Screenshot 2024-11-15 205004](https://github.com/user-attachments/assets/00202375-16d7-4f27-bc39-6023d4867953)
+
 
 
 Low fedility https://www.figma.com/design/uj3TDprBUdb81MZ07go04Z/Untitled?node-id=0-1&m=dev&t=MpVocG6OyDqasj2n-1
