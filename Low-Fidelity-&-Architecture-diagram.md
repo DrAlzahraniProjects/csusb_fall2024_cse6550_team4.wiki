@@ -148,7 +148,7 @@ MAX_RESULTS: Maximum number of research papers to retrieve per query.
 
 Steps to Implement Low-Fidelity Design
 
-### 1. Establish Clear Objectives:
+### 1. Establish Clear Objectives
 
 Desired Outcome: Quickly deliver relevant research papers.
 
@@ -156,7 +156,7 @@ User Actions: Users should easily search, filter, and read papers.
 
 
 
-### 2. Determine Essential Elements:
+### 2. Determine Essential Elements
 
 Interfaces: Login, Chat Interface, Results Page.
 
@@ -164,7 +164,7 @@ Core Features: Search functionality, query suggestions, and user feedback forms.
 
 
 
-### 3. Sketch Wireframes:
+### 3. Sketch Wireframes
 
 Use tools like Balsamiq or Figma for wireframes.
 
@@ -180,19 +180,19 @@ User Flow: Query → Processing → Display Results → Feedback.
 
 
 
-### 5. Iterate with Feedback:
+### 5. Iterate with Feedback
 
 Share designs with stakeholders and users for improvement.
 
 
 
-### 6. Refine Prototypes:
+### 6. Refine Prototypes
 
 Transition from wireframes to clickable prototypes using tools like Adobe XD.
 
 
 
-### 7. Transition to High-Fidelity Design:
+### 7. Transition to High-Fidelity Design
 
 Add branding elements, detailed UI components, and responsive layouts.
 
@@ -218,26 +218,26 @@ Low-fidelity designs are particularly effective in various contexts because they
 
 ### Example Interactions
 
-Basic Query:
+Basic Query
 
-### 1. User:
+ 1. User
 "What are the latest papers on deep learning?"
 
 
-### 2. Chatbot:
+ 2. Chatbot
 "Here are the latest papers on deep learning:
 
-### Paper 1: 'Deep Learning Approaches for NLP' (2024).
+ Paper 1: 'Deep Learning Approaches for NLP' (2024).
 
-### Paper 2: 'Advances in Deep Neural Networks' (2024).
+ Paper 2: 'Advances in Deep Neural Networks' (2024).
 
-### Paper 3: 'Applications of Deep Learning in Healthcare' (2023).
+ Paper 3: 'Applications of Deep Learning in Healthcare' (2023).
 Would you like more details on any of these?"_
 
 
 
 
-### Advanced Interaction:
+### Advanced Interaction
 
 ### 1. User:
 "Summarize 'Deep Learning Approaches for NLP' for me."
@@ -311,22 +311,22 @@ Purpose of an Architecture Diagram
 
 Common Issues and Solutions
 
-### 1. Chatbot Not Responding:
+1. Chatbot Not Responding
 
 Solution: Check if the backend server is running (npm start).
 
 
-### 2. Database Connection Error:
+2. Database Connection Error
 
 Solution: Verify DATABASE_URL in .env and ensure the database is active.
 
 
-### 3. API Key Failure:
+3. API Key Failure
 
 Solution: Confirm that the API key is valid and correctly set in the .env file.
 
 
-### 4. Model Endpoint Timeout:
+ 4. Model Endpoint Timeout
 
 Solution: Ensure the RAG model service is reachable and the URL is correct.
 
