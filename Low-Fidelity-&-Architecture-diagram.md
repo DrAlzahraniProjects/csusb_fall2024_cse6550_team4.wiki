@@ -273,13 +273,13 @@ An architecture diagram is a visual representation of a system's structure and o
 
 The system includes:
 
-### 1. Frontend: Chat interface (React/Angular).
+1. Frontend: Chat interface (React/Angular).
 
 
-### 2. Backend: API handling (Node.js).
+ 2. Backend: API handling (Node.js).
 
 
-### 3. Database: Research papers repository (PostgreSQL).
+3. Database: Research papers repository (PostgreSQL).
 
 
 ### 4. Model Service: RAG model endpoint for query processing.
@@ -295,16 +295,16 @@ Purpose of an Architecture Diagram
 
 ## Future Enhancements
 
-### 1. Integration with ArXiv or Google Scholar for real-time updates.
+ 1. Integration with ArXiv or Google Scholar for real-time updates.
 
 
-### 2. Adding voice-based queries for accessibility.
+ 2. Adding voice-based queries for accessibility.
 
 
-### 3. Expanding the chatbot's capabilities to include citation generation.
+3. Expanding the chatbot's capabilities to include citation generation.
 
 
-### 4. Enhanced personalization with user-specific recommendations.
+ 4. Enhanced personalization with user-specific recommendations.
 
 
 ## Troubleshooting
