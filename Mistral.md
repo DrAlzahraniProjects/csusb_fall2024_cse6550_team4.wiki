@@ -108,9 +108,9 @@ print("Generated response:", response)
 
 This process enables the chatbot to provide helpful, context-aware answers to user queries.
 
-![](https://drive.google.com/uc?export=download&id=15NSN03ty7_CBLrxKVDDrl40_lD-ur2mO)
+![](https://drive.google.com/uc?export=download&id=15f4Rp6MpsaQ9P7NajLhhWOHGchC8mdI1)
 
-![](https://drive.google.com/uc?export=download&id=15UOymbsRFx2xyVk-PKNRh1VZb-F3NLNs)
+![](https://drive.google.com/uc?export=download&id=15i3P0xW6KX79thUCqFleCytkL5OOBNKl)
 
 ## 5. Troubleshooting  
 
