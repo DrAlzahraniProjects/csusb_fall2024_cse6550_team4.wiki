@@ -11,7 +11,7 @@
 
 To set up the project environment using Docker and Mamba, follow these detailed steps:
 
-### Prerequisites
+
 - *Docker*: Ensure Docker is installed on your machine. Docker is essential for creating isolated environments and managing dependencies efficiently. You can download Docker from the [Docker website](https://www.docker.com/get-started). Follow the installation instructions specific to your operating system (Windows, macOS, or Linux).
 
 ### Step-by-Step Installation
@@ -34,7 +34,7 @@ To set up the project environment using Docker and Mamba, follow these detailed 
    docker run -p 5004:5004 -p 6004:6004 my_mamba_project
    
 ### Where Mamba is Used
--  *Mamba is utilized in the Dockerfile to create a new environment and install dependencies efficiently. The specific commands are
+ - Mamba is utilized in the Dockerfile to create a new environment and install dependencies efficiently. The specific commands are
   
  ```bash
   RUN mamba create -n team4_env python=3.11 -y
