@@ -37,7 +37,7 @@ To set up the project environment using Docker and Mamba, follow these detailed 
  ```bash
   RUN mamba create -n team4_env python=3.11 -y
  ``` 
-![image](https://github.com/user-attachments/assets/f79f9bbe-bab1-46a7-baf6-62d76a42d539)
+![image](https://github.com/user-attachments/assets/c2377d07-deb1-498d-8c61-bae13b8bebec)
   This command creates a new conda environment named team4_env with Python version 3.11.
 ```bash
   RUN mamba install --name team4_env --yes --file requirements.txt && mamba clean --all -f -y
