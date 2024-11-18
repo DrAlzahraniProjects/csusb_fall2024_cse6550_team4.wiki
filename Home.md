@@ -1,4 +1,4 @@
-Welcome to the csusb_fall2024_cse6550_team4 wiki! 
+#### Welcome to the csusb_fall2024_cse6550_team4 wiki! 
 ### Table of contents
 
 [Overview](#overview)<br/>
