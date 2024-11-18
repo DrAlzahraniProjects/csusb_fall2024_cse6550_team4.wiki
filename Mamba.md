@@ -236,7 +236,7 @@ Now, you can simply run the script:
 
 - *Common Issues*:
 
-Package Installation Errors
+### Package Installation Errors
 
  - If package installation fails, the first step is to verify that the requirements.txt file is properly formatted. Each package should be listed on a new line, and specific versions (if required) should be indicated in the format
 
@@ -253,7 +253,7 @@ mamba install <conflicting_package> --update-deps
 ```
 This command updates dependencies to resolve conflicts while ensuring compatibility with the existing setup.
 
-- *Environment Activation Issues*:
+### Environment Activation Issues
 
  - If activating the team4_env environment fails, confirm that the environment was created successfully during the Docker build process. Check the Docker logs for any errors during the mamba create step.
 
@@ -270,7 +270,7 @@ This appends the activation command to the .bashrc file, ensuring the environmen
 source activate team4_env
 ```
 
-- *Performance Issues with Package Installation*:
+ ### Performance Issues with Package Installation
 If Mamba installation appears slow or hangs, consider clearing the Conda cache or forcing a fresh update of the package manager
 
 ```bash
@@ -279,7 +279,7 @@ mamba update mamba
 ```
 Cleaning the cache ensures that outdated or corrupt package metadata does not interfere with installations.
 
-- *Missing Binary Errors*:
+### Missing Binary Errors
 
 If binaries installed via Mamba are not recognized (e.g., streamlit not found), confirm that the PATH environment variable is correctly updated to include the environment binaries. This should already be handled by the following line in the Dockerfile
 
