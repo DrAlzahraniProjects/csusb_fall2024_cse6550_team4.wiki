@@ -182,8 +182,8 @@ mamba install <package_name>
 ```
 For example, to add Matplotlib:
 
-``bash
-mamba install matplotlib
+```bash
+ mamba install matplotlib
 ```
 Mamba ensures that dependency resolution is quick and avoids conflicts.
 
