@@ -15,20 +15,20 @@ To set up the project environment using Docker and Mamba, follow these detailed 
 - *Docker*: Ensure Docker is installed on your machine. Docker is essential for creating isolated environments and managing dependencies efficiently. You can download Docker from the [Docker website](https://www.docker.com/get-started). Follow the installation instructions specific to your operating system (Windows, macOS, or Linux).
 
 ### Step-by-Step Installation
-1. *Clone the Repository*:
+- *Clone the Repository*:
    - Use Git to clone the project repository from your version control system. Replace <repository_url> with the actual URL of your repository.
    bash
    git clone <repository_url>
    cd <repository_directory>
    
 
-2. *Build the Docker Image*:
+- *Build the Docker Image*:
    - Navigate into the cloned repository directory and use the provided Dockerfile to build the Docker image. This process compiles all necessary dependencies and sets up the environment as defined in the Dockerfile.
    bash
    docker build -t my_mamba_project .
    
 
-3. *Run the Docker Container*:
+- *Run the Docker Container*:
    - After successfully building the image, run the container. The command below maps the container's ports to your local machine, allowing you to access the applications running inside the container.
    bash
    docker run -p 5004:5004 -p 6004:6004 my_mamba_project
