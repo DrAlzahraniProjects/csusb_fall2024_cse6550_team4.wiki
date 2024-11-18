@@ -1,4 +1,4 @@
-Welcome to the SE research paper chatbot wiki
+Welcome to the csusb_fall2024_cse6550_team4 wiki!
 
 [Overview](#overview)<br/>
 [Navigation](#navigation)<br/>
