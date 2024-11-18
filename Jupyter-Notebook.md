@@ -1,9 +1,9 @@
 ### Table of Contents
-- Installation
-- Configuration
-- Implementation
-- Usage
-- Troubleshooting
+- [Installation](*installation)
+- [Configuration](*configuration)
+- [Implementation](*implementation)
+- [Usage](*usage)
+- [Troubleshooting](*troubleshooting)
 
 ### Installation
 #### Prerequisites
