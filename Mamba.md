@@ -133,80 +133,6 @@ Mamba’s speed and robustness reduce installation time, ensuring the additional
 
 By leveraging Mamba, the implementation process benefits from significant time savings during the Docker build, while maintaining a reproducible and consistent environment.
 
-## Usage
-
-### Running the Application
-
-- *Using Mamba to Manage Dependencies*:
-
-Mamba plays a crucial role in managing dependencies efficiently during development and runtime. If new packages are required after the environment is set up, you can quickly install them using Mamba. For example, to install a package
-
-```bash
-mamba install <package_name>
-```
-This command ensures faster dependency resolution and installation compared to traditional Conda methods. Additionally, Mamba handles complex dependency trees, reducing the chances of conflicts.
-Developers can use this command to customize the environment or add tools dynamically during development without altering the core setup.
-
-- *Activating the Environment*:
-Before running the application, activate the team4_env environment where all the required dependencies are installed
-
-```bash
-source activate team4_env
-```
-This ensures that the application uses the correct environment and dependencies, avoiding potential compatibility issues.
-
-- *Launching the Application*:
-
-Once the environment is activated, navigate to the application directory and launch it using the appropriate command. For example, to start a Streamlit application
-
-```bash
-streamlit run app.py
-```
-This launches the app in your default browser, allowing you to interact with it seamlessly.
-
-- *Updating Dependencies*:
-
-To update existing packages to their latest versions, use the Mamba update command
-
-```bash
-mamba update <package_name>
-```
-This keeps your environment up to date while maintaining compatibility and resolving dependencies efficiently.
-
-- *Exporting the Environment*:
-
-If you need to share the environment with others, you can export it using the following command
-
-```bash
-mamba env export > environment.yml
-```
-This creates a YAML file that can be used to recreate the environment on another machine, ensuring consistency across development setups.
-
-### Where Mamba is Used
-
-Mamba is employed extensively in managing and maintaining the application’s environment and dependencies. It provides a streamlined experience in multiple scenarios
-
-- *Installing New Packages*:
-
-```bash
-mamba install <package_name>
-```
-
-Quickly add new libraries or tools required during development or testing.
-
-- *Updating Packages*:
-
-```bash
-mamba update <package_name>
-```
-
-Ensures the environment remains up to date with minimal overhead.
-
-- *Dependency Resolution*:
-
-Mamba handles the resolution and installation of dependencies far more efficiently than Conda, saving time and avoiding common conflicts.
-
-By leveraging Mamba’s speed and reliability, the development workflow becomes smoother, ensuring developers can focus on building and deploying the application without unnecessary delays.
 
 ## Usage
 
@@ -312,7 +238,7 @@ Now, you can simply run the script:
 
 Package Installation Errors
 
- - *If package installation fails, the first step is to verify that the requirements.txt file is properly formatted. Each package should be listed on a new line, and specific versions (if required) should be indicated in the format
+ - If package installation fails, the first step is to verify that the requirements.txt file is properly formatted. Each package should be listed on a new line, and specific versions (if required) should be indicated in the format
 
 ```bash
 package_name==version
