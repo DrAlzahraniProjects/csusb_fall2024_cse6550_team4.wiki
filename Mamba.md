@@ -208,6 +208,103 @@ Mamba handles the resolution and installation of dependencies far more efficient
 
 By leveraging Mamba’s speed and reliability, the development workflow becomes smoother, ensuring developers can focus on building and deploying the application without unnecessary delays.
 
+## Usage
+
+### Running the Application
+
+- *Activate the Environment*:
+
+Before running the application, ensure the team4_env environment is activated. Use the following command inside the Docker container
+
+```bash
+source activate team4_env
+```
+This ensures all necessary dependencies are correctly loaded.
+
+- *Navigate to the Application Directory*:
+
+Change to the directory containing the project files or the application entry point. For example
+
+```bash
+cd /path/to/your/application
+```
+
+-  *Launch the Application*:
+
+Use a command tailored to the project’s main application. For example:
+
+- *To run a Streamlit application*:
+
+```bash
+streamlit run app.py
+```
+
+This will launch the app in your default browser, accessible at the URL displayed in the terminal (e.g., http://localhost:8501).
+
+- *To start a Jupyter Notebook*:
+```bash
+jupyter notebook
+```
+This starts the Jupyter server, displaying a link to access notebooks in your browser.
+
+- *Add or Update Packages Dynamically*:
+
+If you need to install additional dependencies during development or testing, use
+
+```bash
+mamba install <package_name>
+```
+For example, to add Matplotlib:
+
+``bash
+mamba install matplotlib
+```
+Mamba ensures that dependency resolution is quick and avoids conflicts.
+
+- *Test the Environment*:
+
+To confirm that everything is set up correctly, you can test the installation by running
+
+```bash
+python -c "import <package_name>"
+```
+For instance:
+
+```bash
+python -c "import streamlit; print('Streamlit is installed and working!')"
+```
+Exporting the Environment
+
+To share the environment with teammates or set it up on another machine:
+
+```bash
+mamba env export > environment.yml
+```
+
+This creates a YAML file that can be used to replicate the environment
+
+```bash
+mamba env create -f environment.yml
+```
+Automating Usage with a Script
+
+For ease of use, you can automate these steps by adding a script (run.sh) to your project:
+```bash
+#!/bin/bash
+source activate team4_env
+cd /path/to/your/application
+streamlit run app.py
+```
+
+Make it executable:
+
+```bash
+chmod +x run.sh
+```
+Now, you can simply run the script:
+```bash
+./run.sh
+```
 
 ## Troubleshooting
 
