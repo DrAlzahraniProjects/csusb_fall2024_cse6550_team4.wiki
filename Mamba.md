@@ -9,31 +9,28 @@
  
 ## Installation
 
-To set up the project environment using Docker and Mamba, follow these detailed steps:
-
-
-- *Docker*: Ensure Docker is installed on your machine. Docker is essential for creating isolated environments and managing dependencies efficiently. You can download Docker from the [Docker website](https://www.docker.com/get-started). Follow the installation instructions specific to your operating system (Windows, macOS, or Linux).
+To set up the project environment using Docker and Mamba, follow these detailed steps
 
 ### Step-by-Step Installation
 - *Clone the Repository*:
    - Use Git to clone the project repository from your version control system. Replace <repository_url> with the actual URL of your repository.
-   bash
+ ```bash
    git clone <repository_url>
    cd <repository_directory>
-   
+ ```
 
 - *Build the Docker Image*:
    - Navigate into the cloned repository directory and use the provided Dockerfile to build the Docker image. This process compiles all necessary dependencies and sets up the environment as defined in the Dockerfile.
-   bash
+ ```bash
    docker build -t my_mamba_project .
-   
+ ```  
 
 - *Run the Docker Container*:
    - After successfully building the image, run the container. The command below maps the container's ports to your local machine, allowing you to access the applications running inside the container.
-   bash
+  ``` bash
    docker run -p 5004:5004 -p 6004:6004 my_mamba_project
-   
-- Where Mamba is Used
+  ``` 
+###Where Mamba is Used
 
  - Mamba is utilized in the Dockerfile to create a new environment and install dependencies efficiently. The specific commands are
   
@@ -59,7 +56,7 @@ ENV PATH="/opt/conda/envs/team4_env/bin:$PATH"
 ```
 This ensures that any executable installed in the team4_env Conda environment will be prioritized and can be accessed directly without requiring a fully qualified path.
 
-- Where Mamba is Used
+### Where Mamba is Used
 
 - *Package Installation*:
 The mamba package manager, a fast and efficient alternative to conda, is utilized for package management in the Dockerfile. Its primary purpose is to ensure a quick and reliable setup of the environment
@@ -110,7 +107,7 @@ RUN source activate team4_env && mamba install --yes streamlit jupyter langchain
 ```
 Here, source activate team4_env activates the environment to ensure the libraries are installed in the correct context. This command allows adding tools like Streamlit for building interactive web apps, Jupyter for interactive development, and LangChain for advanced workflows. Additional libraries can be added to this command as needed.
 
-- Where Mamba is Used
+### Where Mamba is Used
 
 Mamba is integral to the implementation process and is utilized for managing dependencies efficiently. Its usage is highlighted in several key steps
 
@@ -185,7 +182,7 @@ mamba env export > environment.yml
 ```
 This creates a YAML file that can be used to recreate the environment on another machine, ensuring consistency across development setups.
 
-- Where Mamba is Used
+### Where Mamba is Used
 
 Mamba is employed extensively in managing and maintaining the application’s environment and dependencies. It provides a streamlined experience in multiple scenarios
 
@@ -272,7 +269,7 @@ If the issue persists, check the actual PATH value during runtime
 ```bash
 echo $PATH
 ```
-- Where Mamba is Used
+### Where Mamba is Used
 
 Mamba plays a pivotal role in minimizing errors and enhancing efficiency during dependency management. It is specifically utilized for
 
