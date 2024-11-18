@@ -4,7 +4,6 @@
 - Implementation
 - Usage
 - Troubleshooting
-- Best practices
 
 ### Installation
 #### Prerequisites
