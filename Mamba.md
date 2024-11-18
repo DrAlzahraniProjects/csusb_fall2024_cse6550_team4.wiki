@@ -42,6 +42,7 @@ To set up the project environment using Docker and Mamba, follow these detailed 
 ```bash
   RUN mamba install --name team4_env --yes --file requirements.txt && mamba clean --all -f -y
 ```  
+![image](https://github.com/user-attachments/assets/a1762884-db81-4fed-ab5a-77decfd70247)
   This command installs the required packages listed in the requirements.txt file into the team4_env environment. The mamba clean command is used to remove unnecessary files after installation to save space.
 
 ## Configuration
@@ -55,6 +56,7 @@ The Dockerfile includes a section to configure environment variables critical fo
 ```bash
 ENV PATH="/opt/conda/envs/team4_env/bin:$PATH"
 ```
+![image](https://github.com/user-attachments/assets/13cc9c7f-42c3-4578-be7c-46a8e6826ddd)
 This ensures that any executable installed in the team4_env Conda environment will be prioritized and can be accessed directly without requiring a fully qualified path.
 
 ### Where Mamba is Used
@@ -89,6 +91,7 @@ Mamba is used to create a new Conda environment named team4_env, specifying Pyth
 ```bash
 RUN mamba create -n team4_env python=3.11 -y
 ```
+![image](https://github.com/user-attachments/assets/02af4703-ac50-4472-85c0-7a83dae01b81)
 The -y flag is used to automatically confirm the installation, streamlining the Docker build process.
 
 - *Install Packages*
@@ -98,6 +101,7 @@ Necessary packages are installed into the team4_env environment from the require
 ```bash
 RUN mamba install --name team4_env --yes --file requirements.txt
 ```
+![image](https://github.com/user-attachments/assets/6f26cde4-e0d0-4189-a8ad-5988e01fa894)
 Mamba ensures efficient dependency resolution and package installation, making it a preferred choice over Conda for this step.
 
 - *Additional Libraries*
@@ -106,6 +110,7 @@ Extra libraries are installed directly into the team4_env environment using Mamb
 ```bash
 RUN source activate team4_env && mamba install --yes streamlit jupyter langchain ...
 ```
+![image](https://github.com/user-attachments/assets/38c305b2-dbd2-47b7-9fa9-d993813a5270)
 Here, source activate team4_env activates the environment to ensure the libraries are installed in the correct context. This command allows adding tools like Streamlit for building interactive web apps, Jupyter for interactive development, and LangChain for advanced workflows. Additional libraries can be added to this command as needed.
 
 ### Where Mamba is Used
@@ -117,12 +122,14 @@ Mamba is integral to the implementation process and is utilized for managing dep
 ```bash
 RUN mamba create -n team4_env python=3.11 -y
 ```
+![image](https://github.com/user-attachments/assets/02af4703-ac50-4472-85c0-7a83dae01b81)
 This creates a lightweight, isolated environment with the specified Python version.
 
 ### Dependency Installation
 ```bash
 RUN mamba install --name team4_env --yes --file requirements.txt
 ```
+![image](https://github.com/user-attachments/assets/6f26cde4-e0d0-4189-a8ad-5988e01fa894)
 Here, Mamba reads the dependencies from requirements.txt and installs them with optimized speed and reliability.
 
 ### Adding Additional Libraries
@@ -130,6 +137,7 @@ Here, Mamba reads the dependencies from requirements.txt and installs them with 
 ```bash
 RUN source activate team4_env && mamba install --yes streamlit jupyter langchain ...
 ```
+![image](https://github.com/user-attachments/assets/38c305b2-dbd2-47b7-9fa9-d993813a5270)
 Mamba’s speed and robustness reduce installation time, ensuring the additional tools are installed seamlessly.
 
 By leveraging Mamba, the implementation process benefits from significant time savings during the Docker build, while maintaining a reproducible and consistent environment.
@@ -146,6 +154,7 @@ Before running the application, ensure the team4_env environment is activated. U
 ```bash
 source activate team4_env
 ```
+![image](https://github.com/user-attachments/assets/539c138f-f4e6-4750-985f-59b15e0623e3)
 This ensures all necessary dependencies are correctly loaded.
 
 - *Navigate to the Application Directory*:
@@ -165,7 +174,7 @@ Use a command tailored to the project’s main application. For example:
 ```bash
 streamlit run app.py
 ```
-
+![image](https://github.com/user-attachments/assets/afeeedb8-23d2-4d94-bce7-7e47912db87c)
 This will launch the app in your default browser, accessible at the URL displayed in the terminal (e.g., http://localhost:8501).
 
 - *To start a Jupyter Notebook*:
@@ -263,6 +272,7 @@ This command updates dependencies to resolve conflicts while ensuring compatibil
 ```bash
 RUN echo "source activate team4_env" >> ~/.bashrc
 ```
+![image](https://github.com/user-attachments/assets/aa318b2b-a862-490a-b37a-bc0e13dda6b4)
 This appends the activation command to the .bashrc file, ensuring the environment is activated by default in new terminal sessions.
 
  - For immediate troubleshooting, you can manually activate the environment within a running container using
@@ -287,7 +297,7 @@ If binaries installed via Mamba are not recognized (e.g., streamlit not found), 
 ```bash
 ENV PATH="/opt/conda/envs/team4_env/bin:$PATH"
 ```
-
+![image](https://github.com/user-attachments/assets/5034c688-3c67-4cc3-aa5e-36ebd3ecedd0)
 If the issue persists, check the actual PATH value during runtime
 
 ```bash
