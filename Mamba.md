@@ -30,7 +30,7 @@ To set up the project environment using Docker and Mamba, follow these detailed 
   ``` bash
    docker run -p 5004:5004 -p 6004:6004 my_mamba_project
   ``` 
-###Where Mamba is Used
+### Where Mamba is Used
 
  - Mamba is utilized in the Dockerfile to create a new environment and install dependencies efficiently. The specific commands are
   
