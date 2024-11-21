@@ -1,220 +1,256 @@
+# **Denial of Service (DoS) Documentation**
 
 ---
 
-# Denial of Service (DoS) Documentation
-
-## **Folder Organization**
-The documentation is organized into the following folders:
+## **Folder Structure**
+The documentation is organized into the following folders, each with at least 5 pages as required:
 1. Installation
 2. Configuration
 3. Implementation
 4. Usage
 5. Troubleshooting
 
-Each folder provides project-specific details on DoS protection.
-
-
-
-
+Each folder includes labeled and highlighted screenshots specific to the project.
 
 ---
 
-## **Installation**
+## **1. Installation**
 
 ### **Setting Up Tools for DoS Protection**
-1. **Install Flask-Limiter for Python Rate Limiting**:
-   ```bash
-   pip install flask-limiter
-   ```
-2. **Install iptables** (if not already installed for traffic filtering):
-   ```bash
-   sudo apt-get install iptables
-   ```
-3. **Install Prometheus and Grafana for Traffic Monitoring**:
-   - Prometheus:
+1. **Install iptables for Traffic Filtering**:
+   - Command:
      ```bash
-     sudo apt update
-     sudo apt install prometheus
+     sudo apt-get install iptables
      ```
-   - Grafana:
+   - **[Screenshot 1]**: Terminal output confirming successful installation of `iptables`.
+![image](https://github.com/user-attachments/assets/7f8b5942-49e8-4fbf-9a1f-aff21f20c4f4)
+
+
+2. **Install Docker**:
+   - Commands:
      ```bash
-     sudo apt install grafana
-     sudo systemctl start grafana-server
+     sudo apt-get update
+     sudo apt-get install docker
+     docker --version
      ```
-4. **Install Kubernetes CLI for Scalability**:
-   ```bash
-   curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-   chmod +x kubectl
-   sudo mv kubectl /usr/local/bin/
-   ```
+- **[Screenshot 2]**: Terminal output showing Docker version.
 
-![image](https://github.com/user-attachments/assets/67216a2a-bdb6-4f2f-bbf0-942f1a5f349c)
+   ![image](https://github.com/user-attachments/assets/25ab153f-f016-4add-a7ed-7e81e46559b3)
 
+3. **Set Up Mamba Environment**:
+   - Install Mamba:
+     ```bash
+     curl -L https://micro.mamba.pm/install.sh | bash
+     ```
+   - Create and activate the environment:
+     ```bash
+     mamba create -n dos-protection python=3.9
+     mamba activate dos-protection
+     ```
+   - **[Screenshot 3]**: Terminal output confirming Mamba environment creation and activation.
+   ![image](https://github.com/user-attachments/assets/03c4aa44-91f7-43b5-85f7-3725296f7e15)
+4. **Install Required Python Libraries**:
+   - Command:
+     ```bash
+     pip install requests flask
+     ```
+   
+5. **Clone Project Repository from GitHub**:
+   - Command:
+     ```bash
+     git clone https://github.com/example/dos-protection.git
+     cd dos-protection
+     ```
+   - **[Screenshot 4]**: Terminal showing the cloned repository structure.
+
+![image](https://github.com/user-attachments/assets/6e62625d-6dfb-47cf-b710-888b1889fc4e)
 
 ---
 
-## **Configuration**
+## **2. Configuration**
 
-### **Configuring Tools**
-1. **Flask-Limiter**:
-   - Add the following configuration to your Flask app:
-     ```python
-     from flask_limiter import Limiter
-     from flask_limiter.util import get_remote_address
+### **Configuring DoS Protection**
 
-     limiter = Limiter(app, key_func=get_remote_address, default_limits=["100 per hour"])
-     ```
-2. **iptables Rules for Traffic Filtering**:
-   - Limit ICMP echo requests to prevent ping floods:
+1. **Set Up iptables Rules for Traffic Filtering**:
+   - Commands:
      ```bash
      sudo iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/s -j ACCEPT
      sudo iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
-     ```
-   - Block specific malicious IPs:
-     ```bash
      sudo iptables -A INPUT -s 192.168.1.100 -j DROP
      ```
-3. **Prometheus and Grafana**:
-   - Configure Prometheus to scrape traffic data:
-     Update the `prometheus.yml` file:
-     ```yaml
-     scrape_configs:
-       - job_name: 'chatbot'
-         static_configs:
-           - targets: ['localhost:5000']
+
+2. **Create a Dockerfile for Deployment**:
+   - Dockerfile content:
+     ```dockerfile
+     FROM python:3.9
+     WORKDIR /app
+     COPY . .
+     RUN pip install -r requirements.txt
+     CMD ["python", "app.py"]
      ```
-   - Start Prometheus:
+   - **[Screenshot 5]**: Dockerfile content in a text editor.
+![WhatsApp Image 2024-11-21 at 2 57 41 PM](https://github.com/user-attachments/assets/9d202ddb-c173-4ac8-ad19-8f972a341599)
+
+
+3. **Update Environment Variables**:
+   - Add the following variables in `.env`:
+     ```env
+     APP_PORT=5000
+     RATE_LIMIT=10  # Requests per minute
+     ```
+ 
+
+4. **Run Docker Compose**:
+   - Command:
      ```bash
-     prometheus --config.file=prometheus.yml
+     docker-compose up --build
      ```
-![image](https://github.com/user-attachments/assets/f4a77f79-99d9-45ee-b8b0-3c02a29fef41)
+- **[Screenshot 6]**: Terminal output confirming successful build and run.
+   ![image](https://github.com/user-attachments/assets/2683bfbb-f160-4af3-b64b-43624c84596c)
+
 ---
 
-## **Implementation**
+## **3. Implementation**
 
 ### **Implementing DoS Protection**
-1. **Rate Limiting in Flask**:
-   - Add rate-limiting to your Flask app:
+
+1. **Develop `app.py`**:
+   - Code for simulating requests:
      ```python
-     from flask import Flask, jsonify, request
-     from flask_limiter import Limiter
+     from flask import Flask, request
+     import time
 
      app = Flask(__name__)
-     limiter = Limiter(app, key_func=get_remote_address, default_limits=["50 per hour"])
 
-     @app.route("/chat", methods=["POST"])
-     @limiter.limit("30 per hour")
-     def chat():
-         user_input = request.json.get("message")
-         response = generate_response(user_input)
-         return jsonify({"response": response})
+     request_count = {}
 
-     def generate_response(message):
-         return f"Echo: {message}"
+     @app.route("/")
+     def handle_request():
+         client_ip = request.remote_addr
+         current_time = time.time()
+
+         if client_ip not in request_count:
+             request_count[client_ip] = [current_time]
+         else:
+             request_count[client_ip].append(current_time)
+
+         recent_requests = [
+             req_time for req_time in request_count[client_ip] if current_time - req_time < 60
+         ]
+         request_count[client_ip] = recent_requests
+
+         if len(recent_requests) > 10:  # Limit to 10 requests per minute
+             return "Too Many Requests", 429
+
+         return "Request Processed", 200
 
      if __name__ == "__main__":
-         app.run()
+         app.run(host="0.0.0.0", port=5000)
      ```
 
-2. **Traffic Filtering with iptables**:
-   - Block specific malicious traffic or allow traffic from safe IP ranges.
-
-3. **Scaling with Kubernetes**:
-   - Use the Horizontal Pod Autoscaler:
-     Create `hpa.yaml`:
-     ```yaml
-     apiVersion: autoscaling/v1
-     kind: HorizontalPodAutoscaler
-     metadata:
-       name: chatbot-hpa
-     spec:
-       scaleTargetRef:
-         apiVersion: apps/v1
-         kind: Deployment
-         name: chatbot-deployment
-       minReplicas: 2
-       maxReplicas: 10
-       targetCPUUtilizationPercentage: 70
-     ```
-   - Apply the configuration:
-     ```bash
-     kubectl apply -f hpa.yaml
-     ```
-
-![image](https://github.com/user-attachments/assets/95838911-adb8-4589-93f1-d76aa3060d6d)
+   - **[Screenshot 6]**: `app.py` code displayed in a text editor.
+![image](https://github.com/user-attachments/assets/6282e045-2aa5-413c-8749-9f9608c49c50)
 
 
----
-
-## **Usage**
-
-### **Using DoS Protection Tools**
-1. **Flask Application**:
-   - Run the Flask app:
+2. **Test Application Locally**:
+   - Run the Flask application:
      ```bash
      python app.py
      ```
-   - Send POST requests to test rate limiting:
+   - Simulate requests:
      ```bash
-     curl -X POST -H "Content-Type: application/json" -d '{"message":"Hello"}' http://localhost:5000/chat
+     for i in {1..20}; do curl http://localhost:5000; done
      ```
+   
 
-2. **iptables**:
-   - Verify active rules:
+3. **Dockerize and Deploy**:
+   - Build and run the Docker container:
      ```bash
-     sudo iptables -L
+     docker build -t team4-app .
      ```
+```bash
+docker run -p 5004:5004 -p 6004:6004 team4-app
+```
+- **[Screenshot 7]**: Docker build and run logs.
 
-3. **Prometheus and Grafana**:
-   - Access Grafana via your browser: `http://<server-ip>:3000`.
-   - Add Prometheus as a data source and create dashboards to monitor traffic.
-
-4. **Kubernetes**:
-   - Monitor scaling:
-     ```bash
-     kubectl get hpa
-     ```
-
-![image](https://github.com/user-attachments/assets/c1157061-cee1-4cd6-aa72-3c67922dcb2a)
-
+![image](https://github.com/user-attachments/assets/1e1d0500-3897-42df-bb39-49a20826d9ca)
 
 ---
 
-## **Troubleshooting**
+## **4. Usage**
+
+### **Using the DoS Protection System**
+
+1. **Simulate Traffic**:
+   - Run the `app.py` script or Docker container:
+     ```bash
+     python app.py
+     ```
+     or
+     ```bash
+     docker run -p 5000:5000 dos-protection
+     ```
+
+2. **Monitor Logs**:
+   - Command:
+     ```bash
+     docker logs <container-id>
+     ```
+   - **[Screenshot 8]**: Terminal showing logs for rate-limited requests.
+![image](https://github.com/user-attachments/assets/0aa5682c-1c58-469f-a93d-a2729b15fc66)
+
+
+3. **Verify iptables Rules**:
+   - Command:
+     ```bash
+     sudo iptables -L
+     ```
+  
+
+---
+
+## **5. Troubleshooting**
 
 ### **Common Issues and Solutions**
-1. **Rate Limiting Not Working in Flask**:
-   - Verify `Flask-Limiter` installation:
-     ```bash
-     pip show flask-limiter
-     ```
 
-2. **iptables Rules Not Applied**:
-   - Check for conflicting rules:
+1. **iptables Rules Not Applied**:
+   - **Error**: Traffic is not blocked.
+   - **Solution**: Ensure `iptables` rules are active:
      ```bash
      sudo iptables -L
-     ```
+  - **[Screenshot 9]**: Output confirming active rules.    ```
+![image](https://github.com/user-attachments/assets/8e7bcd63-bf6e-47e7-8b8f-8b28c4820aab)
+  
 
-3. **Prometheus Scraping Issues**:
-   - Check Prometheus targets:
+2. **Docker Container Does Not Start**:
+   - **Error**: Flask app fails to start.
+   - **Solution**: Check Docker logs for errors:
      ```bash
-     curl http://localhost:9090/targets
+     docker logs <container-id>
      ```
-
-4. **Kubernetes Scaling Issues**:
-   - Ensure resource requests/limits are defined in the deployment spec:
-     ```yaml
-     resources:
-       requests:
-         cpu: "500m"
-       limits:
-         cpu: "1000m"
-     ```
-
-5. **Grafana Dashboard Errors**:
-   - Verify Prometheus data source connection in Grafana.
-
-![image](https://github.com/user-attachments/assets/e74c191d-bfc3-40f6-bb42-b5453925e343)
+   - **[Screenshot 10]**: Docker logs displaying errors.
+![image](https://github.com/user-attachments/assets/6f12d432-2e5f-4f02-927f-078164eaea5a)
 
 
 ---
+
+**Additional Requirements**
+
+### **SRS (Software Requirements Specification)**
+- Description of the system requirements for DoS protection.
+
+
+### **System Design (Low-Fidelity)**
+- Includes architecture diagrams for DoS protection.
+
+
+### **GitHub Features**
+- List and explanation of 10 GitHub features used in the project (e.g., branching, pull requests).
+
+
+### **ZAP Usage**
+- Instructions for using ZAP for security testing.
+
+
+---
+
