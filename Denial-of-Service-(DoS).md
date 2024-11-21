@@ -1,18 +1,16 @@
-Here’s the updated **Denial of Service (DoS) Documentation** without NGINX, tailored to your project setup:
 
 ---
 
 # Denial of Service (DoS) Documentation
 
-## **Folder Organization**
-The documentation is organized into the following folders:
+## Table of content
 1. Installation
 2. Configuration
 3. Implementation
 4. Usage
 5. Troubleshooting
 
-Each folder provides project-specific details on DoS protection.
+
 
 ---
 
