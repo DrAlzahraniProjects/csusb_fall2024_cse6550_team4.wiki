@@ -3,12 +3,17 @@
 
 # Denial of Service (DoS) Documentation
 
-## Table of content
+## **Folder Organization**
+The documentation is organized into the following folders:
 1. Installation
 2. Configuration
 3. Implementation
 4. Usage
 5. Troubleshooting
+
+Each folder provides project-specific details on DoS protection.
+
+
 
 
 
