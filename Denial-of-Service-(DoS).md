@@ -1,190 +1,217 @@
-# Denial of Service (DoS) Documentation
-
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Types of DoS Attacks](#types-of-dos-attacks)
-   - [Volume-Based Attacks](#volume-based-attacks)
-   - [Protocol Attacks](#protocol-attacks)
-   - [Application Layer Attacks](#application-layer-attacks)
-3. [Impact of DoS Attacks](#impact-of-dos-attacks)
-4. [Mitigation Strategies](#mitigation-strategies)
-   - [Network-Level Mitigations](#network-level-mitigations)
-   - [Application-Level Mitigations](#application-level-mitigations)
-5. [DoS Protection for Our Chatbot](#dos-protection-for-our-chatbot)
-   - [Rate Limiting](#rate-limiting)
-   - [Traffic Filtering](#traffic-filtering)
-   - [Scalability](#scalability)
-6. [Best Practices](#best-practices)
+Here’s the updated **Denial of Service (DoS) Documentation** without NGINX, tailored to your project setup:
 
 ---
 
-## Introduction
+# Denial of Service (DoS) Documentation
 
-A **Denial of Service (DoS)** attack aims to make a service unavailable by overwhelming it with excessive requests. For our chatbot project, protecting against DoS attacks ensures reliability and availability for users.
+## **Folder Organization**
+The documentation is organized into the following folders:
+1. Installation
+2. Configuration
+3. Implementation
+4. Usage
+5. Troubleshooting
 
-## Types of DoS Attacks
+Each folder provides project-specific details on DoS protection.
 
-### Volume-Based Attacks
+---
 
-Overwhelm network bandwidth with high traffic volume.
+## **Installation**
 
-- **ICMP Flood:** Excessive ping requests.
-- **UDP Flood:** High number of UDP packets.
+### **Setting Up Tools for DoS Protection**
+1. **Install Flask-Limiter for Python Rate Limiting**:
+   ```bash
+   pip install flask-limiter
+   ```
+2. **Install iptables** (if not already installed for traffic filtering):
+   ```bash
+   sudo apt-get install iptables
+   ```
+3. **Install Prometheus and Grafana for Traffic Monitoring**:
+   - Prometheus:
+     ```bash
+     sudo apt update
+     sudo apt install prometheus
+     ```
+   - Grafana:
+     ```bash
+     sudo apt install grafana
+     sudo systemctl start grafana-server
+     ```
+4. **Install Kubernetes CLI for Scalability**:
+   ```bash
+   curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+   chmod +x kubectl
+   sudo mv kubectl /usr/local/bin/
+   ```
 
-### Protocol Attacks
+![image](https://github.com/user-attachments/assets/67216a2a-bdb6-4f2f-bbf0-942f1a5f349c)
 
-Exhaust server resources or intermediate devices.
 
-- **SYN Flood:** Incomplete TCP handshakes.
-- **Ping of Death:** Malformed packets causing crashes.
+---
 
-### Application Layer Attacks
+## **Configuration**
 
-Target specific applications to drain resources.
+### **Configuring Tools**
+1. **Flask-Limiter**:
+   - Add the following configuration to your Flask app:
+     ```python
+     from flask_limiter import Limiter
+     from flask_limiter.util import get_remote_address
 
-- **HTTP Flood:** Numerous HTTP requests.
-- **Slowloris:** Maintains many open connections with partial requests.
+     limiter = Limiter(app, key_func=get_remote_address, default_limits=["100 per hour"])
+     ```
+2. **iptables Rules for Traffic Filtering**:
+   - Limit ICMP echo requests to prevent ping floods:
+     ```bash
+     sudo iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/s -j ACCEPT
+     sudo iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
+     ```
+   - Block specific malicious IPs:
+     ```bash
+     sudo iptables -A INPUT -s 192.168.1.100 -j DROP
+     ```
+3. **Prometheus and Grafana**:
+   - Configure Prometheus to scrape traffic data:
+     Update the `prometheus.yml` file:
+     ```yaml
+     scrape_configs:
+       - job_name: 'chatbot'
+         static_configs:
+           - targets: ['localhost:5000']
+     ```
+   - Start Prometheus:
+     ```bash
+     prometheus --config.file=prometheus.yml
+     ```
+![image](https://github.com/user-attachments/assets/f4a77f79-99d9-45ee-b8b0-3c02a29fef41)
+---
 
-## Impact of DoS Attacks
+## **Implementation**
 
-- **Service Downtime:** Unavailability of the chatbot.
-- **Financial Loss:** Revenue loss and mitigation costs.
-- **Reputation Damage:** Loss of user trust.
-- **Resource Drain:** Diverted IT resources.
+### **Implementing DoS Protection**
+1. **Rate Limiting in Flask**:
+   - Add rate-limiting to your Flask app:
+     ```python
+     from flask import Flask, jsonify, request
+     from flask_limiter import Limiter
 
-## Mitigation Strategies
+     app = Flask(__name__)
+     limiter = Limiter(app, key_func=get_remote_address, default_limits=["50 per hour"])
 
-### Network-Level Mitigations
+     @app.route("/chat", methods=["POST"])
+     @limiter.limit("30 per hour")
+     def chat():
+         user_input = request.json.get("message")
+         response = generate_response(user_input)
+         return jsonify({"response": response})
 
-- **Firewalls & IDS:** Detect and block suspicious traffic.
-  
-  **Example: Limit ICMP requests with iptables:**
-  
-  ```bash
-  sudo iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/s -j ACCEPT
-  sudo iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
+     def generate_response(message):
+         return f"Echo: {message}"
 
-## Rate Limiting: Restrict number of requests per IP
+     if __name__ == "__main__":
+         app.run()
+     ```
 
-### Example: Limit SSH with UFW:
-```bash
-sudo ufw limit ssh/tcp
-```
-## Traffic Filtering: Block malicious IPs
+2. **Traffic Filtering with iptables**:
+   - Block specific malicious traffic or allow traffic from safe IP ranges.
 
-### Example: Block an IP address:
-```bash
-sudo iptables -A INPUT -s 192.168.1.100 -j DROP
-```
-## Application-Level Mitigations
+3. **Scaling with Kubernetes**:
+   - Use the Horizontal Pod Autoscaler:
+     Create `hpa.yaml`:
+     ```yaml
+     apiVersion: autoscaling/v1
+     kind: HorizontalPodAutoscaler
+     metadata:
+       name: chatbot-hpa
+     spec:
+       scaleTargetRef:
+         apiVersion: apps/v1
+         kind: Deployment
+         name: chatbot-deployment
+       minReplicas: 2
+       maxReplicas: 10
+       targetCPUUtilizationPercentage: 70
+     ```
+   - Apply the configuration:
+     ```bash
+     kubectl apply -f hpa.yaml
+     ```
 
-### Load Balancing: Distribute traffic across multiple servers
+![image](https://github.com/user-attachments/assets/95838911-adb8-4589-93f1-d76aa3060d6d)
 
-#### Example: NGINX Load Balancer:
-```nginx
-http {
-    upstream chatbot_servers {
-        server chatbot1.example.com;
-        server chatbot2.example.com;
-    }
 
-    server {
-        listen 80;
-        location / {
-            proxy_pass http://chatbot_servers;
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-        }
-    }
-}
-```
-## Caching: Serve cached responses to reduce load
+---
 
-### Example: Enable caching in NGINX:
-```nginx
-http {
-    proxy_cache_path /tmp/nginx_cache levels=1:2 keys_zone=my_cache:10m max_size=10g inactive=60m;
+## **Usage**
 
-    server {
-        listen 80;
-        location / {
-            proxy_cache my_cache;
-            proxy_pass http://chatbot_backend;
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_cache_valid 200 10m;
-        }
-    }
-}
-```
-## Web Application Firewalls (WAF): Protect against application-layer attacks.
+### **Using DoS Protection Tools**
+1. **Flask Application**:
+   - Run the Flask app:
+     ```bash
+     python app.py
+     ```
+   - Send POST requests to test rate limiting:
+     ```bash
+     curl -X POST -H "Content-Type: application/json" -d '{"message":"Hello"}' http://localhost:5000/chat
+     ```
 
-## DoS Protection for Our Chatbot
+2. **iptables**:
+   - Verify active rules:
+     ```bash
+     sudo iptables -L
+     ```
 
-### Rate Limiting: Control the number of requests per user/IP
+3. **Prometheus and Grafana**:
+   - Access Grafana via your browser: `http://<server-ip>:3000`.
+   - Add Prometheus as a data source and create dashboards to monitor traffic.
 
-#### Example: Implement Flask-Limiter in Python
-```python
-from flask import Flask, request, jsonify
-from flask_limiter import Limiter
-from flask_limiter.util import get_remote_address
+4. **Kubernetes**:
+   - Monitor scaling:
+     ```bash
+     kubectl get hpa
+     ```
 
-app = Flask(__name__)
-limiter = Limiter(app, key_func=get_remote_address, default_limits=["100 per hour"])
+![image](https://github.com/user-attachments/assets/c1157061-cee1-4cd6-aa72-3c67922dcb2a)
 
-@app.route("/chat", methods=["POST"])
-@limiter.limit("50 per hour")
-def chat():
-    user_input = request.json.get("message")
-    response = generate_chat_response(user_input)
-    return jsonify({"response": response})
 
-def generate_chat_response(message):
-    return f"Echo: {message}"
+---
 
-if __name__ == "__main__":
-    app.run()
-```
+## **Troubleshooting**
 
-## Traffic Filtering: Block malicious traffic before it reaches the server
+### **Common Issues and Solutions**
+1. **Rate Limiting Not Working in Flask**:
+   - Verify `Flask-Limiter` installation:
+     ```bash
+     pip show flask-limiter
+     ```
 
-### Example: Whitelist IPs in NGINX
-```nginx
-server {
-    listen 80;
-    location /chat {
-        allow 192.168.1.0/24;
-        deny all;
-        proxy_pass http://chatbot_backend;
-    }
-}
-```
+2. **iptables Rules Not Applied**:
+   - Check for conflicting rules:
+     ```bash
+     sudo iptables -L
+     ```
 
-Scalability
-Ensure infrastructure can handle traffic spikes.
+3. **Prometheus Scraping Issues**:
+   - Check Prometheus targets:
+     ```bash
+     curl http://localhost:9090/targets
+     ```
 
-Example: Kubernetes Horizontal Pod Autoscaler:
+4. **Kubernetes Scaling Issues**:
+   - Ensure resource requests/limits are defined in the deployment spec:
+     ```yaml
+     resources:
+       requests:
+         cpu: "500m"
+       limits:
+         cpu: "1000m"
+     ```
 
-```yaml
-Copy code
-apiVersion: autoscaling/v1
-kind: HorizontalPodAutoscaler
-metadata:
-  name: chatbot-hpa
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: chatbot-deployment
-  minReplicas: 2
-  maxReplicas: 10
-  targetCPUUtilizationPercentage: 70
-```
+5. **Grafana Dashboard Errors**:
+   - Verify Prometheus data source connection in Grafana.
 
-## Best Practices
+![image](https://github.com/user-attachments/assets/e74c191d-bfc3-40f6-bb42-b5453925e343)
 
-- **Monitor Traffic**: Use tools like Prometheus and Grafana.
-- **Regular Updates**: Keep systems patched and updated.
-- **Redundancy**: Implement failover systems.
-- **Incident Response**: Have a plan for responding to attacks.
 
+---
