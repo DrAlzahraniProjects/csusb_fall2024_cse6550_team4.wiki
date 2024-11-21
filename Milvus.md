@@ -33,17 +33,52 @@ Start the Milvus container with the following:
 docker run -d --name milvus-server -p 19530:19530 milvusdb/milvus:latest
 ```
 
-## 2. Configuration  
-Milvus requires setting up a server to handle vector storage and search. The recommended setup involves using Docker to ensure compatibility and ease of deployment.
+![1](https://drive.google.com/uc?export=download&id=1GtqayOmYee0gck2im_FwG7s1xeBUbH-i)
 
-### Setting Up Milvus Environment  
-The preferred method for setting up Milvus is through Docker. Use the commands below to pull the Milvus Docker image and run it as a container:
+**Milvus container is up and running with the container id as shown in figure**
+
+## 2. Configuration
+
+### Environment Variables
+To ensure proper operation, configure environment variables for the project. Create a `.env` file in the project root directory or update it if already existing with the following content:
 
 ```bash
-# Pull the Milvus Docker image
-docker pull milvusdb/milvus
+MILVUS_HOST=localhost
+MILVUS_PORT=19530
 ```
 
+### Connecting to Milvus
+Use the `pymilvus` library to connect to the Milvus server:
+```python
+from pymilvus import connections
+
+connections.connect(host="localhost", port="19530")
+```
+
+This establishes communication between your Python application and the Milvus server.
+
+### Collection Schema
+Define the schema for your collection, specifying field names, types, and properties:
+
+```python
+from pymilvus import CollectionSchema, FieldSchema, DataType
+
+field_id = FieldSchema(name="id", dtype=DataType.INT64, is_primary=True)
+field_vector = FieldSchema(name="vector", dtype=DataType.FLOAT_VECTOR, dim=128)
+schema = CollectionSchema(fields=[field_id, field_vector])
+```
+
+This schema ensures that your collection supports vector storage and retrieval.
+
+### Collection Creation
+Create a new collection using the defined schema:
+
+```python
+from pymilvus import Collection
+
+collection = Collection(name="example_collection", schema=schema)
+print("Collection created successfully!")
+```
 
 ## 3. Implementation  
 After setting up Milvus, you can create and manage collections, which are used to store vector data for fast and efficient retrieval.
