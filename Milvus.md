@@ -4,23 +4,34 @@ _Last edited by csusb_fall2024_cse6550_team4_
 
 ---
 
-## Table of Contents  
-1. [Installation](#installation)  
+## Table of Contents
+1. [Installation](#installation)
 2. [Configuration](#configuration)
-3. [Implementation](#implementation)  
-4. [Usage](#usage)  
-5. [Troubleshooting](#troubleshooting)  
+3. [Implementation](#implementation)
+4. [Usage](#usage)
+5. [Troubleshooting](#troubleshooting)
 
 ---
 
-## 1. Installation  
-To use Milvus, install the required libraries, including `pymilvus`, which allows Python applications to communicate with a Milvus server. Run the following command to install it:
+## 1. Installation
 
+### Step 1: Install Docker
+Milvus requires Docker for containerized deployment. Follow these steps:
+1. Download Docker from [Docker Official Site](https://www.docker.com/).
+2. Install and ensure Docker Desktop is running.
+
+### Step 2: Pull the Milvus Docker Image
+Run the following command to pull the Milvus image:
 ```bash
-pip install pymilvus
+docker pull milvusdb/milvus:latest
 ```
 
-![1](https://drive.google.com/uc?export=download&id=1GtqayOmYee0gck2im_FwG7s1xeBUbH-i)
+### Step 3: Run Milvus Container
+Start the Milvus container with the following:
+
+```bash
+docker run -d --name milvus-server -p 19530:19530 milvusdb/milvus:latest
+```
 
 ## 2. Configuration  
 Milvus requires setting up a server to handle vector storage and search. The recommended setup involves using Docker to ensure compatibility and ease of deployment.
@@ -33,12 +44,6 @@ The preferred method for setting up Milvus is through Docker. Use the commands b
 docker pull milvusdb/milvus
 ```
 
-```bash
-# Start the Milvus container
-docker run -d --name milvus-server -p 19530:19530 milvusdb/milvus
-```
-
-This will download the Milvus image and start it on port 19530, enabling connections to the Milvus server.
 
 ## 3. Implementation  
 After setting up Milvus, you can create and manage collections, which are used to store vector data for fast and efficient retrieval.
