@@ -39,6 +39,8 @@ Purpose of an Architecture Diagram
 
 ![Screenshot 2024-11-22 124029](https://github.com/user-attachments/assets/f5e69a35-4a63-4024-b08a-0c30ca4df91c)
 
+Architecture Diagram: https://www.figma.com/board/D7gjVDpsRz3lLObWokIecz/SE-Diagram?node-id=0-1&node-type=canvas&t=nkKLsx5S1JZ0mm5G-0
+
 ## Conclusion
 
 Low-fidelity design and iterative prototyping are critical to building user-centric applications like the research paper chatbot. By focusing on the foundational structure and functionality, the project ensures efficient collaboration and adaptability. The chatbot's modular architecture enables scalability and future enhancements, keeping it relevant for evolving user needs.
