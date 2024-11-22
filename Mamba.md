@@ -16,6 +16,7 @@ The Dockerfile begins by specifying the base image, which acts as the foundation
 ```bash
 FROM continuumio/miniconda3
 ```
+![Screenshot 2024-11-21 212148](https://github.com/user-attachments/assets/30f49d43-191e-4605-a192-8a0a999f65c3)
 
 ### System Dependencies
 After specifying the base image, the Dockerfile installs necessary system dependencies. These dependencies are essential for the installation and operation of Mamba and other required software.
