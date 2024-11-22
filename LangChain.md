@@ -1,5 +1,6 @@
 ## LangChain Documentation
 
+ 
 ## Table of Contents
 1. [Installation](#Installation)
 2. [Configuration](#Configuration)
@@ -13,28 +14,45 @@
    *Requirements*
      - Ensure you have Python (3.7+) installed on your system.
      - Check for necessary libraries and dependencies.
-   *Installation Steps*
-     - Use pip to install LangChain:
-       ```bash
-       pip install langchain
-       ```
-![WhatsApp Image 2024-10-16 at 11 45 56 PM](https://github.com/user-attachments/assets/0701429c-e42d-446d-ab18-1c825fc3defc)
+   *Installation Steps* 
+### Clone the Repository
 
-![WhatsApp Image 2024-10-14 at 1 27 23 AM](https://github.com/user-attachments/assets/68fcec44-ab2b-4a56-9bbf-bdf81e520d30)
-
-![WhatsApp Image 2024-10-14 at 1 26 40 AM](https://github.com/user-attachments/assets/91e1f7f0-9719-45f5-b667-4ec3571e8bfa)
-
-   - *Verification*
-     - After installation, verify by importing LangChain in a Jupyter Notebook:
-```bash
-      from langchain_community.1lms import Ollama
-      11m = Ollama (mode1="]lama2" )
+  ```bash
+git clone https://github.com/your-repo/langchain-project.git
+cd langchain-project
 ```
-![WhatsApp Image 2024-10-14 at 1 24 42 AM](https://github.com/user-attachments/assets/2484579c-2b56-446f-a34c-1a358c78e7b6)
-      
-### *Configuration*
+Set Up Python Environment
+### Create a virtual environment and activate it:
 
-##### Setting Up Environment Variables
+  ```bash
+ python -m venv venv
+ source venv/bin/activate  # On Windows: venv\Scripts\activate### *Configuration*
+ ```
+
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt##### Setting Up Environment Variables
+```
+Configure Environment Variables
+Create a .env file with the following content:
+
+```env
+OPENAI_API_KEY=<your_openai_api_key>
+VECTOR_DB_URI=sqlite://langchain_vectors.db
+EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+```
+Set Up Vector Database (Optional)
+If using Milvus as the vector database:
+
+### Install Docker.
+Start Milvus using Docker:
+```bash
+docker run -d --name milvus -p 19530:19530 milvusdb/milvus
+```
+### Prepare Data Directory
+Add your documents (e.g., PDFs, text files) to the ./data/ directory for indexing. 
 
 To connect with various language models, create a .env file in your project directory containing necessary environment variables:
  ```bash
