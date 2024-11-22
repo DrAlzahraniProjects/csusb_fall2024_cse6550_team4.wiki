@@ -117,17 +117,15 @@ import streamlit as st
 st.title("My First Streamlit App")
 
 ### User input
-name = st.text_input("Enter your name")
+name = st.set_page_config(page_title="Team4 Chatbot", layout="wide")
 
 ### Display output
 if name:
     st.write(f"Hello, {name}!")
 ```
-![Screenshot 2024-10-28 015859](https://github.com/user-attachments/assets/9314257b-1da2-4e1f-9a19-3f390187b660)
+![Screenshot (77)](https://github.com/user-attachments/assets/9e71efca-ec0c-4515-8f1a-12e02686cbdc)
 
 ### Running Your Streamlit App
-To run your Streamlit app, use the following command in your terminal:
-
 ```bash
 streamlit run app.py
 ```
