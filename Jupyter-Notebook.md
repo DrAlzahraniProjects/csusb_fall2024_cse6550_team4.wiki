@@ -34,6 +34,9 @@ Verify Docker Installation: Before setting up Jupyter in Docker, make sure Docke
 
 `docker --version`
 
+If Docker is not installed, refer to the https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Docker
+
+
 ### Configuration
 #### Generate Configuration File
 To customize settings, generate a configuration file with:
