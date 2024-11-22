@@ -13,116 +13,226 @@ _Last edited by csusb_fall2024_cse6550_team4_
 
 ---
 
-## 1. Installation  
-To use Mistral, first install the necessary dependencies. Mistral generally requires installation of `transformers` and `torch` libraries. Run the following command in your terminal:
+## 1. Installation
+This section outlines the steps to set up Mistral and integrate it into the project environment using Docker.
+
+### Step 1: **Build and Deploy the Mistral Environment**
+Navigate to the Project Repository:
+Clone the repository or navigate to the project folder:
 
 ```bash
-pip install transformers torch
+git clone https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4.git  
+cd csusb_fall2024_cse6550_team4  
 ```
-![1](https://drive.google.com/uc?export=download&id=1nme_bY_gxo0CAvlsbAAtpIa9L7dw7jBw)
 
-![2](https://drive.google.com/uc?export=download&id=1RbK7Q4lJzApo3_PILMO8lrGu4hjsJhD-)
+**Build the Docker Image:**
+Mistral is included as part of the Docker image build process in the project's Dockerfile. Use the provided Dockerfile to build the project environment:
 
-## 2. Configuration  
-To use Mistral effectively, specific configurations are needed, including environment setup and model directory management.
+```bash
+docker build -t team4_chatbot .  
+```
 
-### Setting Up Mistral Environment  
-Define a dedicated directory to store Mistral models. Here’s how to configure it:
+The Dockerfile is configured to install Mistral and other dependencies necessary for the project.
 
+**Run the Docker Container**:
+Start the container with the following command:
+
+```bash
+docker run -d -p 19530:19530 -p 5004:5004 -p 6004:6004 --name chatbot team4_chatbot  
+```
+
+**Verify Mistral Deployment**:
+Inside the running Docker container, ensure that Mistral is installed and working correctly. You can check this by executing a Python command to import Mistral:
+
+```bash
+docker exec -it chatbot bash  
+python -c "from open_mistral import ChatMistralAI; print('Mistral is installed!')"  
+```
+
+This should print "Mistral is installed!" confirming that Mistral is properly installed within the Docker container.
+
+## 2. Configuration
+### API Key for Mistral
+Mistral requires an API key for interaction. Ensure you have your key and configure it as follows:
+
+**Create or Update .env File**:
+Add the following configuration details to your .env file in the project root directory:
+
+```bash
+MISTRAL_API_KEY=your_api_key_here  
+```
+Note: Replace your_api_key_here with your actual Mistral API key.
+
+### Connecting to Mistral
 ```python
-import os
+from open_mistral import ChatMistralAI
 
-# Specify the directory for storing Mistral models
-mistral_dir = "mistral_models"
+def initialize_mistral(api_key: str = MISTRAL_API_KEY):
+    """
+    Initialize the Mistral model for generating responses.
 
-# Create the directory if it doesn't exist
-if not os.path.exists(mistral_dir):
-    os.makedirs(mistral_dir)
+    Args:
+        api_key (str): The API key for Mistral.
 
-print("Mistral environment setup complete.")
+    Returns:
+        model: The Mistral model initialized for use.
+    """
+    # Initialize Mistral model with the provided API key
+    model = ChatMistralAI(model='open-mistral-7b', api_key=api_key, temperature=0.2)
+    print("Mistral model initialized.")
+    return model
 ```
 
-![2](https://drive.google.com/uc?export=download&id=1R3TU5mizXOTTywcDiWUIe80gJ4WPTiyE)
+**Key Steps**:
+**API Key**:
+The API key is loaded from the environment variable MISTRAL_API_KEY set in the .env file.
 
-This setup ensures efficient storage and management of model files in a designated directory, facilitating quick access and organized model handling.
+**Model Initialization**:
+The ChatMistralAI class is used to initialize the Mistral model with the provided API key. The model used is 'open-mistral-7b', and a temperature setting of 0.2 is used to control the randomness of the generated responses.
+
+**Connection Confirmation**:
+A log message Mistral model initialized. is printed to confirm that the model has been successfully initialized and is ready to generate responses.
 
 ## 3. Implementation  
-Once the environment is configured, you can load and use a Mistral model for generating text or other language-related tasks.
+### 1. Mistral Model Integration
+In this project, Mistral is used to generate answers for user queries. The connection to the Mistral API is made through the initialize_mistral function, which loads the model for use in generating responses.
 
-### Loading the Mistral Model  
-The Mistral model is loaded using `transformers` for natural language generation. The `AutoTokenizer` and `AutoModelForCausalLM` classes set up the model to handle user prompts effectively.
-
-```python
-from transformers import AutoTokenizer, AutoModelForCausalLM
-
-# Load the Mistral model and tokenizer
-tokenizer = AutoTokenizer.from_pretrained("mistralai/mistral")
-model = AutoModelForCausalLM.from_pretrained("mistralai/mistral")
-```
-
-This allows the chatbot to generate context-sensitive responses based on input queries.
-
-![](https://drive.google.com/uc?export=download&id=15P0lmakRiADHf2yEuRuLx4KP5zKbAQsl)
-
-### Integrating with Flask API  
-The Flask API is configured to communicate with the Mistral model, allowing it to receive user prompts and generate responses. When a user sends a request, the Flask API:
-
-1. Receives the user’s prompt.
-2. Tokenizes the prompt using `tokenizer`.
-3. Passes the tokenized input to the Mistral model for generating a response.
-4. Returns the response to the user in JSON format.
-
-This integration enables real-time interactions with the Mistral model, making it ideal for chatbot applications.
-
-### Dockerizing the Application  
-The `Dockerfile` ensures the entire application, including Mistral and its dependencies, is packaged for consistent deployment across environments. Key steps in the Docker configuration include:
-
-- Installing essential libraries, such as `transformers` and `torch`.
-- Copying the application files into the Docker container.
-- Setting up the container to expose the necessary ports for the Flask API.
-
-This Docker setup allows the Mistral chatbot application to run reliably in any Docker-compatible environment.
-
-## 4. Usage   
-
-### Generating Responses with Mistral  
-In the chatbot application, Mistral is used to generate context-sensitive responses based on user input. The workflow for generating responses involves:
-
-1. **Receiving User Input**: The chatbot API receives a user’s message.
-2. **Tokenizing Input**: The input is tokenized using `AutoTokenizer` to prepare it for processing.
-3. **Generating a Response**: The tokenized input is passed to Mistral, which generates a response.
-4. **Returning the Response**: The chatbot decodes and returns the response to the user in real time.
-
-Here’s an example of how Mistral handles a prompt and generates a response:
+Here is the relevant code snippet for initializing the Mistral model:
 
 ```python
-# Sample text prompt
-prompt = "What are the benefits of modular code?"
+from open_mistral import ChatMistralAI
 
-# Tokenize and generate response
-input_ids = tokenizer(prompt, return_tensors="pt").input_ids
-output = model.generate(input_ids, max_length=100)
-response = tokenizer.decode(output[0], skip_special_tokens=True)
-print("Generated response:", response)
+def initialize_mistral(api_key: str = MISTRAL_API_KEY):
+    """
+    Initialize the Mistral model for generating responses.
+
+    Args:
+        api_key (str): The API key for Mistral.
+
+    Returns:
+        model: The Mistral model initialized for use.
+    """
+    model = ChatMistralAI(model='open-mistral-7b', api_key=api_key, temperature=0.2)
+    print("Mistral model initialized.")
+    return model
 ```
 
-This process enables the chatbot to provide helpful, context-aware answers to user queries.
+**Functionality**:
+**API Key Configuration**: The function takes the API key as an argument, which is required to interact with the Mistral model. This key is stored in the .env file.
+**Model Initialization**: The ChatMistralAI class is used to initialize the Mistral model, which will then be used to generate responses for incoming queries.
 
-![](https://drive.google.com/uc?export=download&id=15f4Rp6MpsaQ9P7NajLhhWOHGchC8mdI1)
+### 2. Querying with Mistral
+Once the Mistral model is initialized, it is used to generate responses based on user input. Here is an example of how the model is used to process a query:
 
-![](https://drive.google.com/uc?export=download&id=15i3P0xW6KX79thUCqFleCytkL5OOBNKl)
+```python
+def generate_response(query, model):
+    """
+    Generate a response using the Mistral model based on the input query.
+
+    Args:
+        query (str): The input query from the user.
+        model: The initialized Mistral model.
+
+    Returns:
+        str: The generated response from the model.
+    """
+    response = model.chat(query)
+    return response['message']
+```
+
+### 3. Integrating with Retrieval-Augmented Generation (RAG)
+In the context of this project, Mistral is part of a Retrieval-Augmented Generation (RAG) pipeline. This means that, before generating a response, relevant documents are retrieved from Milvus (vector store). The documents are then passed to Mistral for generating context-aware responses. Below is the integration code:
+
+```python
+def query_rag(query):
+    """
+    Entry point for the RAG model to generate an answer to a given query.
+
+    Args:
+        query (str): The query string for which an answer is to be generated.
+
+    Returns:
+        str: The formatted answer with a unique source link (if available).
+    """
+    # Initialize the Mistral model
+    model = initialize_mistral(api_key=MISTRAL_API_KEY)
+    
+    # Perform retrieval and answer generation
+    response = generate_response(query, model)
+    
+    # Process the response and append source links if necessary
+    return response
+```
+**Key Steps**:
+**Retrieve Relevant Documents**: The function first uses Milvus to retrieve relevant documents based on the user’s query.
+**Generate Response**: After retrieving the documents, the generate_response() function passes the query and documents to the Mistral model for response generation.
+**Source Links**: If relevant documents are used, the response is appended with source links to the documents for user reference.
+
+## 4. Usage
+### Running the Application with Mistral Integration
+To run the application locally with Mistral integrated, follow these steps:
+
+**Clone the Repository**:
+
+```bash
+git clone https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4.git  
+cd csusb_fall2024_cse6550_team4  
+```
+**Build the Docker Image**: Build the Docker image as you normally would for the project:
+
+```bash
+docker build -t team4_chatbot .  
+```
+**Run the Docker Container**: Start the container:
+
+```bash
+docker run -d -p 19530:19530 -p 5004:5004 -p 6004:6004 --name chatbot team4_chatbot  
+```
+**Access the Streamlit Interface**: Open your browser and navigate to http://localhost:5004 to interact with the chatbot interface.
+
+### Interacting with the Chatbot
+Once the application is running, type your query into the input box. Mistral will be used to generate responses based on the query and retrieved documents from Milvus.
+
+**Example Query**:
+
+"What is software engineering?"
+
+**Bot Response**:
+
+"Software engineering is the application of engineering principles to software development..."
+
+**Example of Query and Response Generation**
+Here's an example of how the chatbot processes a query and generates a response:
+
+**User Query**:
+"What is modular training?"
+
+**Bot Response**:
+"Modular training is a form of learning that breaks content into smaller, manageable units or modules."
+
+**Source Links**:
+If relevant documents were used to generate the answer, source links (e.g., links to PDFs) would be appended.
 
 ## 5. Troubleshooting  
 
-### Model Load Issues  
-If you experience issues loading the Mistral model, ensure your system has enough memory and storage space. Some common errors include:
+### API Key Issues
+If you encounter errors related to the API key, ensure that:
 
-- **MemoryError**: Ensure sufficient RAM is available, as Mistral models are large.
-- **FileNotFoundError**: Verify that the model directory (`mistral_models`) exists and contains the required files.
+You have a valid API key.
+The key is correctly set in the .env file under MISTRAL_API_KEY.
+Check the environment variable with the following command:
 
-### Import Errors  
-If there are import errors with dependencies, confirm the libraries are installed correctly. Reinstalling `transformers` or `torch` can help resolve compatibility issues.
+```bash
+echo $MISTRAL_API_KEY
+```
 
-### Debugging Tips  
-- **Check Model Information**: Print the model configuration to confirm it has loaded as expected.
-- **Confirm Model Directory**: Verify the model storage path to avoid file errors.
+### Model Initialization Errors
+If the Mistral model fails to load or you encounter an error during initialization:
+
+Ensure the open-mistral package is installed.
+Verify your API key is valid and properly set in the .env file.
+
+### Debugging Tips
+**Model Response Not Generating**: If the response isn't generated, check for network connectivity issues or API key validity.
+
+**Error Logs**: Always check the logs for specific error messages related to Mistral, which will help identify configuration or network issues.
