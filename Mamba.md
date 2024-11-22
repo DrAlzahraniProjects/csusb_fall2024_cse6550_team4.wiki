@@ -121,8 +121,6 @@ Mamba is used to create a new Conda environment named team4_env, specifying Pyth
 ```bash
 RUN mamba create -n team4_env python=3.11 -y
 ```
-![image](https://github.com/user-attachments/assets/c2377d07-deb1-498d-8c61-bae13b8bebec)
-The -y flag is used to automatically confirm the installation, streamlining the Docker build process.
 
 - *Install Packages*
 
@@ -131,7 +129,6 @@ Necessary packages are installed into the team4_env environment from the require
 ```bash
 RUN mamba install --name team4_env --yes --file requirements.txt
 ```
-![image](https://github.com/user-attachments/assets/6f26cde4-e0d0-4189-a8ad-5988e01fa894)
 Mamba ensures efficient dependency resolution and package installation, making it a preferred choice over Conda for this step.
 
 - *Additional Libraries*
