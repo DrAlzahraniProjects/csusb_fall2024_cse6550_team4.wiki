@@ -48,8 +48,6 @@ To install Jupyter, ensure you have Python 3.x installed on machine. You can ins
 pip install jupyter
 ```
 
-<img width="622" alt="image" src="https://github.com/user-attachments/assets/9777a7b2-0641-481b-9206-c564e3637054">
-
 Prerequisites:
 
 Ensure you have Python 3.6 or later installed: If you don't have pip installed, you can refer to the [official pip installation guide](https://pip.pypa.io/en/stable/installation/).
@@ -60,6 +58,7 @@ Install Jupyter to docker by using following commands
 RUN /bin/bash -c "source ~/.bashrc && mamba install -c conda-forge jupyter"
 ```
 
+<img width="622" alt="image" src="https://github.com/user-attachments/assets/9777a7b2-0641-481b-9206-c564e3637054">
 ### Configuration
 #### Generate Configuration File
 To customize settings, generate a configuration file with:
