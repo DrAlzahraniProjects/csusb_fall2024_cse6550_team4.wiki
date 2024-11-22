@@ -8,7 +8,7 @@
 ### Installation
 To install Jupyter in the Dockerfile provided, follow these steps:
 
-1 Make sure to add Jupyter to your `requirements.txt` file so that it gets installed with the other Python packages:
+1.Make sure to add Jupyter to your `requirements.txt` file so that it gets installed with the other Python packages:
 ```bash
 
 jupyter
@@ -18,13 +18,11 @@ ipykernel
 
 Image : Add Jupyter to requirements.txt
 
-#### Install Jupyter Notebook
-1. Open your terminal.
-2. Run the following command to install Jupyter Notebook:
-   ```bash
-   pip install jupyter
-   ```
-![image](https://github.com/user-attachments/assets/603b44fb-b757-4999-8634-6f55b905dfaa)
+2.Check dependencies
+Specify the base image for the Docker container in your `Dockerfile`. Use the lightweight version of Python:
+FROM python:3.11-slim
+Set the working directory:
+WORKDIR /app
 
 3. Verify the installation by running:
    ```bash
