@@ -116,7 +116,7 @@ You can also click on the HTTP History tab to view the list of request history.
 
  #### Intercepting Requests:
 
-![image](https://github.com/user-attachments/assets/33b958ac-b338-439e-a7b6-65614b835439)
+![Screenshot 2024-11-22 151921](https://github.com/user-attachments/assets/597a977f-b17c-48b9-9b15-c394169ee1ad)
 
 1. Ensure the Proxy is active and your browser is configured.
 2. Use the browser to navigate to a web application.
@@ -124,7 +124,8 @@ You can also click on the HTTP History tab to view the list of request history.
 
  #### Spidering a Website:
 
-![image](https://github.com/user-attachments/assets/2641c52a-7bdb-420b-9946-0065a303a0a3)
+![Screenshot 2024-11-22 152212](https://github.com/user-attachments/assets/f4ee0a79-4316-4052-84f7-d557b2122197)
+
 
 1. Navigate to the Target tab.
 2. Right-click on the target site and select Spider this host.
@@ -132,12 +133,14 @@ You can also click on the HTTP History tab to view the list of request history.
 
 #### Scanning for Vulnerabilities:
 
-![image](https://github.com/user-attachments/assets/f8698bb1-5e4f-4db3-ae0a-a2d9d6e25e08)
+![Screenshot 2024-11-22 152806](https://github.com/user-attachments/assets/14a6025d-15e3-42d2-8538-1aef9ddcd22a)
+
 
 1. Go to the Scanner tab.
 2. Right-click on the target and select Scan.
 
-![image](https://github.com/user-attachments/assets/e99c6619-0c04-45ab-bffd-e57ca043aa5f)
+![Screenshot 2024-11-22 154227](https://github.com/user-attachments/assets/9e7d596d-5c95-4a2a-ae15-ed1d3cdc33fa)
+
 
 3. Review the findings for potential vulnerabilities.
 
