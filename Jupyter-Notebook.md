@@ -36,6 +36,25 @@ Verify Docker Installation: Before setting up Jupyter in Docker, make sure Docke
 
 If Docker is not installed, refer to the https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki/Docker
 
+4.Modify the Dockerfile
+To install Jupyter, you need to ensure that it's included in the environment setup
+
+<img width="441" alt="image" src="https://github.com/user-attachments/assets/c99f4366-2b6a-4942-9ae4-d33967ec5b48">
+
+5.Jupyter installation
+To install Jupyter, ensure you have Python 3.x installed on machine. You can install Jupyter using pip. Run the following command in your terminal:
+```bash
+pip install jupyter
+```
+Prerequisites:
+
+Ensure you have Python 3.6 or later installed: If you don't have pip installed, you can refer to the [official pip installation guide](https://pip.pypa.io/en/stable/installation/).
+
+Install Jupyter to docker by using following commands
+
+```bash
+RUN /bin/bash -c "source ~/.bashrc && mamba install -c conda-forge jupyter"
+```
 
 ### Configuration
 #### Generate Configuration File
