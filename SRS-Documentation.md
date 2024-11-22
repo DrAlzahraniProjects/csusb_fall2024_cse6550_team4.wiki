@@ -286,5 +286,5 @@ Key metrics tracked include:
 - **concurrentUsers**: Tracks system load (up to 100 users).
 - **feedbackRating**: User feedback on response quality.
 - **DoSProtection**: Prevents system overload by limiting queries.
-- **citationList**: Stores textbook citations retrieved for each query.
+- **citationList**: Stores research paper citations retrieved for each query.
 - **userEngagementMetrics**: Data collected to analyze user interactions, including the number of questions asked, user satisfaction ratings, and response accuracy over time.
