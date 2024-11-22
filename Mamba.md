@@ -9,6 +9,15 @@
  
 ## Installation
 
+### Selecting the base image
+
+ The Dockerfile begins by defining the base image that serves as the starting point for the container environment. Here, the chosen base image is python:3.11, which provides a complete Python 3.11 runtime environment, preloaded with essential tools and libraries
+
+```bash
+FROM python:3.11
+```
+
+
 To set up the project environment using Docker and Mamba, follow these detailed steps
 
 ### Step-by-Step Installation
