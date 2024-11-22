@@ -14,7 +14,8 @@ To install Jupyter in the Dockerfile provided, follow these steps:
 jupyter
 ipykernel
 ```
-<img width="160" alt="image" src="https://github.com/user-attachments/assets/b7883075-bf7c-4589-bb64-0e5ed9efed7a">
+<img width="391" alt="image" src="https://github.com/user-attachments/assets/78c2212a-3e39-4e25-af5a-f635d71ce828">
+
 
 #### Install Jupyter Notebook
 1. Open your terminal.
