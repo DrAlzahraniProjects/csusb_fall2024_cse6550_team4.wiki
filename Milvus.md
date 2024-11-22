@@ -13,44 +13,39 @@ _Last edited by csusb_fall2024_cse6550_team4_
 
 ---
 
-## 1. Installation
+## 1. Installation  
 
-## Step 1: Install Docker and Docker Compose
-Milvus requires Docker for its containerized deployment. Install Docker and Docker Compose by following the instructions below:
+This section outlines the steps to set up Milvus and the project environment using Docker.  
 
-Download Docker: [Install Docker](https://www.docker.com/products/docker-desktop)
+---
 
-Verify the installation by running:
-```bash
-docker --version
-docker-compose --version
-```
-Ensure both commands output their respective version numbers.
+### Step 1: Build and Deploy the Milvus Environment  
 
+1. **Navigate to the Project Repository**:  
+   Clone the repository or navigate to the project folder:  
+   ```bash  
+   git clone https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4.git  
+   cd csusb_fall2024_cse6550_team4  
+   ```
+2. **Build the Docker Image**:
+   Use the provided Dockerfile to build the project environment:
 
-### Step 2: Download the Milvus Docker Compose File
-Download the docker-compose.yml for Milvus:
+   ```bash
+   docker build -t team4_chatbot . 
+   ``` 
+3. **Run the Docker Container**:
+   Start the container with the following command:
 
-```bash
-curl -O https://raw.githubusercontent.com/milvus-io/milvus/master/deployments/docker-compose/docker-compose.yml
-```
-This file defines the required services, including Milvus, etcd, and minio.
+   ```bash
+   docker run -d -p 19530:19530 -p 5004:5004 -p 6004:6004 --name chatbot team4_chatbot
+   ```
+4. **Verify Milvus Deployment**:
+   Ensure Milvus is active by executing the following command inside the container:
 
-### Step 3: Start Milvus Services
-Run the following command to start all services:
-
-```bash
-docker-compose up -d
-```
-Use docker ps to confirm that the containers are running.
-
-![1](https://drive.google.com/uc?export=download&id=1n4kpyzoe0cdUcw8WLOTjT5TJ9eNXT3ID)
-
-**Figure shows the installation using the compose command of docker from the .yml file.**
-
-![2](https://drive.google.com/uc?export=download&id=185pceHS7gCpv4Q44JI4nfXH3IE3EuWqM)
-
-**Figure shows milvus container along with its dependencies are up and running.**
+   ```bash
+   docker exec -it chatbot bash  
+   python -c "from pymilvus import connections; connections.connect(); print('Milvus connected')"  
+   ```
 
 ## 2. Configuration
 
@@ -66,18 +61,46 @@ MILVUS_PORT=19530
 **Figure shows updating the env file with the required connection details.**
 
 ### Connecting to Milvus
-Use the `pymilvus` library to connect to the Milvus server:
+To establish communication with Milvus, we use the pymilvus library in our project. The connection logic is defined in the bot.py file within the initialize_milvus function.
+
+Here’s the relevant code snippet for connecting to Milvus:
+
 ```python
 from pymilvus import connections
 
-connections.connect(host="localhost", port="19530")
+def initialize_milvus(uri: str = MILVUS_URI):
+    """
+    Initialize the vector store for the RAG model
+
+    Args:
+        uri (str, optional): Path to the local Milvus db. Defaults to MILVUS_URI.
+
+    Returns:
+        vector_store: The vector store created
+    """
+    embeddings = get_embedding_function()
+    vector_store = None
+
+    # Connect to Milvus
+    connections.connect("default", uri=uri)
+
+    # Your collection setup and data handling logic goes here...
+    print("Vector store initialization complete.")
+    return vector_store
 ```
 
-This establishes communication between your Python application and the Milvus server.
+### Key Steps:
+**Establishing the Connection:**
+The connections.connect method connects to the Milvus server using the URI defined in the environment (MILVUS_URI).
 
-![4](https://drive.google.com/uc?export=download&id=1q41J7gxQ-EfaXswBWHGjwFZR2YI8hJn9)
+**Embedding Initialization:**
+The function calls get_embedding_function() to configure embeddings for vector storage.
 
-**Figure shows successful connection to milvus.**
+**Vector Store Handling:**
+The function sets up or retrieves the vector store used for managing document embeddings.
+
+**Confirmation:**
+A log message confirms successful initialization of the Milvus vector store.
 
 ## 3. Implementation  
 After setting up Milvus, you can create and manage collections, which are used to store vector data for fast and efficient retrieval.
