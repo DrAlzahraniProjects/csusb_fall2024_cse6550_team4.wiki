@@ -29,11 +29,10 @@ Set the working directory:
 
 <img width="449" alt="image" src="https://github.com/user-attachments/assets/e89d9a21-abd7-43f0-80f9-006ca255d0ab">
 
-3. Verify the installation by running:
-   ```bash
-   jupyter --version
-   ```
-![image](https://github.com/user-attachments/assets/df5be720-57e0-4a64-b160-91a46f10778a)
+3.Jupyter Installation in Docker
+Verify Docker Installation: Before setting up Jupyter in Docker, make sure Docker is installed by running:
+
+`docker --version`
 
 ### Configuration
 #### Generate Configuration File
