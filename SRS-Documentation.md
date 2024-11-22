@@ -257,8 +257,7 @@ Any updates or changes to the chatbot need to be thoroughly tested in a staging 
 ### Appendix A: Glossary  
 
 - **RAG (Retrieval-Augmented Generation)**: A method that combines document retrieval and AI-generated responses to answer queries using existing documents.  
-- **LangChain**: A framework for building applications powered by large language models, such as ChatGPT, facilitating advanced natural language processing.  
-- **FAISS (Facebook AI Similarity Search)**: A tool for fast similarity searches and clustering of vectors, useful for efficient textbook content retrieval.  
+- **LangChain**: A framework for building applications powered by large language models, such as ChatGPT, facilitating advanced natural language processing.    
 - **Docker**: A platform that packages applications and their dependencies into containers for easy deployment and scalability across environments.  
 - **StreamLit**: A Python-based framework for building interactive web applications, often used in data science and machine learning. It powers the chatbot's frontend interface.  
 - **NeMo Guardrails**: A tool ensuring AI systems adhere to predefined safety and interaction rules, providing appropriate responses.    
@@ -272,7 +271,7 @@ Any updates or changes to the chatbot need to be thoroughly tested in a staging 
 ### Appendix B: Analysis Models  
 The SE Research Paper Chatbot is designed with a modular system, ensuring that different components work together smoothly to provide accurate and quick responses to user questions. It uses a Retrieval-Augmented Generation (RAG) architecture, which combines document retrieval with AI-generated responses.
 
-When a user submits a question through the chatbot interface, the backend processes the input using LangChain, which helps understand the query and find the right response. The system then uses FAISS to pull relevant sections from the e-version of "Software Engineering: A Practitioner’s Approach." After gathering the needed information, a generative AI model like ChatGPT creates a detailed answer, which is presented to the user along with citations and highlighted sections from the textbook.
+When a user submits a question through the chatbot interface, the backend processes the input using LangChain, which helps understand the query and find the right response. The system then uses FAISS to pull relevant sections from the e-version of "Software Engineering: A Practitioner’s Approach." After gathering the needed information, a generative AI model like ChatGPT creates a detailed answer, which is presented to the user along with citations and highlighted sections from the research papers.
 
 Throughout this process, NeMo Guardrails ensures that the chatbot follows predefined safety and content guidelines, providing accurate and appropriate answers. There’s also a feedback mechanism that lets users rate how correct the responses are, and all feedback is collected and stored for future improvements. Various performance metrics, such as response times and accuracy rates, are continuously monitored to make sure the chatbot stays responsive and efficient, even when user demand varies.
 
