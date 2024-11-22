@@ -8,7 +8,7 @@
 ### Installation
 To install Jupyter in the Dockerfile provided, follow these steps:
 
-1 Make sure to add Jupyter to your requirements.txt file so that it gets installed with the other Python packages:
+1 Make sure to add Jupyter to your `requirements.txt` file so that it gets installed with the other Python packages:
 ```bash
 
 jupyter
