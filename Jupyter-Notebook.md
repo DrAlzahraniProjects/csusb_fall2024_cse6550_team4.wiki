@@ -76,14 +76,11 @@ The activation command is appended to .bashrc to activate the environment
 ```bash
 RUN echo "source activate team3_env" >> ~/.bashrc
 ```
-#### Set a Password for Security
-To set a password for Jupyter Notebook:
-```bash
-jupyter notebook password
-```
-![image](https://github.com/user-attachments/assets/661aaa5d-deae-4884-a24a-61aeff957277)
 
-Follow the prompts to enter and confirm a password, adding a security layer for remote access.
+
+<img width="629" alt="image" src="https://github.com/user-attachments/assets/f85cc744-82a0-4c03-87d0-5fdccbc97b0f">
+
+
 
 ### Implementation
 #### Launch Jupyter Notebook
