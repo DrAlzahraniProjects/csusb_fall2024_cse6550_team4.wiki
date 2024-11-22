@@ -49,7 +49,7 @@ Go to the “Proxy” tab, then click on the sub-tab “Options/Proxy Setting”
 - Configure your browser to use Burp as a proxy:
 
    - In your browser's network settings, 
-bash
+
 set the HTTP proxy to 127.0.0.1 and port 8080.
 
 
@@ -152,14 +152,14 @@ If you encounter issues while using Burp Suite, consider the following troublesh
 ## Resources
 
 - Official Burp Suite Documentation:
-bash
+
 (https://portswigger.net/burp/documentation)
 
 - Burp Suite Community Forum:
-bash
+
 (https://community.portswigger.net/)
 
 - Burp Suite Tutorials:
-bash
+
  (https://portswigger.net/web-security)
 ```
