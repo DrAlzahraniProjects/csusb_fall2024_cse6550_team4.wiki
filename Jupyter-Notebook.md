@@ -15,6 +15,7 @@ jupyter
 ipykernel
 ```
 <img width="391" alt="image" src="https://github.com/user-attachments/assets/78c2212a-3e39-4e25-af5a-f635d71ce828">
+
 Image : Add Jupyter to requirements.txt
 
 #### Install Jupyter Notebook
