@@ -6,11 +6,12 @@
 - [Troubleshooting](*troubleshooting)
 
 ### Installation
-#### Prerequisites
-To use Jupyter Notebook, you need:
-- Python 3.6 or later.
-- `pip` (Python's package manager), which is usually included with Python.
+To install Jupyter in the Dockerfile provided, follow these steps:
 
+1 Make sure to add Jupyter to your requirements.txt file so that it gets installed with the other Python packages:
+
+jupyter
+ipykernel
 #### Install Jupyter Notebook
 1. Open your terminal.
 2. Run the following command to install Jupyter Notebook:
