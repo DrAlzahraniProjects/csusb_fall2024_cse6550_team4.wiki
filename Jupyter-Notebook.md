@@ -39,13 +39,17 @@ If Docker is not installed, refer to the https://github.com/DrAlzahraniProjects/
 4.Modify the Dockerfile
 To install Jupyter, you need to ensure that it's included in the environment setup
 
-<img width="441" alt="image" src="https://github.com/user-attachments/assets/c99f4366-2b6a-4942-9ae4-d33967ec5b48">
+<img width="563" alt="image" src="https://github.com/user-attachments/assets/77b99cad-c937-4161-ae92-68434b228ceb">
+
 
 5.Jupyter installation
 To install Jupyter, ensure you have Python 3.x installed on machine. You can install Jupyter using pip. Run the following command in your terminal:
 ```bash
 pip install jupyter
 ```
+
+<img width="622" alt="image" src="https://github.com/user-attachments/assets/9777a7b2-0641-481b-9206-c564e3637054">
+
 Prerequisites:
 
 Ensure you have Python 3.6 or later installed: If you don't have pip installed, you can refer to the [official pip installation guide](https://pip.pypa.io/en/stable/installation/).
