@@ -50,7 +50,7 @@ Use docker ps to confirm that the containers are running.
 
 ![2](https://drive.google.com/uc?export=download&id=185pceHS7gCpv4Q44JI4nfXH3IE3EuWqM)
 
-**Figure shows milvus container along with its dependencies are up and running**
+**Figure shows milvus container along with its dependencies are up and running.**
 
 ## 2. Configuration
 
@@ -61,6 +61,9 @@ To ensure proper operation, configure environment variables for the project. Cre
 MILVUS_HOST=localhost
 MILVUS_PORT=19530
 ```
+
+![3](https://drive.google.com/uc?export=download&id=1lvAPhtfJQ8GjgaKFe5iIeA8uZpJzjOI4)
+**Figure shows updating the env file with the required connection details.**
 
 ### Connecting to Milvus
 Use the `pymilvus` library to connect to the Milvus server:
