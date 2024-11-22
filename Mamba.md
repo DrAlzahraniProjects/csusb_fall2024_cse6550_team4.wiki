@@ -9,15 +9,20 @@
  
 ## Installation
 
-To set up the project environment using Docker and Mamba, follow these detailed steps
+### seclecting Base Image
 
-### Step-by-Step Installation
-- *Clone the Repository*:
-   - Use Git to clone the project repository from your version control system. Replace <repository_url> with the actual URL of your repository.
- ```bash
-   git clone <repository_url>
-   cd <repository_directory>
- ```
+The Dockerfile begins by specifying the base image, which acts as the foundation for your containerized environment. In this case, the base image is continuumio/miniconda3, which provides an efficient environment for managing packages and environments.
+
+```bash
+FROM continuumio/miniconda3
+```
+
+### System Dependencies
+After specifying the base image, the Dockerfile installs necessary system dependencies. These dependencies are essential for the installation and operation of Mamba and other required software.
+
+```bash
+RUN apt-get update && apt-get install -y wget && apt-get clean
+```
 
 - *Build the Docker Image*:
    - Navigate into the cloned repository directory and use the provided Dockerfile to build the Docker image. This process compiles all necessary dependencies and sets up the environment as defined in the Dockerfile.
