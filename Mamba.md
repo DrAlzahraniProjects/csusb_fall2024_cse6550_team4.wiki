@@ -25,6 +25,30 @@ After specifying the base image, the Dockerfile installs necessary system depend
 RUN apt-get update && apt-get install -y wget && apt-get clean
 ```
 
+Mamba is installed by first updating Conda and then using it to install Mamba from the Conda-Forge channel.
+
+```bash
+RUN conda update -n base conda -y
+RUN conda config --add channels defaults
+RUN conda config --add channels conda-forge
+RUN conda install -c conda-forge mamba -y
+```
+
+### Creating the Environment
+A new conda environment named team4_env is created with Python 3.11, isolating the project’s dependencies.
+
+```bash
+RUN mamba create -n team4_env python=3.11 -y
+ENV PATH="/opt/conda/envs/team4_env/bin:$PATH"
+```
+
+### Final Setup
+The Dockerfile also sets up the environment by activating the conda environment and installing additional dependencies specified in requirements.txt.
+```bash
+COPY requirements.txt /app/requirements.txt
+RUN mamba install --name team4_env --yes --file requirements.txt && mamba clean --all -f -y
+```
+
 - *Build the Docker Image*:
    - Navigate into the cloned repository directory and use the provided Dockerfile to build the Docker image. This process compiles all necessary dependencies and sets up the environment as defined in the Dockerfile.
  ```bash
