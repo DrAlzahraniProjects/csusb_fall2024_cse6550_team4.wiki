@@ -82,20 +82,25 @@ This establishes communication between your Python application and the Milvus se
 ## 3. Implementation  
 After setting up Milvus, you can create and manage collections, which are used to store vector data for fast and efficient retrieval.
 
-### Creating and Managing Collections  
+### Step 1: Create a Collection
 Milvus organizes vector data into collections. The application sets up a collection schema to store data, including embeddings (vector data) and unique IDs, which facilitates quick similarity searches.
 
+Define a collection schema and create it in Milvus:
+
 ```python
-from pymilvus import Collection, FieldSchema, CollectionSchema, DataType
+from pymilvus import Collection, FieldSchema, DataType
 
-# Define schema and create collection
-field1 = FieldSchema(name="id", dtype=DataType.INT64, is_primary=True)
-field2 = FieldSchema(name="embedding", dtype=DataType.FLOAT_VECTOR, dim=128)
-schema = CollectionSchema(fields=[field1, field2], description="Chatbot vector collection")
-
-collection = Collection(name="chatbot_vectors", schema=schema)
-print("Collection created successfully.")
+fields = [
+    FieldSchema(name="id", dtype=DataType.INT64, is_primary=True),
+    FieldSchema(name="vector", dtype=DataType.FLOAT_VECTOR, dim=128)
+]
+schema = CollectionSchema(fields, description="Demo collection")
+collection = Collection(name="demo", schema=schema) 
 ```
+
+![5](https://drive.google.com/uc?export=download&id=1FFe3w8PE9HDd1mHEf_13FMzZxDSBngM2)
+
+**Figure shows the schema that creates the collection.**
 
 ## 4. Usage  
 
