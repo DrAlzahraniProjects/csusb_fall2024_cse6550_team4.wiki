@@ -15,27 +15,42 @@ _Last edited by csusb_fall2024_cse6550_team4_
 
 ## 1. Installation
 
-### Step 1: Install Docker
-Milvus requires Docker for containerized deployment. Follow these steps:
-1. Download Docker from [Docker Official Site](https://www.docker.com/).
-2. Install and ensure Docker Desktop is running.
+## Step 1: Install Docker and Docker Compose
+Milvus requires Docker for its containerized deployment. Install Docker and Docker Compose by following the instructions below:
 
-### Step 2: Pull the Milvus Docker Image
-Run the following command to pull the Milvus image:
+Download Docker: [Install Docker](https://www.docker.com/products/docker-desktop)
+
+Verify the installation by running:
 ```bash
-docker pull milvusdb/milvus:latest
+docker --version
+docker-compose --version
 ```
+Ensure both commands output their respective version numbers.
 
-### Step 3: Run Milvus Container
-Start the Milvus container with the following:
+
+### Step 2: Download the Milvus Docker Compose File
+Download the docker-compose.yml for Milvus:
 
 ```bash
-docker run -d --name milvus-server -p 19530:19530 milvusdb/milvus:latest
+curl -O https://raw.githubusercontent.com/milvus-io/milvus/master/deployments/docker-compose/docker-compose.yml
 ```
+This file defines the required services, including Milvus, etcd, and minio.
 
-![1](https://drive.google.com/uc?export=download&id=1GtqayOmYee0gck2im_FwG7s1xeBUbH-i)
+### Step 3: Start Milvus Services
+Run the following command to start all services:
 
-**Milvus container is up and running with the container id as shown in figure**
+```bash
+docker-compose up -d
+```
+Use docker ps to confirm that the containers are running.
+
+![1](https://drive.google.com/uc?export=download&id=1n4kpyzoe0cdUcw8WLOTjT5TJ9eNXT3ID)
+
+**Figure shows the installation using the compose command of docker from the .yml file.**
+
+![2](https://drive.google.com/file/d/185pceHS7gCpv4Q44JI4nfXH3IE3EuWqM/view?usp=drive_link)
+
+**Figure shows milvus container along with its dependencies are up and running**
 
 ## 2. Configuration
 
