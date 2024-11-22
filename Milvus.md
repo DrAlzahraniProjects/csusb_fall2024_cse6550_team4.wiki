@@ -75,44 +75,12 @@ connections.connect(host="localhost", port="19530")
 
 This establishes communication between your Python application and the Milvus server.
 
-### Collection Schema
-Define the schema for your collection, specifying field names, types, and properties:
+![4](https://drive.google.com/uc?export=download&id=1q41J7gxQ-EfaXswBWHGjwFZR2YI8hJn9)
 
-```python
-from pymilvus import CollectionSchema, FieldSchema, DataType
-
-field_id = FieldSchema(name="id", dtype=DataType.INT64, is_primary=True)
-field_vector = FieldSchema(name="vector", dtype=DataType.FLOAT_VECTOR, dim=128)
-schema = CollectionSchema(fields=[field_id, field_vector])
-```
-
-This schema ensures that your collection supports vector storage and retrieval.
-
-### Collection Creation
-Create a new collection using the defined schema:
-
-```python
-from pymilvus import Collection
-
-collection = Collection(name="example_collection", schema=schema)
-print("Collection created successfully!")
-```
+**Figure shows successful connection to milvus.**
 
 ## 3. Implementation  
 After setting up Milvus, you can create and manage collections, which are used to store vector data for fast and efficient retrieval.
-
-### Connecting to Milvus  
-Milvus is connected using the `pymilvus` library. This allows the application to perform vector-based operations on stored data. The connection setup involves specifying the Milvus host and port.
-
-```python
-from pymilvus import connections
-
-# Connect to Milvus server
-connections.connect("default", host="localhost", port="19530")
-print("Connected to Milvus.")
-```
-
-This setup initializes the connection, allowing the chatbot to interact with Milvus for data management.
 
 ### Creating and Managing Collections  
 Milvus organizes vector data into collections. The application sets up a collection schema to store data, including embeddings (vector data) and unique IDs, which facilitates quick similarity searches.
@@ -128,17 +96,6 @@ schema = CollectionSchema(fields=[field1, field2], description="Chatbot vector c
 collection = Collection(name="chatbot_vectors", schema=schema)
 print("Collection created successfully.")
 ```
-
-This schema allows the chatbot to store and query embeddings effectively, supporting efficient vector-based searches for chatbot interactions.
-
-### Dockerizing the Application  
-The `Dockerfile` packages the chatbot application along with Milvus dependencies, ensuring consistent deployment across different environments. Key steps in the Docker configuration include:
-
-- Installing necessary Python libraries such as `pymilvus` for Milvus integration.
-- Copying the application files into the Docker container.
-- Exposing the required ports for communication between the Milvus server and the Flask API.
-
-This setup allows the chatbot, with Milvus integration, to run efficiently and reliably within a Docker-compatible environment.
 
 ## 4. Usage  
 
