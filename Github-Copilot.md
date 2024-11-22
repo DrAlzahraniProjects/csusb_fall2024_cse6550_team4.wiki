@@ -147,6 +147,25 @@ Example: "Copilot can help format code by suggesting optimizations and refactori
 * Refining Suggestions with Context
 Objective: Show how providing detailed context improves suggestion accuracy.
 Example: "If you’re working with specific libraries, adding imports at the start of your file signals Copilot to suggest functions compatible with those libraries. For instance, importing pandas as pd will prompt Copilot to suggest pandas-related functions."
+Session Management:
+
+**The chatbot initializes a session state to store:** 
+
+* chat_history for tracking the conversation.feedback for storing user-provided feedback on bot responses.
+The initialize_milvus() function sets up a vector_store for conversational data.
+
+* Message Rendering:
+
+**The code differentiates between:**
+
+* User Messages: Styled with the user-message class.
+* Bot Responses: Styled with the bot-message class and include a feedback widget.
+* Feedback System:
+Feedback options (e.g., thumbs up/down, stars) are dynamically added for bot responses.
+Feedback is stored in session_state for future analysis and chatbot improvement.
+
+![7259f6f1-b74c-4c81-9569-ae48f96f15da](https://github.com/user-attachments/assets/81576d0d-f934-4df1-9980-bd94f69c14be)
+    Below is a screenshot of the relevant code handling session management, message rendering, and the feedback system:
 
 # Usage
 
@@ -176,6 +195,27 @@ For example:
 
 - **Type a comment** like `// function to calculate sum`, and GitHub Copilot might suggest the code for a sum function.
 - **Start a function name** like `getUserData`, and Copilot can suggest the rest of the function based on context.
+
+Here’s a simple explanation:
+
+1. **Go to Your Repository’s Wiki**:
+   - Open your GitHub repository and click on the **Wiki** tab.
+
+2. **Edit or Create a Page**:
+   - Click **New Page** to start a new one or **Edit** on an existing page.
+
+3. **Add the Link**:
+   - Type this in the editor:
+     ```
+     [Click here for Streamlit App Info](https://streamlit.io/)
+     ```
+   - Replace the link and text with whatever you want.
+
+4. **Save**:
+   - Click **Save Page** to save your changes.
+
+![dcf5e2ce-cf96-4c0c-9538-fb43f754fcd0](https://github.com/user-attachments/assets/4ffdb967-d4a1-46bc-9093-30b299d24acd)
+           Done! Now everyone can see and use the link in your Wiki.
 
 
 ### Overview of GitHub Copilot Features
