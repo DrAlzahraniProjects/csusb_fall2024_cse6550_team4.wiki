@@ -196,29 +196,6 @@ def split_documents(documents):
 This function ensures that documents are processed in manageable chunks and then stored in Milvus for efficient retrieval.
 
 ## 4. Usage
-### Running the Application
-To run the application locally, follow these steps:
-
-**Clone the Repository**:
-```bash
-git clone https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4.git
-cd csusb_fall2024_cse6550_team4
-```
-
-**Build the Docker Image**: Build the Docker image using the provided Dockerfile:
-```bash
-docker build -t team4_chatbot .
-```
-**Run the Docker Container**: After building the image, run the Docker container to start the app:
-
-```bash
-docker run -d -p 19530:19530 -p 5004:5004 -p 6004:6004 --name chatbot team4_chatbot
-```
-
-**Access the Streamlit Interface**: Open your browser and go to http://localhost:5004 to interact with the chatbot interface.
-
-The Streamlit app will display a text input box where you can type your queries.
-
 ### Inserting Data into Milvus
 Inserting data into the Milvus vector store is done after generating document embeddings. Below is the code snippet used in the project for inserting data into the vector store:
 
@@ -341,6 +318,29 @@ def query_rag(query):
 The function first retrieves relevant documents from Milvus based on the query input.
 The ScoreThresholdRetriever is used to filter out documents that don’t meet the relevance score.
 After retrieving the documents, the chatbot generates a response using the ChatMistralAI model and appends unique source links (e.g., PDF document references) to the response.
+
+### Running the Application
+To run the application locally, follow these steps:
+
+**Clone the Repository**:
+```bash
+git clone https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4.git
+cd csusb_fall2024_cse6550_team4
+```
+
+**Build the Docker Image**: Build the Docker image using the provided Dockerfile:
+```bash
+docker build -t team4_chatbot .
+```
+**Run the Docker Container**: After building the image, run the Docker container to start the app:
+
+```bash
+docker run -d -p 19530:19530 -p 5004:5004 -p 6004:6004 --name chatbot team4_chatbot
+```
+
+**Access the Streamlit Interface**: Open your browser and go to http://localhost:5004 to interact with the chatbot interface.
+
+The Streamlit app will display a text input box where you can type your queries.
 
 ### Interacting with the Chatbot
 Once the application is running, you can interact with the chatbot by typing your queries into the provided input box.
