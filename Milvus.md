@@ -48,7 +48,7 @@ Use docker ps to confirm that the containers are running.
 
 **Figure shows the installation using the compose command of docker from the .yml file.**
 
-![2](https://drive.google.com/file/d/185pceHS7gCpv4Q44JI4nfXH3IE3EuWqM/view?usp=drive_link)
+![2](https://drive.google.com/uc?export=download&id=185pceHS7gCpv4Q44JI4nfXH3IE3EuWqM)
 
 **Figure shows milvus container along with its dependencies are up and running**
 
