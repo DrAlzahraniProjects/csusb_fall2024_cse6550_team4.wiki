@@ -53,12 +53,23 @@ docker run -d --name milvus -p 19530:19530 milvusdb/milvus
 ```
 ### Prepare Data Directory
 Add your documents (e.g., PDFs, text files) to the ./data/ directory for indexing. 
-###  Configuration
+###  *Configuration*
 Environment Variables
-OPENAI_API_KEY <html>
+Create a .env File: In your project directory, create a .env file to securely store your environment variables. This file should contain the following:
+
+``` text
+OPENAI_API_KEY=<your_openai_api_key>
+VECTOR_DB_URI=sqlite://langchain_vectors.db
+EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+```
+### OPENAI_API_KEY <html>
 <body>
 <!--StartFragment-->
 API key for OpenAI GPT models
+OPENAI_API_KEY: This is your personal API key to access OpenAI models. You can obtain it by registering on [OpenAI’s platform](https://platform.openai.com/account/api-keys).
+VECTOR_DB_URI: This is the URI for the vector database you are using. By default, this points to a local SQLite database, but if you are using a different database (e.g., Milvus, FAISS), modify this URI accordingly.
+EMBEDDING_MODEL: The pre-trained embedding model used to convert text into vectors. Here, the example uses sentence-transformers/all-MiniLM-L6-v2, but you can choose another model depending on your needs.
+
 --
 
 
@@ -68,7 +79,7 @@ API key for OpenAI GPT models
 
 To connect with various language models, create a .env file in your project directory containing necessary environment variables:
  
-## Implementation
+## *Implementation*
 #### Core Modules
 ### Document Loader
 Load documents from the data/ directory. Supported formats include PDFs, text files, and web pages.
@@ -176,8 +187,6 @@ template = PromptTemplate(input_variables=["input_text"], template="Explain the 
 
 ![Screenshot 2024-10-16 224538](https://github.com/user-attachments/assets/78d1d637-6f12-4554-ab83-de0702407261)
 
-
-### *Implementation*
 
 ##### Creating a Basic Application
 
