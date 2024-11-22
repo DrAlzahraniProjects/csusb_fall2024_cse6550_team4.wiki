@@ -53,12 +53,101 @@ docker run -d --name milvus -p 19530:19530 milvusdb/milvus
 ```
 ### Prepare Data Directory
 Add your documents (e.g., PDFs, text files) to the ./data/ directory for indexing. 
+###  Configuration
+Environment Variables
+OPENAI_API_KEY <html>
+<body>
+<!--StartFragment-->
+API key for OpenAI GPT models
+--
+
+
+<!--EndFragment-->
+</body>
+</html>
 
 To connect with various language models, create a .env file in your project directory containing necessary environment variables:
- ```bash
-plaintext
-OPENAI_API_KEY=your_openai_api_key
-FAISS_INDEX_PATH=your_faiss_index_path
+ 
+## Implementation
+#### Core Modules
+### Document Loader
+Load documents from the data/ directory. Supported formats include PDFs, text files, and web pages.
+Example:
+``` from langchain_community.document_loaders import PyPDFLoader
+loader = PyPDFLoader("./data/")
+documents = loader.load()
+```
+Text Splitter
+Split documents into smaller, manageable chunks for efficient indexing.
+Example:
+
+``` python
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
+chunks = splitter.split_documents(documents)
+```
+![Screenshot (81)](https://github.com/user-attachments/assets/bfce4dc9-9795-452e-9e8b-54e4be592fe7)
+
+Embeddings and Vector Storage
+Create embeddings using a pre-trained model and store them in a vector database.
+Example:
+```
+from langchain.embeddings import HuggingFaceEmbeddings
+from langchain.vectorstores import Milvus
+
+embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+vector_store = Milvus.from_documents(docs=chunks, embedding=embeddings, collection_name="langchain_project")
+```
+![Screenshot (79)](https://github.com/user-attachments/assets/f622077b-fa6d-47ac-aa09-af71502a50f0)
+
+Question Answering
+Retrieve relevant chunks and generate responses using an LLM.
+Example:
+```from langchain.chains import RetrievalQA
+from langchain.llms import OpenAI
+
+retriever = vector_store.as_retriever()
+qa_chain = RetrievalQA(llm=OpenAI(api_key=os.getenv("OPENAI_API_KEY")), retriever=retriever)
+response = qa_chain.run("What is the main topic of the document?")
+print(response)
+``` 
+![Screenshot (80)](https://github.com/user-attachments/assets/b4076ca4-7a40-42e0-9b0b-9be4d4cbc5db)
+
+### Usage
+### Step-by-Step Guide
+Start Vector Database
+If using a vector database like Milvus, ensure it is running:
+
+```bash
+docker start milvus
+```
+Index Documents
+Run the following script to process and index your documents:
+
+```bash
+python main.py --index
+```
+Query the System
+To interact with the chatbot, use the query functionality:
+
+```bash
+python main.py --query "Explain the findings of the first document."
+```
+### Sample Output
+```Answer: The document explores the advancements in artificial intelligence and its implications on society...
+
+Sources:
+- Page 3 of Document 1
+- Page 7 of Document 2
+```
+
+
+
+
+
+python
+Copy code
+
 ```
 
 ##### Configuring Language Model Parameters
