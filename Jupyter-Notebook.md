@@ -59,6 +59,8 @@ RUN /bin/bash -c "source ~/.bashrc && mamba install -c conda-forge jupyter"
 ```
 
 <img width="622" alt="image" src="https://github.com/user-attachments/assets/9777a7b2-0641-481b-9206-c564e3637054">
+
+
 ### Configuration
 #### Generate Configuration File
 To customize settings, generate a configuration file with:
