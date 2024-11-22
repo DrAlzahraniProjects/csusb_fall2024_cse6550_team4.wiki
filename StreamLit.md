@@ -150,7 +150,7 @@ def increment_counter():
 st.button("Increment", on_click=increment_counter)
 st.write("Counter value:", st.session_state.counter)
 ```
-![Screenshot 2024-10-28 015755](https://github.com/user-attachments/assets/c238d25f-93e8-402d-b3cd-378468c5b3c3)
+![Screenshot (78)](https://github.com/user-attachments/assets/be7e73a0-92a2-41a4-9aff-4861f3f7c4d5)
 
 #### 2. *File Uploads*
 You can allow users to upload files using the st.file_uploader widget.
