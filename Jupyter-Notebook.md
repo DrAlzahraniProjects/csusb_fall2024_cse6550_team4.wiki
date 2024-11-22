@@ -26,6 +26,7 @@ Specify the base image for the Docker container in your Dockerfile. Use the ligh
 Set the working directory:
 
 `WORKDIR /app`
+<img width="449" alt="image" src="https://github.com/user-attachments/assets/e89d9a21-abd7-43f0-80f9-006ca255d0ab">
 
 3. Verify the installation by running:
    ```bash
