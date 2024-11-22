@@ -103,60 +103,244 @@ The function sets up or retrieves the vector store used for managing document em
 A log message confirms successful initialization of the Milvus vector store.
 
 ## 3. Implementation  
-After setting up Milvus, you can create and manage collections, which are used to store vector data for fast and efficient retrieval.
 
-### Step 1: Create a Collection
-Milvus organizes vector data into collections. The application sets up a collection schema to store data, including embeddings (vector data) and unique IDs, which facilitates quick similarity searches.
-
-Define a collection schema and create it in Milvus:
+### 1. Creating the Collection and Embedding Setup:
+The initialize_milvus function initializes the vector store for the chatbot, which includes the collection setup and document insertion. It connects to the Milvus database, checks if the collection exists, and either loads it or creates a new one.
 
 ```python
-from pymilvus import Collection, FieldSchema, DataType
+def create_vector_store(docs, embeddings, uri):
+    """
+    Initializes or loads a vector store from Milvus, adding documents for similarity search.
 
-fields = [
-    FieldSchema(name="id", dtype=DataType.INT64, is_primary=True),
-    FieldSchema(name="vector", dtype=DataType.FLOAT_VECTOR, dim=128)
-]
-schema = CollectionSchema(fields, description="Demo collection")
-collection = Collection(name="demo", schema=schema) 
+    Args:
+        docs (list): A list of documents to be stored in the vector store.
+        embeddings : A function or model that generates embeddings for the documents.
+        uri (str): Path to the local Milvus db.
+
+    Returns:
+        vector_store: The vector store created or loaded.
+    """
+    # Connect to the Milvus database
+    connections.connect("default", uri=uri)
+
+    # Check if the collection already exists
+    if utility.has_collection("research_paper_chatbot"):
+        print("Collection already exists. Loading existing Vector Store.")
+        vector_store = Milvus(
+            collection_name="research_paper_chatbot",
+            embedding_function=get_embedding_function(),
+            connection_args={"uri": uri}
+        )
+    else:
+        # Create a new vector store and drop any existing one
+        vector_store = Milvus.from_documents(
+            documents=docs,
+            embedding=embeddings,
+            collection_name="research_paper_chatbot",
+            connection_args={"uri": uri},
+            drop_old=True,
+        )
+        print("Vector Store Created")
+    return vector_store
 ```
+### Functionality:
+**Vector Store Creation**: If the collection (research_paper_chatbot) already exists, it loads the existing vector store. If not, it creates a new collection and stores the documents passed to it.
+**Collection Initialization**: The vector store is created by the Milvus.from_documents() method, which processes documents and stores them using the embeddings function.
 
-![5](https://drive.google.com/uc?export=download&id=1FFe3w8PE9HDd1mHEf_13FMzZxDSBngM2)
-
-**Figure shows the schema that creates the collection.**
-
-## 4. Usage  
-
-### Inserting and Querying Data  
-Milvus allows you to insert vector data into a collection and perform efficient similarity searches. Below is an example of how to insert data and run a query.
+### 2. Loading Existing Vector Store:
+If the vector store is already initialized, the load_exisiting_db function can be used to load the store from Milvus.
 
 ```python
-import numpy as np
+def load_exisiting_db(uri=MILVUS_URI):
+    """
+    Load an existing vector store from the local Milvus database specified by the URI.
 
-# Generate random data for insertion
-data = [
-    [i for i in range(1000)],  # IDs
-    np.random.random([1000, 128]).tolist()  # Vectors
-]
+    Args:
+        uri (str, optional): Path to the local Milvus db. Defaults to MILVUS_URI.
 
-# Insert data into the collection
-collection.insert(data)
-print("Data inserted successfully.")
-
-# Load the collection into memory for querying
-collection.load()
-
-# Define a query vector and search parameters
-query_vector = [np.random.random(128).tolist()]
-search_params = {"metric_type": "L2", "params": {"nprobe": 10}}
-
-# Perform the search
-results = collection.search(query_vector, "embedding", param=search_params, limit=5, output_fields=["id"])
-for result in results[0]:
-    print(f"ID: {result.id}, Distance: {result.distance}")
+    Returns:
+        vector_store: The vector store created.
+    """
+    vector_store = Milvus(
+        collection_name="research_paper_chatbot",
+        embedding_function=get_embedding_function(),
+        connection_args={"uri": uri},
+    )
+    print("Vector Store Loaded")
+    return vector_store
 ```
 
-This code demonstrates generating random vectors, inserting them into a Milvus collection, and performing a similarity search to retrieve the most similar vectors.
+### 3. Document Processing and Insertion:
+Documents are split into smaller chunks using split_documents() and then inserted into the vector store.
+
+```python
+def split_documents(documents):
+    """
+    Split the documents into chunks for processing.
+
+    Args:
+        documents (list): List of documents to split.
+
+    Returns:
+        list: A list of chunks of documents.
+    """
+    text_splitter = RecursiveCharacterTextSplitter(
+        chunk_size=2000,  # Split the text into chunks of 1000 characters
+        chunk_overlap=200,  # Overlap the chunks by 300 characters
+        is_separator_regex=False,  # Don't split on regex
+    )
+    docs = text_splitter.split_documents(documents)
+    return docs
+```
+
+This function ensures that documents are processed in manageable chunks and then stored in Milvus for efficient retrieval.
+
+## 4. Usage
+### Running the Application
+To run the application locally, follow these steps:
+
+**Clone the Repository**:
+```bash
+git clone https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4.git
+cd csusb_fall2024_cse6550_team4
+```
+
+**Build the Docker Image**: Build the Docker image using the provided Dockerfile:
+```bash
+docker build -t team4_chatbot .
+```
+**Run the Docker Container**: After building the image, run the Docker container to start the app:
+
+```bash
+docker run -d -p 19530:19530 -p 5004:5004 -p 6004:6004 --name chatbot team4_chatbot
+```
+
+**Access the Streamlit Interface**: Open your browser and go to http://localhost:5004 to interact with the chatbot interface.
+
+The Streamlit app will display a text input box where you can type your queries.
+
+### Inserting Data into Milvus
+Inserting data into the Milvus vector store is done after generating document embeddings. Below is the code snippet used in the project for inserting data into the vector store:
+
+```python
+def create_vector_store(docs, embeddings, uri):
+    """
+    Initializes or loads a vector store in Milvus from documents and embeddings.
+
+    Args:
+        docs (list): The documents to be inserted into the vector store.
+        embeddings: The model used to generate embeddings for the documents.
+        uri (str): The URI of the local Milvus database.
+
+    Returns:
+        vector_store: The created or loaded vector store.
+    """
+    # Ensure the directory exists for the Milvus database
+    head = os.path.split(uri)
+    os.makedirs(head[0], exist_ok=True)
+
+    # Connect to Milvus
+    connections.connect("default", uri=uri)
+
+    # Check if the collection exists; if it does, load it, else create a new one
+    if utility.has_collection("research_paper_chatbot"):
+        print("Collection already exists. Loading existing Vector Store.")
+        vector_store = Milvus(
+            collection_name="research_paper_chatbot",
+            embedding_function=get_embedding_function(),
+            connection_args={"uri": uri}
+        )
+    else:
+        # Create a new vector store and insert documents
+        vector_store = Milvus.from_documents(
+            documents=docs,
+            embedding=embeddings,
+            collection_name="research_paper_chatbot",
+            connection_args={"uri": uri},
+            drop_old=True,  # Drop old collection if it exists
+        )
+        print("Vector Store Created")
+    return vector_store
+```
+**What This Code Does:**
+It connects to the Milvus instance and checks if the collection (research_paper_chatbot) exists. If not, it creates a new collection and inserts the provided documents (docs), which are processed into embeddings.
+Important: Make sure your documents are converted into embeddings before passing them to this function.
+
+### Querying Data from Milvus
+Once data is inserted into the collection, you can query Milvus for relevant documents based on the user's input. Below is the code for querying data from the Milvus collection:
+
+```python
+def query_rag(query):
+    """
+    Entry point for the RAG model to generate an answer to a given query.
+
+    Args:
+        query (str): The query string for which an answer is to be generated.
+    
+    Returns:
+        str: The formatted answer with a unique source link (if available).
+    """
+    # Define the model
+    model = ChatMistralAI(model='open-mistral-7b', api_key=MISTRAL_API_KEY, temperature=0.2)
+    print("Model Loaded")
+
+    prompt = create_prompt()
+
+    # Load the vector store and create the retriever
+    vector_store = load_exisiting_db(uri=MILVUS_URI)
+    retriever = ScoreThresholdRetriever(vector_store=vector_store, score_threshold=0.2, k=3)  # Adjust k as needed
+    
+    try:
+        # Set up document and retrieval chains
+        document_chain = create_stuff_documents_chain(model, prompt)
+        print("Document Chain Created")
+
+        retrieval_chain = create_retrieval_chain(retriever, document_chain)
+        print("Retrieval Chain Created")
+
+        # Get relevant documents
+        relevant_docs = retriever.get_relevant_documents(query)
+        print(f"Relevant Documents: {relevant_docs}")
+        
+        # Generate response
+        response = retrieval_chain.invoke({"input": query})
+        response_text = response.get("answer", "No answer found.")
+
+        # Collect unique links
+        unique_links = set()
+        for doc in relevant_docs:
+            metadata = doc.metadata if hasattr(doc, "metadata") else {}
+            source = metadata.get("source", "Unknown").split("/")[-1]
+            page = metadata.get("page", "Unknown")
+
+            # Ensure page is an integer
+            try:
+                page = int(page)
+            except ValueError:
+                page = 1  # Default to page 1 if invalid
+
+            # Create a unique link
+            if source != "Unknown":
+                link = f'<a href="/team4/?view=pdf&file={data_dir}/{source}&page={page}" target="_blank" style="color : white">[more_info]</a>'
+                unique_links.add(link)  # Adds only if link is unique
+
+        # Append source links to response text
+        if unique_links:
+            response_text += f"\n\nSource: {''.join(unique_links)}"
+
+        return response_text
+
+    except HTTPStatusError as e:
+        print(f"HTTPStatusError: {e}")
+        if e.response.status_code == 429:
+            return "I am currently experiencing high traffic. Please try again later."
+        return f"HTTPStatusError: {e}"
+```
+
+**What This Code Does**:
+The function first retrieves relevant documents from Milvus based on the query input.
+The ScoreThresholdRetriever is used to filter out documents that don’t meet the relevance score.
+After retrieving the documents, the chatbot generates a response using the ChatMistralAI model and appends unique source links (e.g., PDF document references) to the response.
 
 ## 5. Troubleshooting  
 
