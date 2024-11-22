@@ -19,10 +19,13 @@ ipykernel
 Image : Add Jupyter to requirements.txt
 
 2.Check dependencies
-Specify the base image for the Docker container in your `Dockerfile`. Use the lightweight version of Python:
-FROM python:3.11-slim
+Specify the base image for the Docker container in your Dockerfile. Use the lightweight version of Python:
+
+`FROM python:3.11-slim`
+
 Set the working directory:
-WORKDIR /app
+
+`WORKDIR /app`
 
 3. Verify the installation by running:
    ```bash
