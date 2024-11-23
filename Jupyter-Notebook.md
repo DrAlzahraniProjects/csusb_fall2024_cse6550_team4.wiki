@@ -263,8 +263,11 @@ Check logs: Review the terminal output when starting the container for any error
 
 Verify CMD: Ensure that the command to start Jupyter Notebook is correctly specified in the Dockerfile
 
+<img width="569" alt="image" src="https://github.com/user-attachments/assets/8451e6a5-0dbb-452a-8cee-b80162c512d2">
+
 
 <img width="668" alt="image" src="https://github.com/user-attachments/assets/75bc0da0-43da-44fb-b6d6-06b9b57e0a9d">
+
 
 2.Unable to access Jupyter in browser
 
