@@ -160,6 +160,8 @@ Necessary packages are installed into the team4_env environment from the require
 ```bash
 RUN mamba install --name team4_env --yes --file requirements.txt
 ```
+![image](https://github.com/user-attachments/assets/69a78bcf-ff04-4a52-8761-c5f223161da7)
+
 Mamba ensures efficient dependency resolution and package installation, making it a preferred choice over Conda for this step.
 
 - *Additional Libraries*
