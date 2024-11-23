@@ -24,14 +24,17 @@ After specifying the base image, the Dockerfile installs necessary system depend
 ```bash
 RUN apt-get update && apt-get install -y wget && apt-get clean
 ```
+![image](https://github.com/user-attachments/assets/77600142-c6f2-4a82-9c6d-87511c5737a6)
 
 Mamba is installed by first updating Conda and then using it to install Mamba from the Conda-Forge channel.
 
 ```bash
-RUN conda update -n base conda -y
-RUN conda config --add channels defaults
-RUN conda config --add channels conda-forge
-RUN conda install -c conda-forge mamba -y
+- Update conda to ensure the latest version:
+  - RUN conda update -n base conda -y
+![image](https://github.com/user-attachments/assets/c5cf6152-484f-4575-816b-70aa57442de7)
+- Install Mamba using Conda (Mamba is faster than Conda)
+  - RUN conda install -c conda-forge mamba -y
+![image](https://github.com/user-attachments/assets/62e24ad9-994a-4f91-96d9-4dc68e85b787)
 ```
 
 ### Creating the Environment
@@ -48,6 +51,7 @@ The Dockerfile also sets up the environment by activating the conda environment 
 COPY requirements.txt /app/requirements.txt
 RUN mamba install --name team4_env --yes --file requirements.txt && mamba clean --all -f -y
 ```
+![image](https://github.com/user-attachments/assets/2bbd5190-52fd-4596-8e04-c3e70a210d7f)
 
 - *Build the Docker Image*:
    - Navigate into the cloned repository directory and use the provided Dockerfile to build the Docker image. This process compiles all necessary dependencies and sets up the environment as defined in the Dockerfile.
