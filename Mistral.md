@@ -234,9 +234,16 @@ Here's an example of how the chatbot processes a query and generates a response:
 **Source Links**:
 If relevant documents were used to generate the answer, source links (e.g., links to PDFs) would be appended.
 
+### Integrating Mistral into RAG Workflow
+Mistral is used in the Retrieval-Augmented Generation (RAG) workflow, where relevant documents are retrieved based on the user query, and Mistral is used to generate responses using those documents.
+
+**Document Retrieval:** The first step is retrieving the most relevant documents from a vector store (such as Milvus) based on the query.
+
+**Generate Response:** Once relevant context is retrieved, the generate_response() function generates a response using Mistral. The response can be enhanced by providing context from these documents.
+
 ## 5. Troubleshooting  
 
-### API Key Issues
+### 1. API Key Issues
 If you encounter errors related to the API key, ensure that:
 
 You have a valid API key.
@@ -247,13 +254,73 @@ Check the environment variable with the following command:
 echo $MISTRAL_API_KEY
 ```
 
-### Model Initialization Errors
+### 2. Model Initialization Errors
 If the Mistral model fails to load or you encounter an error during initialization:
 
 Ensure the open-mistral package is installed.
 Verify your API key is valid and properly set in the .env file.
 
-### Debugging Tips
+
+### 3. Mistral Model Not Loading
+Sometimes, the model may fail to load properly due to issues with the API connection or the model configuration.
+
+**Symptoms**:
+
+Error: Failed to load the Mistral model
+
+Error: Connection error with Mistral API
+
+Log Output: Mistral model initialization failed
+
+**Solution**:
+
+**Check Network Connection**: Ensure that your system has an active internet connection, as Mistral relies on external API calls.
+
+**Verify API URL**: Check if the correct API endpoint URL is being used for Mistral, especially if you're using a custom endpoint or proxy.
+
+**Check for Downtime**: Mistral's API might be down temporarily. Check their service status or wait for a few minutes and retry.
+
+**Test API Key**: Ensure the API key is not restricted to certain IPs or regions. Test the key in a simple script to ensure it works.
+
+### 4. No Response from Mistral
+If Mistral generates no output or an empty response, it might be due to improper query formatting, timeout issues, or a misconfigured model.
+
+**Symptoms**:
+
+Error: Empty response ({})
+
+Log Output: Response generation failed
+
+Error: Timeout exceeded
+
+**Solution**:
+
+**Check Query Length**: Ensure that the input query is properly formatted and not too long. Mistral might fail to process excessively long inputs.
+
+**Check Model Parameters**: Verify that the temperature and other model parameters are properly set. Extremely high or low temperatures can result in less meaningful responses.
+
+**API Timeout**: If the query is too complex or the model is overloaded, the request might time out. You can try:
+
+Lowering the complexity of the query.
+
+Increasing the timeout setting, if configurable in your API integration.
+
+### 5. API Rate Limiting
+Mistral has rate limits on how many requests can be made within a specific time frame. If you exceed these limits, Mistral may return errors.
+
+**Symptoms**:
+
+Error: Rate limit exceeded
+
+Response: “Too many requests in a given time.”
+
+**Solution**:
+
+**Rate Limiting**: Check Mistral’s documentation for rate limits. If your application exceeds the limit, implement rate-limiting logic or use exponential backoff to retry requests after a short delay.
+
+**Reduce Requests**: Try to optimize how often the application sends requests to Mistral, especially if it’s making multiple queries in a short period.
+
+### 6. Debugging Tips
 **Model Response Not Generating**: If the response isn't generated, check for network connectivity issues or API key validity.
 
 **Error Logs**: Always check the logs for specific error messages related to Mistral, which will help identify configuration or network issues.
