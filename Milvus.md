@@ -33,6 +33,11 @@ This section outlines the steps to set up Milvus and the project environment usi
    ```bash
    docker build -t team4_chatbot . 
    ``` 
+
+   ![1](https://drive.google.com/uc?export=download&id=1bBiOt7rny9g9b9insBoBjDaKQ892OJmj)
+
+   **Figure shows the milvus installation command in the docker file.**
+
 3. **Run the Docker Container**:
    Start the container with the following command:
 
@@ -47,18 +52,11 @@ This section outlines the steps to set up Milvus and the project environment usi
    python -c "from pymilvus import connections; connections.connect(); print('Milvus connected')"  
    ```
 
+   ![5](https://drive.google.com/uc?export=download&id=1tE_3c_D7Na14HriYgbaPdhxQwAqyalei)
+   
+   **Figure shows how the statement imports the Milvus integration module from the langchain-milvus package.**
+
 ## 2. Configuration
-
-### Environment Variables
-To ensure proper operation, configure environment variables for the project. Create a `.env` file in the project root directory or update it if already existing with the following content:
-
-```bash
-MILVUS_HOST=localhost
-MILVUS_PORT=19530
-```
-
-![3](https://drive.google.com/uc?export=download&id=1lvAPhtfJQ8GjgaKFe5iIeA8uZpJzjOI4)
-**Figure shows updating the env file with the required connection details.**
 
 ### Connecting to Milvus
 To establish communication with Milvus, we use the pymilvus library in our project. The connection logic is defined in the bot.py file within the initialize_milvus function.
@@ -101,6 +99,10 @@ The function sets up or retrieves the vector store used for managing document em
 
 **Confirmation:**
 A log message confirms successful initialization of the Milvus vector store.
+
+![4](https://drive.google.com/uc?export=download&id=1WJrSPsWYCCkwHKwHcZSzzKAI-zV1AIUW)
+
+**Figure shows how Milvus is initialized and connection is established.**
 
 ## 3. Implementation  
 
@@ -147,6 +149,10 @@ def create_vector_store(docs, embeddings, uri):
 **Vector Store Creation**: If the collection (research_paper_chatbot) already exists, it loads the existing vector store. If not, it creates a new collection and stores the documents passed to it.
 **Collection Initialization**: The vector store is created by the Milvus.from_documents() method, which processes documents and stores them using the embeddings function.
 
+![2](https://drive.google.com/uc?export=download&id=1oGt0Mc-1RwOUqoXduOvcdTg5cFszRL4L)
+
+**Figure shows the creation of vector_store using Milvus.**
+
 ### 2. Loading Existing Vector Store:
 If the vector store is already initialized, the load_exisiting_db function can be used to load the store from Milvus.
 
@@ -169,6 +175,10 @@ def load_exisiting_db(uri=MILVUS_URI):
     print("Vector Store Loaded")
     return vector_store
 ```
+
+![3](https://drive.google.com/uc?export=download&id=1gz-owGWx0W1wZWf_kmfy7ZngK7qcotEc)
+
+**Figure shows loading of existing vector_store.**
 
 ### 3. Document Processing and Insertion:
 Documents are split into smaller chunks using split_documents() and then inserted into the vector store.
