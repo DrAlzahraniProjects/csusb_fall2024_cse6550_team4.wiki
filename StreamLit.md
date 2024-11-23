@@ -75,7 +75,7 @@ st.write("This is your first Streamlit app. Congratulations!")
 ```bash
 streamlit run app.py
 ```
-View in Browser: After running the command, Streamlit will provide a local URL (e.g., http://localhost:8501). Open this URL in your browser to view the app.
+View in Browser: After running the command, Streamlit will provide a local URL (e.g., http://localhost:84/team4). Open this URL in your browser to view the app.
 ### Troubleshooting Tips
 If you encounter issues, here are a few common troubleshooting steps:
 
