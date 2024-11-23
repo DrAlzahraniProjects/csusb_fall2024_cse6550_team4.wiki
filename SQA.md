@@ -4,28 +4,28 @@
  What is KnowLog?
 ```
 ```bash
-  ⁠How does LLm's work?
+  ⁠ How chatGPT works?
 ```
 ```bash
- ⁠What is regression testing?
+ ⁠ What is convo-genAl?
 ```
 ```bash
- What is risk identification?
+ What is the effectiveness of codex in few shot learning?
 ```
 ```bash
- How knowlog is different from Unilog?
+ What are convolutional networks?
 ```
 ```bash
- What is fault localisation?
+ How large language models work?
 ```
 ```bash
- ⁠How chatGPT works?
+ ⁠ What is P-EPR?
 ```
 ```bash
- ⁠What actually is artificial intelligence?
+ ⁠ What is generative artificial intelligence?
 ```
 ```bash
- ⁠What is automated android bug?
+ ⁠ What is the problem and solution of research paper related to convogen-Al?
 ```
 ```bash
  ⁠How vulnerabilities are detected?
