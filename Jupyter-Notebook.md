@@ -104,12 +104,6 @@ This appends a configuration line to the `jupyter_notebook_config.py` file that 
 ### Implementation
 #### Jupyter implementation
 
-
-<img width="440" alt="image" src="https://github.com/user-attachments/assets/521aeb16-6bc7-45c9-af4e-3e52000bb1a7">
-
-
-
-
 <img width="439" alt="image" src="https://github.com/user-attachments/assets/194ef177-2588-4cd7-9769-e07ce2f57836">
 
 1.Installing Jupyter and IPython Kernel
@@ -175,30 +169,30 @@ Launching the Jupyter Container: Run the Docker container with Jupyter using:
 docker run -d -p 5004:5004 -p 6004:6004 shaikmohammad/team3-app
 ```
 ### Usage
-#### Keyboard Shortcuts
----
 
-### Keyboard Shortcuts
-#### Shortcut Actions
-- `Shift + Enter`: Run Cell and Move to Next
-- `A`: Insert Cell Above
-- `B`: Insert Cell Below
-- `D, D` (press twice): Delete Cell
-- `M`: Convert to Markdown
+Usage of Jupyter for the documentation of Swebok chatbot:
 
-**Tip**: Press `H` in Jupyter Notebook to see a full list of shortcuts.
+Jupyter documentation is a comprehensive guide for the SWEBOK textbook chatbot, providing clear, structured documentation.
 
-### Using Markdown Cells
-Jupyter Notebook supports Markdown, allowing you to document your code effectively.
+The notebook serves as both a development environment and a documentation resource, integrating code, explanatory markdown, and interactive elements to demonstrate the chatbot's workflow.
 
-#### Common Markdown Syntax
-- **Headers**: `# Header`
-- **Bold Text**: `**Bold Text**`
-- **Code Blocks**:
-  ```python
-  print("Hello, Jupyter!")
-  ```
----
+The documentation is organized into the following sections:
+Introduction
+Purpose: Provides a high-level overview of the chatbot, designed as an educational tool for querying SWEBOK content.
+Details: Links to the textbook and highlights the use of Mistral 7B and LangChain libraries for a Retrieval-Augmented Generation (RAG) chatbot.
+Setup
+Environment Requirements: Specifies Python version and dependencies.
+Library Setup: Details the tools and libraries used, including LangChain modules and embedding models.
+Building the Chatbot
+Document Loading: Explains how to load SWEBOK documents as the chatbot's corpus using Python scripts.
+Embeddings: Outlines the process of generating vector embeddings using Alibaba’s HuggingFace embedding model.
+FAISS Vector Store: Details the storage and retrieval system for embedding vectors to enhance query efficiency.
+Improvement of chatbot with Inference
+Helper Functions: Introduces similarity search and response generation methods for efficiently retrieving context-relevant information.
+Prompt Engineering: Defines a structured system prompt for the chatbot to guide its behavior and response generation.
+Testing the Chatbot
+Demonstrates the integration of interactive widgets to test user queries directly within the Jupyter Notebook.
+Highlights the ability to refine and debug chatbot interactions interactively. 
 
 ## Troubleshooting
 This section includes solutions to common issues in Jupyter Notebook.
