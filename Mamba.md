@@ -205,7 +205,7 @@ Install required system libraries, like build-essential for compatibility:
 ```bash
 RUN apt-get update && apt-get install -y build-essential cmake
 ```
-![image](https://github.com/user-attachments/assets/10c02937-f324-47fc-8a20-b85e732cf452)
+![image](https://github.com/user-attachments/assets/2fdc0784-026e-4616-84c4-8f6be28a7971)
 
 By leveraging Mamba, the implementation process benefits from significant time savings during the Docker build, while maintaining a reproducible and consistent environment.
 
