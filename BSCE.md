@@ -136,7 +136,8 @@ You can also click on the HTTP History tab to view the list of request history.
 
  #### Intercepting Requests:
 
-![image](https://github.com/user-attachments/assets/597a977f-b17c-48b9-9b15-c394169ee1ad)
+![image](https://github.com/user-attachments/assets/bc161bc9-1762-4f65-ab7a-94f49d3e00cc)
+
 
 1. Ensure the Proxy is active and your browser is configured.
 2. Use the browser to navigate to a web application.
