@@ -241,7 +241,13 @@ sudo apt --fix-broken install
 1. Proxy Issues:
 - Solution:
 Ensure proxy settings in your browser match Burp Suite (127.0.0.1:8080).
+
+![image](https://github.com/user-attachments/assets/70dd45d1-72c1-4687-92fa-6adc83a11530)
+
 Verify Burp’s proxy listener is active in Proxy > Options.
+
+![image](https://github.com/user-attachments/assets/96e80370-01f6-46c3-9c20-82310f7decf6)
+
 Check if a firewall is blocking the connection
 
 2. SSL Errors:
@@ -259,6 +265,9 @@ Re-download and re-install the certificate if necessary.
 
 4. Intercepting Issues:
 - Ensure that Burp Suite’s Intercept is set to on.
+
+![image](https://github.com/user-attachments/assets/76231ee8-66ab-4acb-a3f6-4f153815c0ac)
+
 - Confirm your browser is configured to use Burp as the proxy.
 - Check for firewall or network issues that might block proxy communication.
 
