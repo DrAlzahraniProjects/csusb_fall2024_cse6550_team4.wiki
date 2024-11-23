@@ -152,8 +152,6 @@ If you encounter issues while using Burp Suite, consider the following troublesh
 - SSL Errors: If you face SSL certificate errors, confirm that the Burp CA certificate is correctly installed in your browser.
 - Performance Issues: If Burp is slow or unresponsive, check your system resources and consider restarting the application.
 
-![image](https://github.com/user-attachments/assets/68245287-2b4c-4113-b17d-9e723f7e4870)
-
 
 ## Resources
 
