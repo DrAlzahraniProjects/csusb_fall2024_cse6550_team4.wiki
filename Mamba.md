@@ -107,6 +107,19 @@ RUN mamba install -c conda-forge mamba -y
 ```
 This command installs Mamba itself using the Conda-Forge channel, which is known for its extensive collection of precompiled, high-quality packages. Once installed, Mamba can be further used to efficiently install other dependencies required for the team4_env environment.
 
+- *Adding Channels*:
+
+Configure Conda to use the conda-forge and default channels for package installation:
+```bash
+RUN conda config --add channels defaults 
+```
+![image](https://github.com/user-attachments/assets/49e5751a-bfd8-43df-ba67-d5daa3d7e3b8)
+
+```bash 
+RUN conda config --add channels conda-forge
+```
+![image](https://github.com/user-attachments/assets/06456b67-8017-4e0c-9312-60abc1505b06)
+
 By leveraging Mamba, the Dockerfile benefits from faster dependency resolution and installation, improving the overall build time and reliability of the setup process.
 
 ### Listing Installed Packages
@@ -117,6 +130,14 @@ By leveraging Mamba, the Dockerfile benefits from faster dependency resolution a
 mamba list
 ```
 This command will display a list of all installed packages along with their versions and build information.
+
+- *Environment Activation*:
+
+Ensure the environment is automatically activated in every new shell session:
+```bash
+RUN echo "source activate team4_env" >> ~/.bashrc
+```
+![image](https://github.com/user-attachments/assets/53e5dd43-68b2-4425-b355-eb3d5406dcd8)
  
 ## Implementation
 
