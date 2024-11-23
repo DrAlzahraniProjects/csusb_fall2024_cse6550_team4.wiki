@@ -104,7 +104,10 @@ This appends a configuration line to the `jupyter_notebook_config.py` file that 
 ### Implementation
 #### Jupyter implementation
 
+
 <img width="440" alt="image" src="https://github.com/user-attachments/assets/521aeb16-6bc7-45c9-af4e-3e52000bb1a7">
+
+
 
 
 <img width="439" alt="image" src="https://github.com/user-attachments/assets/194ef177-2588-4cd7-9769-e07ce2f57836">
