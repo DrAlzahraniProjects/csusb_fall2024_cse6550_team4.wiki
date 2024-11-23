@@ -200,6 +200,13 @@ RUN source activate team4_env && mamba install --yes streamlit jupyter langchain
 ![image](https://github.com/user-attachments/assets/38c305b2-dbd2-47b7-9fa9-d993813a5270)
 Mamba’s speed and robustness reduce installation time, ensuring the additional tools are installed seamlessly.
 
+### System Dependencies
+Install required system libraries, like build-essential for compatibility:
+```bash
+RUN apt-get update && apt-get install -y build-essential cmake
+```
+![image](https://github.com/user-attachments/assets/10c02937-f324-47fc-8a20-b85e732cf452)
+
 By leveraging Mamba, the implementation process benefits from significant time savings during the Docker build, while maintaining a reproducible and consistent environment.
 
 
