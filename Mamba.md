@@ -105,7 +105,7 @@ The mamba package manager, a fast and efficient alternative to conda, is utilize
 ```bash
 RUN mamba install -c conda-forge mamba -y
 ```
-![image](https://github.com/user-attachments/assets/84c37d1b-dce2-407d-99a6-42ac1923399c)
+![image](https://github.com/user-attachments/assets/92edd924-158a-4d9d-aa06-94bc2c78d348)
 
 This command installs Mamba itself using the Conda-Forge channel, which is known for its extensive collection of precompiled, high-quality packages. Once installed, Mamba can be further used to efficiently install other dependencies required for the team4_env environment.
 
