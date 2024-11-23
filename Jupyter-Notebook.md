@@ -104,7 +104,7 @@ This appends a configuration line to the `jupyter_notebook_config.py` file that 
 ### Implementation
 #### Jupyter implementation
 
-<img width="439" alt="image" src="https://github.com/user-attachments/assets/194ef177-2588-4cd7-9769-e07ce2f57836">
+<img width="692" alt="image" src="https://github.com/user-attachments/assets/be5ff7e5-fe7b-4fdd-aec7-322d2936de73">
 
 1.Installing Jupyter and IPython Kernel
 
