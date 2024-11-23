@@ -244,9 +244,11 @@ Ensure proxy settings in your browser match Burp Suite (127.0.0.1:8080).
 
 ![image](https://github.com/user-attachments/assets/70dd45d1-72c1-4687-92fa-6adc83a11530)
 
-Verify Burp’s proxy listener is active in Proxy > Options.
-
 ![image](https://github.com/user-attachments/assets/96e80370-01f6-46c3-9c20-82310f7decf6)
+
+![image](https://github.com/user-attachments/assets/83fe9432-b0d2-41bb-ac07-ce6ce5a12ccc)
+
+Verify Burp’s proxy listener is active in Proxy > Options.
 
 Check if a firewall is blocking the connection
 
