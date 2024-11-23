@@ -83,9 +83,9 @@ If you encounter issues, here are a few common troubleshooting steps:
 ```bash 
 python -m pip install --upgrade pip
 ```
-### Port Issues: If http://localhost:8501 doesn’t open, the default port might be in use. Try a different port:
+### Port Issues: If ttp://localhost:84/team4 doesn’t open, the default port might be in use. Try a different port:
 ```bash
-streamlit run app.py --server.port 8502
+streamlit run http://127.0.0.1:5004/
 ```
 ### Activation Issues on Windows: If activating the virtual environment fails, ensure Python’s Scripts folder is in your system’s PATH.
 
