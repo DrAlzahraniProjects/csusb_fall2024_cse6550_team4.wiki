@@ -66,6 +66,9 @@ RUN /bin/bash -c "source ~/.bashrc && mamba install -c conda-forge jupyter"
 ### Configuration
 Steps to configure Jupyter in the Dockerfile:
 
+<img width="720" alt="image" src="https://github.com/user-attachments/assets/53aa7467-f9e5-4dc3-a50e-3be5c8d30eb7">
+
+
 1.Environment activation
 ```bash
 ENV PATH /root/miniconda3/envs/team3_env/bin:$PATH
