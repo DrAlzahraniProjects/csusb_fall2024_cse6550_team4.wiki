@@ -220,12 +220,11 @@ Highlights the ability to refine and debug chatbot interactions interactively.
 
 <img width="901" alt="image" src="https://github.com/user-attachments/assets/8a9d19c5-13d0-4943-878a-27653f3dc3e2">
 
-
-<img width="623" alt="image" src="https://github.com/user-attachments/assets/ec079789-7ecd-488d-8f92-d0dab1195fd6">
-
 6.Conclusion
 
 Summarizes the steps taken to develop, test, and enhance the chatbot.
+
+<img width="919" alt="image" src="https://github.com/user-attachments/assets/6e614a57-08d2-4875-a07f-294e612bf24f">
 
 
 ## Troubleshooting
