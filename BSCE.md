@@ -147,6 +147,10 @@ You can also click on the HTTP History tab to view the list of request history.
 
 1. Ensure the Proxy is active and your browser is configured.
 2. Use the browser to navigate to a web application.
+
+![image](https://github.com/user-attachments/assets/d0d25acd-d867-464e-854f-6a7c6dea18b9)
+
+
 3. Burp will intercept the requests, allowing you to analyze and modify them before they reach the server.
 
  #### Spidering a Website:
