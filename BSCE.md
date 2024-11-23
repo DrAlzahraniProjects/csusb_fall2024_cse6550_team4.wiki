@@ -51,7 +51,7 @@ Go to the “Proxy” tab, then click on the sub-tab “Options/Proxy Setting”
 
 ![image](https://github.com/user-attachments/assets/38d3d5e6-c29d-48a7-890c-17309b0cc7ba)
 
-### Proxy Configuration
+### Setting up Proxy Configuration
 - Launch Burp Suite.
 - Go to the Proxy tab and select Options.
 - Ensure the proxy listener is enabled on the default port (usually 8080).
