@@ -71,15 +71,17 @@ Steps to configure Jupyter in the Dockerfile:
 
 1.Environment activation
 ```bash
-ENV PATH /root/miniconda3/envs/team3_env/bin:$PATH
+ENV PATH /root/miniconda3/envs/team4_env/bin:$PATH
 ```
 Set the environment path for your Conda environment:
 
-The environment path is set to include team3_env
+The environment path is set to include team4_env
+
+<img width="695" alt="image" src="https://github.com/user-attachments/assets/7b8f7ba4-5188-40a3-8742-c9dd1388023b">
 
 The activation command is appended to .bashrc to activate the environment
 ```bash
-RUN echo "source activate team3_env" >> ~/.bashrc
+RUN echo "source activate team4_env" >> ~/.bashrc
 ```
 
 <img width="629" alt="image" src="https://github.com/user-attachments/assets/f85cc744-82a0-4c03-87d0-5fdccbc97b0f">
@@ -92,7 +94,7 @@ Create a configuration directory and set configurations:
 RUN mkdir -p /root/.jupyter && \
     echo "c.NotebookApp.allow_root = True" >> /root/.jupyter/jupyter_notebook_config.py && \
     echo "c.NotebookApp.ip = '0.0.0.0'" >> /root/.jupyter/jupyter_notebook_config.py && \
-    echo "c.NotebookApp.port = 6003" >> /root/.jupyter/jupyter_notebook_config.py && \
+    echo "c.NotebookApp.port = 6004" >> /root/.jupyter/jupyter_notebook_config.py && \
     echo "c.NotebookApp.open_browser = False" >> /root/.jupyter/jupyter_notebook_config.py && \
     echo "c.NotebookApp.token = ''" >> /root/.jupyter/jupyter_notebook_config.py && \
     echo "c.NotebookApp.password = ''" >> /root/.jupyter/jupyter_notebook_config.py && \
