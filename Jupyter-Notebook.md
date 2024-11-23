@@ -183,6 +183,9 @@ CMD ["jupyter", "notebook", "--port=6004", "--no-browser", "--ip=0.0.0.0"]
 ```bash
 docker run -d -p 5004:5004 -p 6004:6004 shaik/team4-app
 ```
+
+<img width="467" alt="image" src="https://github.com/user-attachments/assets/4a39f861-802e-4ea0-8604-780fde0762a2">
+
 7.Using Jupyter in Docker:
 Launching the Jupyter Container: Run the Docker container with Jupyter using:
 ```bash
