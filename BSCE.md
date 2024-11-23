@@ -161,6 +161,9 @@ You can also click on the HTTP History tab to view the list of request history.
 #### Scanning for Vulnerabilities:
 
 1. Go to the Scanner tab.
+
+![image](https://github.com/user-attachments/assets/dadab83c-562f-441e-a8f0-d516b6c940b4)
+
 2. Right-click on the target and select Scan.
 3. Review the findings for potential vulnerabilities.
 
