@@ -190,6 +190,9 @@ Environment Requirements: Specifies Python version and dependencies.
 
 Library Setup: Details the tools and libraries used, including LangChain modules and embedding models.
 
+<img width="734" alt="image" src="https://github.com/user-attachments/assets/4a679793-03f3-4a76-85dc-c0a651e1ecb9">
+
+
 3.Building the Chatbot
 
 Document Loading: Explains how to load SWEBOK documents as the chatbot's corpus using Python scripts.
@@ -198,17 +201,25 @@ Embeddings: Outlines the process of generating vector embeddings using Alibabaâ€
 
 FAISS Vector Store: Details the storage and retrieval system for embedding vectors to enhance query efficiency.
 
+<img width="724" alt="image" src="https://github.com/user-attachments/assets/2ca482b4-9558-4846-bfe1-05c73df38a5d">
+
+
 4.Improvement of chatbot with Inference
 
 Helper Functions: Introduces similarity search and response generation methods for efficiently retrieving context-relevant information.
 
 Prompt Engineering: Defines a structured system prompt for the chatbot to guide its behavior and response generation.
 
+<img width="587" alt="image" src="https://github.com/user-attachments/assets/f694ed99-93f7-4eb3-bb58-e857bfd203d0">
+
 5.Testing the Chatbot
 
 Demonstrates the integration of interactive widgets to test user queries directly within the Jupyter Notebook.
 
 Highlights the ability to refine and debug chatbot interactions interactively. 
+
+<img width="901" alt="image" src="https://github.com/user-attachments/assets/8a9d19c5-13d0-4943-878a-27653f3dc3e2">
+
 
 <img width="623" alt="image" src="https://github.com/user-attachments/assets/ec079789-7ecd-488d-8f92-d0dab1195fd6">
 
