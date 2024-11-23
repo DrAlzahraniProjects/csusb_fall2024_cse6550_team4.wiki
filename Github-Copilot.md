@@ -154,6 +154,9 @@ Leverage Copilot Chat: Use Copilot Chat for more complex queries and discussions
 * Using Copilot for Code Completions
 Objective: Demonstrate how Copilot's code suggestions can be integrated into various stages of coding.
 Example: "You can use Copilot to autocomplete functions. Start by writing the beginning of a function, and Copilot will suggest the rest. For instance, typing def calculate_sum( will prompt Copilot to suggest parameter and body completions."
+<img width="1512" alt="Screenshot 2024-11-22 at 10 22 17 PM" src="https://github.com/user-attachments/assets/aaa5b074-36d4-4969-9caa-0dac61d612d5">
+
+* "Copilot identifies the mistral key in the `.env` file and shows its references in the code."
 
 * Generating Functions from Prompts
 Objective: Show how to prompt Copilot to generate entire functions based on descriptions.
@@ -179,6 +182,7 @@ Session Management
 
 * chat_history for tracking the conversation.feedback for storing user-provided feedback on bot responses.
 The initialize_milvus() function sets up a vector_store for conversational data.
+
 ![WhatsApp Image 2024-11-22 at 9 56 07 PM](https://github.com/user-attachments/assets/0ac82572-0af3-43ea-869d-819841dfd25c)
  * "GitHub Copilot offers quick fixes and explanations to enhance code functionality and clarity."
 
@@ -271,6 +275,8 @@ Here’s a simple explanation:
 ![Screenshot (21)](https://github.com/user-attachments/assets/33c8430a-1b8f-4b11-be77-2635910cd566)
 
                      Usage process for the github copilot.
+<img width="1512" alt="Screenshot 2024-11-22 at 9 49 32 PM" src="https://github.com/user-attachments/assets/c2112417-a9e1-4259-8546-205929940858">
+ * Copilot summarizes the repository's purpose and language composition
 
 *Here are some quick ways to use GitHub Copilot:*
 
