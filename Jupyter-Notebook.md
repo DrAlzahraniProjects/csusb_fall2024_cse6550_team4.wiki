@@ -106,14 +106,21 @@ This appends a configuration line to the `jupyter_notebook_config.py` file that 
 
 <img width="440" alt="image" src="https://github.com/user-attachments/assets/521aeb16-6bc7-45c9-af4e-3e52000bb1a7">
 
+
 <img width="439" alt="image" src="https://github.com/user-attachments/assets/194ef177-2588-4cd7-9769-e07ce2f57836">
+
 1.Installing Jupyter and IPython Kernel
-To install Jupyter and IPython kernel, add this to Dockerfile:
+
+To install Jupyter and `IPython kernel`, add this to Dockerfile:
+
 ```bash
 RUN /bin/bash -c "source ~/.bashrc && mamba install -c conda-forge jupyter ipykernel"
 ```
+
 `/bin/bash -c`: Executes the command within a new bash shell.
+
 `source ~/.bashrc`: Loads the user's Bash configuration to ensure that the Conda environment is activated properly
+
 `mamba install -c conda-forge jupyter ipykernel`: Installs both Jupyter Notebook and the IPython kernel (needed to run Python code in Jupyter) from the conda-forge channel. Mamba is used for faster package management
 
 2.Installing the kernel for the environment
