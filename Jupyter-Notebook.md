@@ -178,19 +178,19 @@ The notebook serves as both a development environment and a documentation resour
 
 The documentation is organized into the following sections:
 
-Introduction
+1.Introduction
 
 Purpose: Provides a high-level overview of the chatbot, designed as an educational tool for querying SWEBOK content.
 
 Details: Links to the textbook and highlights the use of Mistral 7B and LangChain libraries for a Retrieval-Augmented Generation (RAG) chatbot.
 
-Setup
+2.Setup
 
 Environment Requirements: Specifies Python version and dependencies.
 
 Library Setup: Details the tools and libraries used, including LangChain modules and embedding models.
 
-Building the Chatbot
+3.Building the Chatbot
 
 Document Loading: Explains how to load SWEBOK documents as the chatbot's corpus using Python scripts.
 
@@ -198,17 +198,24 @@ Embeddings: Outlines the process of generating vector embeddings using Alibabaâ€
 
 FAISS Vector Store: Details the storage and retrieval system for embedding vectors to enhance query efficiency.
 
-Improvement of chatbot with Inference
+4.Improvement of chatbot with Inference
 
 Helper Functions: Introduces similarity search and response generation methods for efficiently retrieving context-relevant information.
 
 Prompt Engineering: Defines a structured system prompt for the chatbot to guide its behavior and response generation.
 
-Testing the Chatbot
+5.Testing the Chatbot
 
 Demonstrates the integration of interactive widgets to test user queries directly within the Jupyter Notebook.
 
 Highlights the ability to refine and debug chatbot interactions interactively. 
+
+<img width="623" alt="image" src="https://github.com/user-attachments/assets/ec079789-7ecd-488d-8f92-d0dab1195fd6">
+
+6.Conclusion
+
+Summarizes the steps taken to develop, test, and enhance the chatbot.
+
 
 ## Troubleshooting
 This section includes solutions to common issues in Jupyter Notebook.
