@@ -26,6 +26,8 @@ RUN apt-get update && apt-get install -y wget && apt-get clean
 ```
 ![image](https://github.com/user-attachments/assets/77600142-c6f2-4a82-9c6d-87511c5737a6)
 
+### Update conda and install mamba
+
 Mamba is installed by first updating Conda and then using it to install Mamba from the Conda-Forge channel.
 
 ```bash
@@ -97,9 +99,7 @@ ENV PATH="/opt/conda/envs/team4_env/bin:$PATH"
 ![image](https://github.com/user-attachments/assets/13cc9c7f-42c3-4578-be7c-46a8e6826ddd)
 This ensures that any executable installed in the team4_env Conda environment will be prioritized and can be accessed directly without requiring a fully qualified path.
 
-### Where Mamba is Used
-
-- *Package Installation*:
+### Package Installation
 The mamba package manager, a fast and efficient alternative to conda, is utilized for package management in the Dockerfile. Its primary purpose is to ensure a quick and reliable setup of the environment
 
 ```bash
@@ -109,7 +109,7 @@ RUN mamba install -c conda-forge mamba -y
 
 This command installs Mamba itself using the Conda-Forge channel, which is known for its extensive collection of precompiled, high-quality packages. Once installed, Mamba can be further used to efficiently install other dependencies required for the team4_env environment.
 
-- *Adding Channels*:
+### Adding Channels
 
 Configure Conda to use the conda-forge and default channels for package installation:
 ```bash
@@ -133,7 +133,7 @@ mamba list
 ```
 This command will display a list of all installed packages along with their versions and build information.
 
-- *Environment Activation*:
+### Environment Activation
 
 Ensure the environment is automatically activated in every new shell session:
 ```bash
@@ -153,7 +153,7 @@ Mamba is used to create a new Conda environment named team4_env, specifying Pyth
 RUN mamba create -n team4_env python=3.11 -y
 ```
 
-- *Install Packages*
+### Install Packages
 
 Necessary packages are installed into the team4_env environment from the requirements.txt file using Mamba. This file contains a list of all required dependencies for the project, ensuring consistency and reproducibility
 
@@ -164,7 +164,7 @@ RUN mamba install --name team4_env --yes --file requirements.txt
 
 Mamba ensures efficient dependency resolution and package installation, making it a preferred choice over Conda for this step.
 
-- *Additional Libraries*
+### Additional Libraries
 Extra libraries are installed directly into the team4_env environment using Mamba. This step allows for the inclusion of libraries that may not be listed in requirements.txt but are essential for the project, such as development tools or runtime utilities
 
 ```bash
@@ -177,7 +177,7 @@ Here, source activate team4_env activates the environment to ensure the librarie
 
 Mamba is integral to the implementation process and is utilized for managing dependencies efficiently. Its usage is highlighted in several key steps
 
-### Environment Creation
+- *Environment Creation*:
 
 ```bash
 RUN mamba create -n team4_env python=3.11 -y
@@ -185,14 +185,14 @@ RUN mamba create -n team4_env python=3.11 -y
 ![image](https://github.com/user-attachments/assets/c2377d07-deb1-498d-8c61-bae13b8bebec)
 This creates a lightweight, isolated environment with the specified Python version.
 
-### Dependency Installation
+- *Dependency Installation*:
 ```bash
 RUN mamba install --name team4_env --yes --file requirements.txt
 ```
 ![image](https://github.com/user-attachments/assets/6f26cde4-e0d0-4189-a8ad-5988e01fa894)
 Here, Mamba reads the dependencies from requirements.txt and installs them with optimized speed and reliability.
 
-### Adding Additional Libraries
+- *Adding Additional Libraries*
 
 ```bash
 RUN source activate team4_env && mamba install --yes streamlit jupyter langchain ...
@@ -200,7 +200,7 @@ RUN source activate team4_env && mamba install --yes streamlit jupyter langchain
 ![image](https://github.com/user-attachments/assets/38c305b2-dbd2-47b7-9fa9-d993813a5270)
 Mamba’s speed and robustness reduce installation time, ensuring the additional tools are installed seamlessly.
 
-### System Dependencies
+- *System Dependencies*:
 Install required system libraries, like build-essential for compatibility:
 ```bash
 RUN apt-get update && apt-get install -y build-essential cmake
@@ -325,6 +325,9 @@ Now, you can simply run the script:
 package_name==version
 ```
 ![image](https://github.com/user-attachments/assets/175fce5a-9933-45a4-883d-09d274b638b3)
+
+### Error during installation
+
 - Validate the package names against the Conda-Forge repository to ensure they are available and spelled correctly. If a package is unavailable, consider adding another reliable channel or checking the official documentation for installation instructions.
 
 - In case of version conflicts, try running
