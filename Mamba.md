@@ -257,11 +257,13 @@ If you need to install additional dependencies during development or testing, us
 ```bash
 mamba install <package_name>
 ```
+![image](https://github.com/user-attachments/assets/e147ae2d-c700-47fc-b0c6-0430ca34494f)
 For example, to add Matplotlib:
 
 ```bash
  mamba install matplotlib
 ```
+![image](https://github.com/user-attachments/assets/12dde2c5-24ed-42d6-bbe5-80d93f4d9e0e)
 Mamba ensures that dependency resolution is quick and avoids conflicts.
 
 - *Test the Environment*:
@@ -271,11 +273,13 @@ To confirm that everything is set up correctly, you can test the installation by
 ```bash
 python -c "import <package_name>"
 ```
+![image](https://github.com/user-attachments/assets/f455d881-35f4-4098-ae88-956a24d68292)
 For instance:
 
 ```bash
 python -c "import streamlit; print('Streamlit is installed and working!')"
 ```
+![image](https://github.com/user-attachments/assets/81344a85-f45e-4675-a601-e243a860b291)
 Exporting the Environment
 
 To share the environment with teammates or set it up on another machine:
