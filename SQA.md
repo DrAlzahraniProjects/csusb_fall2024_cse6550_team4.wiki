@@ -60,4 +60,6 @@
 ```bash
  ⁠ Can i get class schdeule of CS department for Fall 2024?
 ```
-
+```bash
+  What is the minimum grade required to enroll for a comprehensive examination?
+```
