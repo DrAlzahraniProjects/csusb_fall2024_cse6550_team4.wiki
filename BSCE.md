@@ -30,6 +30,13 @@ Follow these steps to install Burp Suite Community Edition for web security test
 
 2. Install burp suite:
 - Follow the standard installation prompts based on your OS.
+
+![image](https://github.com/user-attachments/assets/06b52352-10fe-43da-979d-5662d4326092)
+
+
+![image](https://github.com/user-attachments/assets/aef5f4e2-7d0a-4542-9e99-f45aff2f3ffa)
+
+
 - Windows: Double-click the .exe installer and follow the on-screen instructions.
 - macOS: Open the .dmg file and drag the Burp Suite icon into your Applications folder.
 - Linux: Extract the .tar file or use the package manager for .deb files
