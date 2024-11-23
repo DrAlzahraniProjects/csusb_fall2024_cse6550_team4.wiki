@@ -331,9 +331,14 @@ Common issues with GitHub Copilot and solutions:
 
 - **Issue: Delay in Suggestions**
   - **Solution**: Ensure stable internet and adjust suggestionDelay in settings to reduce lag.
+![error](https://github.com/user-attachments/assets/dad1e35a-898d-4fc6-bcaf-ac568f1cbf29)
+   * "GitHub Copilot prompts users to agree to additional telemetry terms for the technical preview."
 
 - **Issue: Irrelevant Suggestions**
   - **Solution**: Add detailed comments in your code to clarify intent, update VS Code and Copilot, and set a specific languageFilter.
+![download](https://github.com/user-attachments/assets/3f0421bf-3f98-4b29-af10-c85eced70baf)
+     
+   * "The GitHub Copilot menu provides troubleshooting and learning options."
 
 - **Issue: No Suggestions for Existing Code**
   - **Solution**: Modify or add new code to trigger suggestions.
