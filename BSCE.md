@@ -24,6 +24,9 @@ Follow these steps to install Burp Suite Community Edition for web security test
 - Windows: Double-click the .exe installer and follow the on-screen instructions.
 - macOS: Open the .dmg file and drag the Burp Suite icon into your Applications folder.
 - Linux: Extract the .tar file or use the package manager for .deb files
+```bash
+sudo dpkg -i burpsuite_community_version.deb
+```
 
 
 
@@ -60,6 +63,9 @@ Go to the “Proxy” tab, then click on the sub-tab “Options/Proxy Setting”
    - In your browser's network settings, 
 
 set the HTTP proxy to 127.0.0.1 and port 8080.
+```bash
+Interface: 127.0.0.1:8080 (Running)
+```
 
 
 4. Go to the Proxy > Intercept tab and Click the Intercept is off button, so it toggles to Intercept is on. This toggle allows you to intercept any request or response, and modify it before forwarding it.
