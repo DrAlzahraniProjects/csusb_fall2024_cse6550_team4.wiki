@@ -51,6 +51,14 @@ python -c "from open_mistral import ChatMistralAI; print('Mistral is installed!'
 
 This should print "Mistral is installed!" confirming that Mistral is properly installed within the Docker container.
 
+![1](https://drive.google.com/uc?export=download&id=1iyi3YLfzeXJnBKhM0uLOia-iD3t6497G)
+
+**Figure shows the mistral package that the docker file will run to install.**
+
+![5](https://drive.google.com/uc?export=download&id=1NWjLW0BgrBqCBoyMyPOyMTo1n9Uq4kJ1)
+
+**Figure shows how the statement imports the ChatMistralAI class from the langchain_mistralai package.**
+
 ## 2. Configuration
 ### API Key for Mistral
 Mistral requires an API key for interaction. Ensure you have your key and configure it as follows:
@@ -62,6 +70,14 @@ Add the following configuration details to your .env file in the project root di
 MISTRAL_API_KEY=your_api_key_here  
 ```
 Note: Replace your_api_key_here with your actual Mistral API key.
+
+![2](https://drive.google.com/uc?export=download&id=1AdCJyArs9aiegLkXqrJfUjU0o8GPuF9n)
+
+**Figure shows the API key configuration in the .env file.**
+
+![6](https://drive.google.com/uc?export=download&id=1_KcCZDJaMBsOETKBt9JJYaUxL99081ti)
+
+**Figure shows loading of the API key.**
 
 ### Connecting to Mistral
 ```python
@@ -167,6 +183,11 @@ def query_rag(query):
 **Retrieve Relevant Documents**: The function first uses Milvus to retrieve relevant documents based on the user’s query.
 **Generate Response**: After retrieving the documents, the generate_response() function passes the query and documents to the Mistral model for response generation.
 **Source Links**: If relevant documents are used, the response is appended with source links to the documents for user reference.
+
+![3](https://drive.google.com/uc?export=download&id=12lBaykntwL0u3YN-w_yfKzwnCJ_XwB__)
+![4](https://drive.google.com/file/d/1aHPsr0TCoDTfGdVAbbBwFuWcdZDHslvu/view?usp=sharing)
+
+**Figures show how query_rag() function uses mistral to take in queries and generate responses.**
 
 ## 4. Usage
 ### Running the Application with Mistral Integration
