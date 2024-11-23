@@ -192,16 +192,33 @@ Once Burp Suite is configured, use the tools to generate useful reports and test
 
 ## Troubleshooting
 
-Here are solutions for common problems encountered during installation, configuration, and usage:
+Here are solutions for common problems:
+
+### Installation Issues
+- Error: Missing dependencies on Linux.
+    Solution: Run:
+```bash
+sudo apt --fix-broken install
+```
+
 1. Proxy Issues:
-- Ensure your browser is configured correctly to route traffic through Burp Suite (127.0.0.1:8080).
-- Verify that the proxy listener is running in Burp Suite (Proxy > Options).
+- Solution:
+Ensure proxy settings in your browser match Burp Suite (127.0.0.1:8080).
+Verify Burp’s proxy listener is active in Proxy > Options.
+Check if a firewall is blocking the connection
 
 2. SSL Errors:
-- If SSL errors occur, check that the Burp CA certificate is installed in your browser as a trusted root.
+- Solution:
+Confirm that the Burp CA certificate is installed in your browser.
+Re-download and re-install the certificate if necessary.
 
 3. Performance Issue:
-- If Burp Suite is slow or unresponsive, ensure your system meets the hardware requirements. Try restarting Burp Suite or your computer.
+- Solution:
+    - Increase JVM heap size in the Burp startup configuration
+```bash
+-Xmx2G
+```
+    - Close unnecessary applications to free up resources.
 
 4. Intercepting Issues:
 - Ensure that Burp Suite’s Intercept is set to on.
