@@ -10,19 +10,77 @@ https://github.com/
 
 [Features](#features)<br/>
 1. [Codespace](#Codespace)<br/>
+1.1. [Installation](#installation)
+1.2. [Configuration](#configuration)
+1.3. [Usage](#usage)
+1.4. [Troubleshooting](#troubleshooting)
+1.5. [Resources](#resources)
 1. [Pages](#Pages)<br/>
+2.1. [Installation](#installation)
+2.2. [Configuration](#configuration)
+2.3. [Usage](#usage)
+2.4. [Troubleshooting](#troubleshooting)
+2.5. [Resources](#resources)
 1. [Wiki](#Wiki)<br/>
+3.1. [Installation](#installation)
+3.2. [Configuration](#configuration)
+3.3. [Usage](#usage)
+3.4. [Troubleshooting](#troubleshooting)
+3.5. [Resources](#resources)
 1. [Copilot chat](#Copilot-chat)<br/>
+4.1. [Installation](#installation)
+4.2. [Configuration](#configuration)
+4.3. [Usage](#usage)
+4.4. [Troubleshooting](#troubleshooting)
+4.5. [Resources](#resources)
 1. [Copilot X](#Copilot-X)<br/>
+5.1. [Installation](#installation)
+5.2. [Configuration](#configuration)
+5.3. [Usage](#usage)
+5.4. [Troubleshooting](#troubleshooting)
+5.5. [Resources](#resources)
 1. [Actions](#Actions)<br/>
+6.1. [Installation](#installation)
+6.2. [Configuration](#configuration)
+6.3. [Usage](#usage)
+6.4. [Troubleshooting](#troubleshooting)
+6.5. [Resources](#resources)
 1. [Projects](#Projects)<br/>
+7.1. [Installation](#installation)
+7.2. [Configuration](#configuration)
+7.3. [Usage](#usage)
+7.4. [Troubleshooting](#troubleshooting)
+7.5. [Resources](#resources)
 1. [Discussions](#Discussions)<br/>
+8.1. [Installation](#installation)
+8.2. [Configuration](#configuration)
+8.3. [Usage](#usage)
+8.4. [Troubleshooting](#troubleshooting)
+8.5. [Resources](#resources)
 1. [Issue tracking](#Issue-tracking)<br/>
+9.1. [Installation](#installation)
+9.2. [Configuration](#configuration)
+9.3. [Usage](#usage)
+9.4. [Troubleshooting](#troubleshooting)
+9.5. [Resources](#resources)
 1. [Pull requests](#Pull-requests)<br/>
+10.1. [Installation](#installation)
+10.2. [Configuration](#configuration)
+10.3. [Usage](#usage)
+10.4. [Troubleshooting](#troubleshooting)
+10.5. [Resources](#resources)
 
 
 ## Features
 ## Codespace
+
+## Table of Contents
+1. [Installation](#installation)
+2. [Configuration](#configuration)
+3. [Usage](#usage)
+4. [Troubleshooting](#troubleshooting)
+5. [Resources](#resources)
+
 Role: Cloud-based development environment
 
 Details:
