@@ -263,9 +263,6 @@ Check logs: Review the terminal output when starting the container for any error
 
 Verify CMD: Ensure that the command to start Jupyter Notebook is correctly specified in the Dockerfile
 
-<img width="569" alt="image" src="https://github.com/user-attachments/assets/8451e6a5-0dbb-452a-8cee-b80162c512d2">
-
-
 <img width="668" alt="image" src="https://github.com/user-attachments/assets/75bc0da0-43da-44fb-b6d6-06b9b57e0a9d">
 
 
@@ -278,6 +275,12 @@ Check port exposure: Ensure that port 6003 is exposed and mapped correctly in yo
 Firewall settings: Ensure that no firewall rules are blocking access to port 6003
 
 IP address: Verify that you are using the correct IP address (or localhost if running locally)
+
+<img width="569" alt="image" src="https://github.com/user-attachments/assets/8451e6a5-0dbb-452a-8cee-b80162c512d2">
+
+
+<img width="618" alt="image" src="https://github.com/user-attachments/assets/9dea39f7-144a-4e0d-b776-2af160083a5a">
+
 
 3.Kernel not starting
 
