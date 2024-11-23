@@ -50,9 +50,16 @@ Installing gitHub copilot
 **Steps to Activate**
 * Install the GitHub Copilot extension in Visual Studio Code.
 
+![Screenshot (44)](https://github.com/user-attachments/assets/956bd899-fb31-479f-b01e-8572ed4de1c7)
+
+"First step of downloading GitHub Copilot in Visual Studio Code: opening the VS Code editor and navigating the welcome page."
+
+![Screenshot (45)](https://github.com/user-attachments/assets/3b2923c3-3dd8-4060-b3c3-9c7eac68d523)
+  *  Visual Studio Extensions Manager showing GitHub Copilot and Copilot Chat installation options
+
 ![Screenshot (25)](https://github.com/user-attachments/assets/36d28850-435d-47ef-9e3b-8e4134758498)
 
-* Enable Copilot Chat from the extension’s settings.
+* Enable Copilot Chat from the extension’s settings
 
 ![Screenshot (26)](https://github.com/user-attachments/assets/939df187-8e38-4685-b39b-20990939f315)
 
@@ -99,7 +106,23 @@ Setting: github.copilot.maxCompletions
 Default: 5
 Description: Specify the maximum number of completions Copilot will provide for each input.
 
+![vs-toolbar-options](https://github.com/user-attachments/assets/1715a2b2-69cf-4b19-8ddc-c7a2fba05779)
+ * configuration of  github copilot
+
 ![con](https://github.com/user-attachments/assets/a3bbbf5a-a4db-4678-89b9-a6dd7dda9158)
+
+* Configuring GitHub Copilot in your environment
+
+![vsc-sign-in](https://github.com/user-attachments/assets/1301b0a4-bfc4-429e-bf78-7e1fdb2e5666)
+
+ * this is the other step for the setup of github copilot
+
+![copilot-chat-context-hash-reference](https://github.com/user-attachments/assets/3f806563-651a-4325-8f14-c07cb9faba11)
+  * Tips& Tricks of github copilot
+
+![command-center-open-chat](https://github.com/user-attachments/assets/56d7a244-6bf9-46b8-8a31-38d01cb32523)
+ 
+* its the set up of the configuration of the github copilot
 
 **These are the other way of steps we can setup the configuration**
 
