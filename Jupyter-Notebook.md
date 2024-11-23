@@ -102,22 +102,68 @@ This appends a configuration line to the `jupyter_notebook_config.py` file that 
 <img width="642" alt="image" src="https://github.com/user-attachments/assets/96507a9f-f6c3-4293-b97e-da1bb08cc07b">
 
 ### Implementation
-#### Launch Jupyter Notebook
-To open Jupyter Notebook, navigate to the directory where your notebooks are stored and enter:
+#### Jupyter implementation
+
+<img width="440" alt="image" src="https://github.com/user-attachments/assets/521aeb16-6bc7-45c9-af4e-3e52000bb1a7">
+
+<img width="439" alt="image" src="https://github.com/user-attachments/assets/194ef177-2588-4cd7-9769-e07ce2f57836">
+1.Installing Jupyter and IPython Kernel
+To install Jupyter and IPython kernel, add this to Dockerfile:
+```bash
+RUN /bin/bash -c "source ~/.bashrc && mamba install -c conda-forge jupyter ipykernel"
+```
+`/bin/bash -c`: Executes the command within a new bash shell.
+`source ~/.bashrc`: Loads the user's Bash configuration to ensure that the Conda environment is activated properly
+`mamba install -c conda-forge jupyter ipykernel`: Installs both Jupyter Notebook and the IPython kernel (needed to run Python code in Jupyter) from the conda-forge channel. Mamba is used for faster package management
+
+2.Installing the kernel for the environment
+```bash
+RUN /root/miniconda3/envs/team3_env/bin/python -m ipykernel install --name team4_env --display-name "Python (team4_env)"
+/root/miniconda3/envs/team4_env/bin/python: Specifies the Python interpreter from the team3_env Conda environment
+```
+Expose the necessary ports in Dockerfile:
+```bash
+EXPOSE 6004
+```
+Launching Jupyter:
 ```bash
 jupyter notebook
 ```
-![image](https://github.com/user-attachments/assets/e4813bff-38c6-4ead-bd66-ae6ab7c7cda6)
-![image](https://github.com/user-attachments/assets/a20ab90c-0c37-4dd6-963a-309a3464002b)
-This command opens the Jupyter dashboard in your default browser.
+Set the default command to run Jupyter:
+```bash
+CMD ["jupyter", "notebook", "--port=6004", "--no-browser", "--ip=0.0.0.0"]
+```
+3.Installing Nginx
+```bash
+RUN apt-get update && apt-get install -y nginx
+```
+4.
+```bash
+RUN /bin/bash -c "source ~/.bashrc && mamba install -c conda-forge jupyter" \
+   && apt-get update && apt-get install -y nginx
+```
+This line repeats the installation of Jupyter Notebook using Mamba and updates and installs Nginx again
+5.Here’s a snippet to add Jupyter with security and port configuration:
+```bash
+# Install Jupyter
+RUN pip install jupyter
 
-#### Running Notebooks
-Open any `.ipynb` file from the dashboard. Run cells in sequence by pressing `Shift + Enter` or using the Run button. Review outputs and make code modifications as necessary. 
-![Screenshot 2024-10-16 005750](https://github.com/user-attachments/assets/159c8acb-b0c8-4389-a8fd-bd722278ff44)
+#Set up Jupyter notebook with password and port
+COPY jupyter_notebook_config.json /root/.jupyter/jupyter_notebook_config.json
+EXPOSE 6004
 
-
-**Pro Tip**: Save your work frequently by pressing `Ctrl + S` or clicking the Save icon.
-
+# Default command to run Jupyter Notebook
+CMD ["jupyter", "notebook", "--port=6004", "--no-browser", "--ip=0.0.0.0"]
+```
+6.Port mapping: To make Jupyter accessible on a different port outside the container, use Docker’s -p flag
+```bash
+docker run -d -p 5004:5004 -p 6004:6004 shaikmohammad/team3-app
+```
+7.Using Jupyter in Docker:
+Launching the Jupyter Container: Run the Docker container with Jupyter using:
+```bash
+docker run -d -p 5004:5004 -p 6004:6004 shaikmohammad/team3-app
+```
 ### Usage
 #### Keyboard Shortcuts
 ---
