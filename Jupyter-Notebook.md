@@ -41,6 +41,8 @@ To install Jupyter, you need to ensure that it's included in the environment set
 
 <img width="563" alt="image" src="https://github.com/user-attachments/assets/77b99cad-c937-4161-ae92-68434b228ceb">
 
+<img width="742" alt="image" src="https://github.com/user-attachments/assets/8b82383a-6aeb-4bb1-b928-7b684ebd57fa">
+
 
 5.Jupyter installation
 To install Jupyter, ensure you have Python 3.x installed on machine. You can install Jupyter using pip. Run the following command in your terminal:
