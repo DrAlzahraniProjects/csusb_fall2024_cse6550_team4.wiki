@@ -116,7 +116,7 @@ You can also click on the HTTP History tab to view the list of request history.
 
  #### Intercepting Requests:
 
-![Screenshot 2024-11-22 151921](https://github.com/user-attachments/assets/597a977f-b17c-48b9-9b15-c394169ee1ad)
+![image](https://github.com/user-attachments/assets/597a977f-b17c-48b9-9b15-c394169ee1ad)
 
 1. Ensure the Proxy is active and your browser is configured.
 2. Use the browser to navigate to a web application.
@@ -124,7 +124,7 @@ You can also click on the HTTP History tab to view the list of request history.
 
  #### Spidering a Website:
 
-![Screenshot 2024-11-22 152212](https://github.com/user-attachments/assets/f4ee0a79-4316-4052-84f7-d557b2122197)
+![image](https://github.com/user-attachments/assets/f4ee0a79-4316-4052-84f7-d557b2122197)
 
 
 1. Navigate to the Target tab.
@@ -133,13 +133,13 @@ You can also click on the HTTP History tab to view the list of request history.
 
 #### Scanning for Vulnerabilities:
 
-![Screenshot 2024-11-22 152806](https://github.com/user-attachments/assets/14a6025d-15e3-42d2-8538-1aef9ddcd22a)
+![image](https://github.com/user-attachments/assets/14a6025d-15e3-42d2-8538-1aef9ddcd22a)
 
 
 1. Go to the Scanner tab.
 2. Right-click on the target and select Scan.
 
-![Screenshot 2024-11-22 154227](https://github.com/user-attachments/assets/9e7d596d-5c95-4a2a-ae15-ed1d3cdc33fa)
+![image](https://github.com/user-attachments/assets/9e7d596d-5c95-4a2a-ae15-ed1d3cdc33fa)
 
 
 3. Review the findings for potential vulnerabilities.
@@ -152,7 +152,7 @@ If you encounter issues while using Burp Suite, consider the following troublesh
 - SSL Errors: If you face SSL certificate errors, confirm that the Burp CA certificate is correctly installed in your browser.
 - Performance Issues: If Burp is slow or unresponsive, check your system resources and consider restarting the application.
 
-![bsce ins](https://github.com/user-attachments/assets/68245287-2b4c-4113-b17d-9e723f7e4870)
+![image](https://github.com/user-attachments/assets/68245287-2b4c-4113-b17d-9e723f7e4870)
 
 
 ## Resources
