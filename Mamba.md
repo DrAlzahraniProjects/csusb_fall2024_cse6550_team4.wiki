@@ -324,7 +324,7 @@ Now, you can simply run the script:
 ```bash
 package_name==version
 ```
-
+![image](https://github.com/user-attachments/assets/175fce5a-9933-45a4-883d-09d274b638b3)
 - Validate the package names against the Conda-Forge repository to ensure they are available and spelled correctly. If a package is unavailable, consider adding another reliable channel or checking the official documentation for installation instructions.
 
 - In case of version conflicts, try running
@@ -332,6 +332,7 @@ package_name==version
 ```bash
 mamba install <conflicting_package> --update-deps
 ```
+![image](https://github.com/user-attachments/assets/457d885d-9455-433c-8807-5200b2c73674)
 This command updates dependencies to resolve conflicts while ensuring compatibility with the existing setup.
 
 ### Environment Activation Issues
@@ -357,8 +358,12 @@ If Mamba installation appears slow or hangs, consider clearing the Conda cache o
 
 ```bash
 mamba clean --all
+```
+![image](https://github.com/user-attachments/assets/345ee99b-1962-4b64-b3d5-27491fe61f65)
+```bash
 mamba update mamba
 ```
+![image](https://github.com/user-attachments/assets/b6b48417-17ea-4337-a2f8-3098271dbbbf)
 Cleaning the cache ensures that outdated or corrupt package metadata does not interfere with installations.
 
 ### Missing Binary Errors
