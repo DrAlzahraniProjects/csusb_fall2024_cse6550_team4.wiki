@@ -263,7 +263,7 @@ mamba install ipykernel
 Recreate kernel: If there are issues with the existing kernel, recreate it:
 
  
-<img width="440" alt="image" src="https://github.com/user-attachments/assets/53068737-ef2c-4197-a406-b1efb66423ad">
+<img width="660" alt="image" src="https://github.com/user-attachments/assets/d9ee691c-ef67-472b-bf22-399b8fa090ce">
 
 4.Package installation errors
 
