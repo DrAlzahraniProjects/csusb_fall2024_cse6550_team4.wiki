@@ -72,7 +72,7 @@ To use Burp Suite as a proxy, you need to configure your browser. The process va
 ### SSL Certificate Installation
 
 - To intercept HTTPS traffic, you need to install the Burp SSL certificate:
-bash
+
 1. Open your browser and navigate to http://burpsuite.
 2. Follow the prompts to download and install the Burp CA certificate.
 
