@@ -6,100 +6,71 @@
 3. [Implementation](#implementation)
 4. [Usage](#usage)
 5. [Troubleshooting](#troubleshooting)
+### *installation*
 
 To install Streamlit, you need Python installed on your machine. Streamlit supports Python 3.7 through 3.10. You can install Streamlit using pip:
 
 ```bash
 pip install streamlit
 ```
+![Screenshot (82)](https://github.com/user-attachments/assets/259c1515-cf5b-4992-9425-647fc3a6daca)
+
 
 Ensure you have the latest version of pip:
 
 ```bash
 pip install --upgrade pip
 ```
-
-### Verify Installation
-To verify that Streamlit installed correctly, you can run the following command in your terminal:
-
+![Screenshot (84)](https://github.com/user-attachments/assets/4b2ba9b8-000c-4014-857d-fa39e4e268e0)
+### Install Mamba
+Install mamba (a faster package manager) via Conda
 ```bash
-streamlit --version
+RUN conda install -c conda-forge mamba -y
 ```
-
-You should see the version of Streamlit installed.
-### Set Up a Virtual Environment
-Using a virtual environment is recommended to keep dependencies isolated, especially for larger projects.
-
-### Create a Virtual Environment:
-```bash
-python -m venv streamlit_env
-```
-### Activate the Environment:
-```bash
-On macOS/Linux:
-```
-source streamlit_env/bin/activate
-On Windows:
-```bash
-streamlit_env\Scripts\activate
-```
-Note: You’ll see the environment name (e.g., (streamlit_env)) in your terminal prompt, indicating that you’re working within the virtual environment.
-
-### Install Additional Packages (Optional)
-Streamlit apps often require packages like numpy, pandas, or matplotlib. If you plan to use any of these, install them in the environment:
-
-```bash
-pip install numpy pandas matplotlib
-```
-### Tip: Keeping additional dependencies organized within a requirements.txt file will make it easier for others to replicate your environment.
-
-### Test the Installation with a Sample App
-To make sure Streamlit is functioning, you can run a sample app provided by Streamlit:
-
-```bash
-streamlit hello
-```
-This command should open a new browser tab with the Streamlit welcome app, confirming your setup is complete. You’ll see a dashboard with interactive elements, demonstrating Streamlit’s core features.
-
-### Create Your First Streamlit App
-Now that everything is set up, try creating a simple Streamlit script.
-
-### Create a new Python file (app.py) and add the following code:
-```python
-import streamlit as st
-
-st.title("Hello, Streamlit!")
-st.write("This is your first Streamlit app. Congratulations!")
-```
-### Run the app:
-```bash
-streamlit run app.py
-```
-View in Browser: After running the command, Streamlit will provide a local URL (e.g., http://localhost:84/team4). Open this URL in your browser to view the app.
-### Troubleshooting Tips
-If you encounter issues, here are a few common troubleshooting steps:
-
-### Installation Errors: If pip install streamlit fails, try upgrading pip:
-```bash 
-python -m pip install --upgrade pip
-```
-### Port Issues: If ttp://localhost:84/team4 doesn’t open, the default port might be in use. Try a different port:
-```bash
-streamlit run http://127.0.0.1:5004/
-```
-### Activation Issues on Windows: If activating the virtual environment fails, ensure Python’s Scripts folder is in your system’s PATH.
+![Screenshot (89)](https://github.com/user-attachments/assets/0c6228f7-2a39-4bf5-86b0-5a389405fd44)
 
 
-### Configuration
+### *Configuration*
 Streamlit can be configured using a config.toml file, allowing you to customize various settings. This file typically resides in the .streamlit directory in your project folder.
 
 ### Example config.toml
 ```bash
 [server]
 headless = true
-port = 8501
+port = 5004
 enableCORS = false
 ```
+
+Set environment variables for Streamlit to specify the port and base URL path
+```bash
+ENV STREAMLIT_SERVER_BASEURLPATH=/team4
+ENV STREAMLIT_SERVER_PORT=5004
+```
+![Screenshot (86)](https://github.com/user-attachments/assets/7554eb4d-5894-4e16-8a73-3758e1493934)
+
+### Disable Streamlit usage statistics
+```bash
+RUN mkdir -p ~/.streamlit && \
+    echo "[browser]" > ~/.streamlit/config.toml && \
+    echo "gatherUsageStats = false" >> ~/.streamlit/config.toml
+```
+![Screenshot (99)](https://github.com/user-attachments/assets/2d990de2-6503-4710-a51b-817d51c86906)
+
+### Expose Required Ports
+Open ports for Streamlit and Jupyter
+```bash
+EXPOSE 5004
+EXPOSE 6004
+```
+![Screenshot (87)](https://github.com/user-attachments/assets/d91fe068-d667-434a-b7a0-e4e1af80578b)
+
+### Run the Application
+Set the default command to launch Streamlit and Jupyter
+```bash
+CMD ["sh", "-c", "streamlit run app.py --server.port=5004 --server.address=0.0.0.0 --server.baseUrlPath=/team4 --logger.level=error > /dev/null 2>&1 & jupyter server --ip=0.0.0.0 --port=6004 --no-browser --allow-root --ServerApp.token='' --ServerApp.password='' --ServerApp.root_dir='/app/jupyter' --ServerApp.base_url='/team4/jupyter' > /dev/null 2>&1"]
+```
+![Screenshot (99)](https://github.com/user-attachments/assets/0562ede2-0c35-4f83-bac6-ee9813113ae6)
+
 
 ### Common Configuration Options
 - headless: Run Streamlit in headless mode (useful for deployment).
@@ -118,10 +89,6 @@ st.title("My First Streamlit App")
 
 ### User input
 name = st.set_page_config(page_title="Team4 Chatbot", layout="wide")
-
-### Display output
-if name:
-    st.write(f"Hello, {name}!")
 ```
 ![Screenshot (77)](https://github.com/user-attachments/assets/9e71efca-ec0c-4515-8f1a-12e02686cbdc)
 
