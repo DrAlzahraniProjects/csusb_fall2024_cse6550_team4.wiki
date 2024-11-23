@@ -218,46 +218,53 @@ Summarizes the steps taken to develop, test, and enhance the chatbot.
 
 
 ## Troubleshooting
-This section includes solutions to common issues in Jupyter Notebook.
+#### Common Issues and Troubleshooting Steps
 
-### 1. Issue: `jupyter: command not found`
-![Screenshot 2024-10-16 004656](https://github.com/user-attachments/assets/22a76a72-2228-44ef-bf18-3408b68987a2)
+If you encounter issues while using Jupyter, consider the following troubleshooting tips:
 
-- **Solution**: Ensure Jupyter is installed. Run:
-  ```bash
-  pip install jupyter
-  ```
-- If you have multiple Python versions, try:
-  ```bash
-  pip3 install jupyter
-  ```
+1.Jupyter notebook not starting
 
-### 2. Issue: Jupyter Notebook does not open in the browser
-- **Solution**: Manually open it by copying the URL provided in the terminal (e.g., `http://localhost:8888`).
-![image](https://github.com/user-attachments/assets/f7c5933e-424a-4e88-bd91-2e316e18af07)
+If Jupyter Notebook fails to start, there are several possible causes. Here are some troubleshooting steps:
 
-### 3. Issue: Kernel Error when running code
-- **Solution**: Kernel errors are often caused by version conflicts. To fix:
-  - **Step 1**: Check if Python and your packages are compatible.
-  - **Step 2**: Update Jupyter Notebook:
-    ```bash
-    pip install --upgrade notebook
-    ```
-![image](https://github.com/user-attachments/assets/e6f0af6a-8b4a-4b33-8ca4-d0f7ec37654f)
-![image](https://github.com/user-attachments/assets/ca91ec28-7819-4549-8371-d62a5ded5a88)
-  - **Step 3**: Restart Jupyter Notebook after updating.
+Check logs: Review the terminal output when starting the container for any error messages related to Jupyter
 
----
-### Best Practices
-Follow these best practices to optimize your Jupyter Notebook experience:
+Verify CMD: Ensure that the command to start Jupyter Notebook is correctly specified in the Dockerfile
 
-- **Organize Code Cells**: Break down code into small, well-labeled cells to improve readability.
-- **Use Version Control**: Track changes to `.ipynb` files with Git to manage versions.
-- **Use Virtual Environments**: Avoid package conflicts by creating a dedicated environment for each project.
-  ```bash
-  python -m venv myenv
-  source myenv/bin/activate
-  ```
-- **Clear Outputs Before Sharing**: Remove outputs (`Kernel > Restart & Clear Output`) before sharing to reduce file size.
-- **Backup Regularly**: Use GitHub or cloud storage to back up important notebooks.
 
+<img width="668" alt="image" src="https://github.com/user-attachments/assets/75bc0da0-43da-44fb-b6d6-06b9b57e0a9d">
+
+2.Unable to access Jupyter in browser
+
+If you cannot access Jupyter Notebook from your browser, try the following steps:
+
+Check port exposure: Ensure that port 6003 is exposed and mapped correctly in your Docker run command
+
+Firewall settings: Ensure that no firewall rules are blocking access to port 6003
+
+IP address: Verify that you are using the correct IP address (or localhost if running locally)
+
+3.Kernel not starting
+
+Check installed kernels: Ensure that the necessary Python kernel is installed in the Conda environment. You can install it using:
+```bash
+mamba install ipykernel
+```
+
+Recreate kernel: If there are issues with the existing kernel, recreate it:
+
+ 
+<img width="440" alt="image" src="https://github.com/user-attachments/assets/53068737-ef2c-4197-a406-b1efb66423ad">
+
+4.Package installation errors
+
+Requirements file: Ensure the `requirements.txt` file is present and correctly specified. Any missing packages might lead to runtime errors.
+
+Dependency conflicts: Check for any `dependency conflicts` in the installed packages. Consider specifying compatible versions in the `requirements.txt`
+
+5.Configuration issues
+
+Jupyter config file: If Jupyter fails to start with the desired configurations, check the generated configuration file at for any misconfiguration.
+
+```bash
+/root/.jupyter/jupyter_notebook_config.py
+```
