@@ -14,7 +14,7 @@ To install Jupyter in the Dockerfile provided, follow these steps:
 jupyter
 ipykernel
 ```
-<img width="391" alt="image" src="https://github.com/user-attachments/assets/78c2212a-3e39-4e25-af5a-f635d71ce828">
+<img width="298" alt="image" src="https://github.com/user-attachments/assets/e90b145b-cebc-4d79-84bb-7bee5d8e009f">
 
 Image : Add Jupyter to requirements.txt
 
