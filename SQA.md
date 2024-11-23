@@ -4,10 +4,10 @@
  What is KnowLog?
 ```
 ```bash
-  ⁠ How chatGPT works?
+ How chatGPT works?
 ```
 ```bash
- ⁠ What is convo-genAl?
+ ⁠What is convo-genAl?
 ```
 ```bash
  What is the effectiveness of codex in few shot learning?
@@ -19,13 +19,13 @@
  How large language models work?
 ```
 ```bash
- ⁠ What is P-EPR?
+ ⁠What is P-EPR?
 ```
 ```bash
- ⁠ What is generative artificial intelligence?
+ ⁠What is generative artificial intelligence?
 ```
 ```bash
- ⁠ What is the problem and solution of research paper related to convogen-Al?
+ ⁠What is the problem and solution of research paper related to convogen-Al?
 ```
 ```bash
  ⁠How vulnerabilities are detected?
@@ -34,30 +34,30 @@
 
 # Unanswerable Questions
 ```bash
- ⁠How do I connect to Starbucks Wi-Fi?
+ ⁠ Who teaches independent study class?
 ```
 ```bash
- What is refactoring?
+ what is RMMM plan?
 ```
 ```bash
- Can you write code for user interface?
+ Who is the chair of the department?
 ```
 ```bash
- Where is CSUSB located?
+ What is 6550 course about in csusb?
 ```
 ```bash
- ⁠What class does Dr. Alzahrani teach?
+ ⁠ who is Dean of computer science in CSUSB?
 ```
 ```bash
- ⁠Who is Pressman?
+ ⁠ What class does Dr. Alzahrani teach?
 ```
 ```bash
- What is software development?
+ Who is Pressman?
 ```
 ```bash
- ⁠What is software engineering class about?
+ ⁠ Who is ITS department head in CSUSB?
 ```
 ```bash
- ⁠How to enroll software engineering course?
+ ⁠ Can i get class schdeule of CS department for Fall 2024?
 ```
 
