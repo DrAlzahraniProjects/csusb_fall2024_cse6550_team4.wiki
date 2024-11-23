@@ -182,11 +182,25 @@ Once Burp Suite is configured, use the tools to generate useful reports and test
 ![image](https://github.com/user-attachments/assets/9e7d596d-5c95-4a2a-ae15-ed1d3cdc33fa)
 
 1.Test Objective: Test for SQL Injection vulnerabilities in the login form of a sample web application.
+
 2.Steps
   - Open Burp Suite and configure the proxy as mentioned earlier.
+
+![image](https://github.com/user-attachments/assets/8377f02c-e027-4484-a298-7fafac47b0e4)
+
   - Navigate to the login page of the target web application in the browser.
+
+![image](https://github.com/user-attachments/assets/0f485f74-53ac-4365-8f00-cd9d28cb616d)
+
   - Intercept the login request and modify the input fields to test for SQL injection (e.g., entering ' OR '1'='1 in the username field).
+
+![image](https://github.com/user-attachments/assets/6cbadeb5-7a7c-4a4c-a6de-b843e6d04885)
+
   - Forward the request.
+
+![image](https://github.com/user-attachments/assets/8daa9b5b-1e10-4b58-a5ba-2dcc8bdf248b)
+
+
 3.Expected Results: The web application should return an error message or log in without proper credentials if vulnerable to SQL injection.
 
 
