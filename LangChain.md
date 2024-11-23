@@ -18,17 +18,28 @@
 ### Clone the Repository
 
   ```bash
-git clone https://github.com/your-repo/langchain-project.git
-cd langchain-project
+git clone https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4.git
 ```
 Set Up Python Environment
-### Create a virtual environment and activate it:
-
-  ```bash
- python -m venv venv
- source venv/bin/activate  # On Windows: venv\Scripts\activate### *Configuration*
- ```
-
+###  Navigate to the Repository
+Change directory to the cloned repository:
+```bash
+cd csusb_fall2024_cse6550_team4
+```
+### Get the latest version of our app by pulling the changes
+``` bash
+git pull origin main
+```
+### Build the Docker Image
+Build the Docker image using the following command
+```bash
+docker build -t team4-app .
+```
+### Run the Docker Container
+Run the Docker container with the following command:
+```bash
+docker run -p 5004:5004 -p 6004:6004 team4-app
+```
 
 ### Install Dependencies
 
