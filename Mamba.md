@@ -29,13 +29,17 @@ RUN apt-get update && apt-get install -y wget && apt-get clean
 Mamba is installed by first updating Conda and then using it to install Mamba from the Conda-Forge channel.
 
 ```bash
-- Update conda to ensure the latest version:
-  - RUN conda update -n base conda -y
-![image](https://github.com/user-attachments/assets/c5cf6152-484f-4575-816b-70aa57442de7)
-- Install Mamba using Conda (Mamba is faster than Conda)
-  - RUN conda install -c conda-forge mamba -y
-![image](https://github.com/user-attachments/assets/62e24ad9-994a-4f91-96d9-4dc68e85b787)
+Update conda to ensure the latest version:
+RUN conda update -n base conda -y
 ```
+![image](https://github.com/user-attachments/assets/c5cf6152-484f-4575-816b-70aa57442de7)
+
+```bash
+Install Mamba using Conda (Mamba is faster than Conda)
+RUN conda install -c conda-forge mamba -y
+```
+![image](https://github.com/user-attachments/assets/62e24ad9-994a-4f91-96d9-4dc68e85b787)
+
 
 ### Creating the Environment
 A new conda environment named team4_env is created with Python 3.11, isolating the project’s dependencies.
