@@ -155,16 +155,6 @@ To interact with the chatbot, use the query functionality:
 ```bash
 python main.py --query "Explain the findings of the first document."
 ```
-### Sample Output
-```Answer: The document explores the advancements in artificial intelligence and its implications on society...
-
-Sources:
-- Page 3 of Document 1
-- Page 7 of Document 2
-```
-
-
-
 
 
 python
