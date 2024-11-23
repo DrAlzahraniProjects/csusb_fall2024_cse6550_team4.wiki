@@ -255,6 +255,8 @@ Check if a firewall is blocking the connection
 Confirm that the Burp CA certificate is installed in your browser.
 Re-download and re-install the certificate if necessary.
 
+![image](https://github.com/user-attachments/assets/daa4fb64-18e3-441f-8bbd-e6aca3cf7f3e)
+
 3. Performance Issue:
 - Solution:
     - Increase JVM heap size in the Burp startup configuration
