@@ -185,7 +185,7 @@ def query_rag(query):
 **Source Links**: If relevant documents are used, the response is appended with source links to the documents for user reference.
 
 ![3](https://drive.google.com/uc?export=download&id=12lBaykntwL0u3YN-w_yfKzwnCJ_XwB__)
-![4](https://drive.google.com/file/d/1aHPsr0TCoDTfGdVAbbBwFuWcdZDHslvu/view?usp=sharing)
+![4](https://drive.google.com/uc?export=download&id=1aHPsr0TCoDTfGdVAbbBwFuWcdZDHslvu)
 
 **Figures show how query_rag() function uses mistral to take in queries and generate responses.**
 
