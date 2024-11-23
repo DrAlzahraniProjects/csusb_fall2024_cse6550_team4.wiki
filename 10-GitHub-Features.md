@@ -131,16 +131,9 @@ https://github.com/
 
 
 ## Features
-# Codespace
+# 1.Codespace
 
-## Table of Contents
-1. [Installation](#installation)
-2. [Configuration](#configuration)
-3. [Usage](#usage)
-4. [Troubleshooting](#troubleshooting)
-5. [Resources](#resources)
-
-## Installation
+## 1.1 Installation
 
 Role: Cloud-based development environment
 
@@ -159,7 +152,7 @@ Setting up Codespace:
 
 ![image](https://github.com/user-attachments/assets/73b3bed8-14f6-4dc6-b820-79fe9b95f187)
 
-## Configuration
+## 1.2 Configuration
 
 Once your Codespace is created, you will be taken to a browser-based VS Code editor. From here, you can:
 
@@ -170,14 +163,14 @@ Once your Codespace is created, you will be taken to a browser-based VS Code edi
 - Use all features you normally get in a local VS Code environment.
 - The Codespace environment will come with your repository cloned and ready to work on.
 
-## Implementation
+## 1.3 Implementation
 
 - Codespaces simplifies development by offering immediate setup and ensuring consistent environments across team members. Key benefits include:
 
 - Instant Setup: Developers can start working without manual environment setup.
 - Consistent Configuration: Ensures uniformity across team environments, making onboarding smoother.
 
-## Usage
+## 1.4 Usage
 
 - Running Applications
 - Once the application starts, Codespaces sets up specific ports to make testing and previewing seamless.
@@ -185,15 +178,15 @@ Once your Codespace is created, you will be taken to a browser-based VS Code edi
 - Accessing Codespaces
 - Codespaces can be accessed directly from the repository page on GitHub or through the VS Code desktop app with the Codespaces extension, allowing for flexibility between browser and desktop environments.
 
-## Troubleshooting
+## 1.5 Troubleshooting
 
 ![image](https://github.com/user-attachments/assets/fbe07eba-da41-4b9b-a56c-638278074851)
 
 
-# Pages
+# 2.Pages
 Role: Host project website
 
-## Installation
+## 2.1 Installation
 
 Follow these steps carefully to set up GitHub Pages
 
@@ -211,16 +204,14 @@ Save and Retrieve URL
 Click Save. A URL will appear at the top in the format https://<username>.github.io/<repository-name>. This is the URL for your hosted webpage.
 Completion
 
-Congratulations! You have successfully hosted your first web page for free on GitHub Pages.
-
-## Installation
+Congratulations! You have successfully hosted your first web page for free on GitHub Pages
 
 Details:
 - GitHub Pages allows you to create websites for your projects directly from the repository
 - You can use Markdown files or static site generators like Jekyll to build and deploy the site
 - This is typically used for documentation, blogs, or even fully-featured project landing pages, and it’s hosted for free by GitHub
 
-## Configuration
+## 2.2 Configuration
 
 Steps:
 - Create a new GitHub repository
@@ -229,13 +220,21 @@ Steps:
 - Enable GitHub Pages in the repository settings
 - Access your site at https://username.github.io/repository-name/
 
-## Usage
+
+## 2.3 Implementation
+
+GitHub Pages is useful for showcasing projects, documentation, or personal websites
+
+Example: Host a documentation site for your project using GitHub Pages
+
+
+## 2.4 Usage
 
 Here is a screenshot of pages created 
 
 ![image](https://github.com/user-attachments/assets/eb5f5615-f1a7-4d58-88b4-b8de8618a4df)
 
-## Trobuleshooting
+## 2.5 Trobuleshooting
 
 Page Not Displaying? Ensure the selected branch has a valid index.html file.
 URL Errors: Confirm the repository name matches the one in the URL.
@@ -243,10 +242,10 @@ https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team3.wiki.git
 
 
 
-# Wiki
+# 3.Wiki
 Role: Project documentation (SRS, overall architecture design, low-fidelity prototype)
 
-## Installation
+## 3.1 Installation
 
 Details:
 - The GitHub Wiki is a space within the repository for writing comprehensive documentation
@@ -256,15 +255,15 @@ Details:
 ```bash
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/wiki
 ```
-## Configuration
+## 3.2 Configuration
 
 - Set up the home page, organizing topics with text, links, and images
 
-## Implementation
+## 3.3 Implementation
 
 - Central Hub: Document Software Requirements Specifications (SRS), architecture, and prototypes
 
-## Usage
+## 3.4 Usage
 
 
 steps:
@@ -282,38 +281,16 @@ steps:
 
 ![image](https://github.com/user-attachments/assets/bed6cbb6-5fa1-41bc-88ba-c258cccf180f)
 
-## Trobuleshooting
+## 3.5 Trobuleshooting
 
 - Missing Wiki Option? Check if the Wiki feature is enabled in repository settings
 - Formatting Issues: Use Markdown syntax for correct formatting
 
-## Copilot chat
+# 4.Github Copilot
 
 Role: Real-time coding assistance
 
-Details:
-- GitHub Copilot Chat is an AI-powered tool that integrates directly into your IDE (such as VS Code)
-- It helps you in real-time by suggesting code snippets, providing explanations for existing code, and assisting with debugging
-- Think of it as a collaborative coding partner that can answer specific coding questions, generate code based on descriptions, and streamline your workflow
-
-Steps
-- Sign up for GitHub Copilot on GitHub
-- Install the GitHub Copilot extension in your IDE (e.g., Visual Studio Code)
-- Authenticate your GitHub account in the IDE
-- Start a new project or open an existing one
-- Use GitHub Copilot by typing code and accepting suggestions
-- Write comments for context-aware suggestions
-- Explore GitHub Copilot Labs for additional features (if available)
-- Configure settings as needed
-
-![image](https://github.com/user-attachments/assets/f5b59d38-1c26-475b-91e5-0bcc064ddc23)
-
-
-
-# Copilot-X
-Role: Code completion
-
-## Installation
+## 4.1 Installation
 
 A GitHub account.
 One of the supported IDEs: Visual Studio Code, Neovim, or JetBrains IDEs.
@@ -338,11 +315,72 @@ Enable Copilot
 
 Follow the setup prompts within the IDE to enable GitHub Copilot
 
-## Configuration
+## 4.2 Configuration
+
+Adjust GitHub Copilot settings in your IDE as desire
+
+## 4.3 Implementation
+
+Example: Use Copilot to auto-generate functions based on comments (e.g., typing // calculate sum)
+
+## 4.4 Usage
+Details:
+- GitHub Copilot Chat is an AI-powered tool that integrates directly into your IDE (such as VS Code)
+- It helps you in real-time by suggesting code snippets, providing explanations for existing code, and assisting with debugging
+- Think of it as a collaborative coding partner that can answer specific coding questions, generate code based on descriptions, and streamline your workflow
+
+Steps
+- Sign up for GitHub Copilot on GitHub
+- Install the GitHub Copilot extension in your IDE (e.g., Visual Studio Code)
+- Authenticate your GitHub account in the IDE
+- Start a new project or open an existing one
+- Use GitHub Copilot by typing code and accepting suggestions
+- Write comments for context-aware suggestions
+- Explore GitHub Copilot Labs for additional features (if available)
+- Configure settings as needed
+
+![image](https://github.com/user-attachments/assets/f5b59d38-1c26-475b-91e5-0bcc064ddc23)
+
+## 4.5 Troubleshooting
+
+No Suggestions? Check if Copilot is enabled and signed in
+Lagging? Disable other extensions to improve performance
+
+
+
+# 5.Copilot-X
+Role: Code completion
+
+## 5.1 Installation
+
+A GitHub account.
+One of the supported IDEs: Visual Studio Code, Neovim, or JetBrains IDEs.
+Basic familiarity with using plugins/extensions in your preferred IDE.
+Installing GitHub Copilot
+
+Open Visual Studio Code.
+Open the Extensions View.
+Use the shortcut Ctrl+Shift+X.
+Search for “GitHub Copilot."
+Install GitHub Copilot
+Click "Install" to add GitHub Copilot to your IDE
+
+Enabling GitHub Copilot in Your IDE
+Sign In
+
+After installation, sign in to your GitHub account through the IDE when prompted
+Authorize Access
+
+Authorize GitHub Copilot to access your GitHub account and repositories
+Enable Copilot
+
+Follow the setup prompts within the IDE to enable GitHub Copilot
+
+## 5.2 Configuration
 
 - Adjust GitHub Copilot settings in your IDE as desired
 
-## Implementation
+## 5.3 Implementation
 
 Example: Use Copilot to auto-generate functions based on comments (e.g., typing // calculate sum)
 
@@ -351,7 +389,7 @@ Details:
 - It understands context from your comments and code, suggesting entire functions or blocks of code
 - This feature helps improve productivity by reducing the amount of repetitive code you need to write and ensuring that the code is contextually accurate
 
-## Usage
+## 5.4 Usage
 
 
 Steps
@@ -366,14 +404,14 @@ Steps
 - Provide feedback for improvements
 - Configure settings as needed
 
-## Troubleshooting
+## 5.5 Troubleshooting
 No Suggestions? Check if Copilot is enabled and signed in
 Lagging? Disable other extensions to improve performance
 
-# Actions
+# 6.Actions
 Role: Workflow automation
 
-## Installation
+## 6.1 Installation
 
 Before you can use GitHub Copilot X, ensure that you have
 
@@ -408,15 +446,15 @@ This will open your repository in GitHub Codespaces with VS Code-like functional
 
 Log in to GitHub within the Codespace to start using Copilot X
 
-## Configuration
+## 6.2 Configuration
 
 Customize workflows, triggers, and permissions using .yml files in .github/workflows
 
-## Implementation
+## 6.3 Implementation
 
 Example: Automate code testing upon each pull request using Actions workflows
 
-## Usage
+## 6.4 Usage
 
 Details:
 - GitHub Actions allow you to automate tasks like testing, building, and deploying your code
@@ -436,15 +474,17 @@ Steps:
 - Trigger and monitor the workflow automatically on events like push or pull requests
 - Use prebuilt actions and secrets for automating tasks securely
 
-## Troubleshooting
+## 6.5 Troubleshooting
 
 
 Here the workflow in actions
 
 ![image](https://github.com/user-attachments/assets/6111bd29-3ccb-4aff-be87-79bdbf570614)
 
-# Projects
+# 7.Projects
 Role: Task organization
+
+## 7.1 Installation
 
 
 Go to your repository on GitHub.
@@ -467,20 +507,20 @@ Table View of Project Status
 
 The project status will be displayed in a table view
 
-## Configuration
+## 7.2 Configuration
 
 - Table View of Project Status: Organize tasks in a board or table format for clarity
 - Customize Columns: Set up columns (e.g., To Do, In Progress, Done) to visualize task status
 
 
-## Implementation
+## 7.3 Implementation
 
 Details:
 - GitHub Projects offers Kanban-style boards for tracking tasks and managing project work
 - It allows teams to create, organize, and prioritize tasks, making it easier to manage workflows
 - You can link issues and pull requests to specific tasks to track progress, assign team members, and view overall project timelines
 
-## Usage
+## 7.4 Usage
 
 Steps:
 - Go to the repository and click the "Projects" tab
@@ -492,7 +532,7 @@ Steps:
 
 ![image](https://github.com/user-attachments/assets/0293f89d-e094-4cb1-a8c8-464d999c0479)
 
-## Troubleshooting
+## 7.5 Troubleshooting
 
 Project Not Visible? Confirm the project is linked correctly to the repository.
 Task Not Updating? Refresh the board or check for updates in linked issues or pull requests.
@@ -501,10 +541,10 @@ Learn More about projects: Projects
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team3/projects
 
 
-# Discussions
+# 8.Discussions
 Role: Use for 5 tabs (General, Q&A, announcements, ideas, and polls)
 
-## Installation
+## 8.1 Installation
 
 Navigate to the discussions tab
 
@@ -519,13 +559,13 @@ Submit the discussion
 
 Click Submit to start the conversation
 
-## Configuration
+## 8.2 Configuration
 
 Set Up Categories: Define categories like General, Q&A, Ideas, and Announcements
 Manage Moderation Settings: Configure permissions for creating, responding to, and moderating discussions
 
 
-## Implementation
+## 8.3 Implementation
 
 
 Details:
@@ -538,7 +578,7 @@ Details:
   - Polls to gather feedback from the community
 - It helps facilitate collaboration and communication within the team and the broader community of contributors
 
-## Usage
+## 8.4 Usage
 
 Steps
 - Go to the Repository and click the "Discussions" tab
@@ -555,7 +595,7 @@ https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/discussions
 
 ![image](https://github.com/user-attachments/assets/2ffc9645-37f6-4f1e-b815-42635ccd9349)
 
-## Troubleshooting
+## 8.5 Troubleshooting
 
 Discussion Categories Not Available? Check repository settings for Discussions permissions.
 Missing Responses? Refresh the page or check notifications.
@@ -565,10 +605,10 @@ Role: Assign tasks, track progress, and communicate
 GitHub Issues provides powerful capabilities for assigning tasks, tracking progress, and facilitating communication within software development projects
 
 
-# Issue tracking
+# 9.Issue tracking
 Role: Assign tasks, track progress, and communicate
 
-## INstallation
+## 9.1 Installation
 
 Click on New Issue
 Fill in Issue details
@@ -579,17 +619,17 @@ Submit the Issue
 
 Click Submit to create the issue
 
-## Configuration
+## 9.2 Configuration
 
 Labels: Use labels to categorize and prioritize issues
 Assignees: Assign issues to specific team members for ownership
 
-## Implementation
+## 9.3 Implementation
 
 Issues help track bugs, feature requests, and documentation updates
 Example: Use issues to list and manage tasks required for a new feature rollout
 
-## Usage
+## 9.4 Usage
 
 Details:
 
@@ -613,7 +653,7 @@ https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/issues
 ![image](https://github.com/user-attachments/assets/40ead5e6-f10a-42ee-ad38-9f2259b439c0)
 
 
-## Troubleshooting
+## 9.5 Troubleshooting
 
 Issue Not Visible? Check repository permissions and visibility settings
 Notifications Not Received? Ensure notifications for assigned or watched issues are enabled
@@ -624,10 +664,10 @@ Role: Review and merge changes
 GitHub pull requests play a crucial role in reviewing and merging code changes
 
 
-## Pull requests
+## 10.Pull requests
 Role: Review and merge changes
 
-## Installation
+## 10.1 Installation
 
 Go to your repository on GitHub
 Open pull requests
@@ -638,12 +678,12 @@ Create a new pull request
 
 Click on New to create a pull reques
 
-## Configuration
+## 10.2 Configuration
 
 Set Up Reviewers: Assign reviewers for pull requests to manage feedback.
 Customize Merge Options: Configure merge settings (merge commit, squash, rebase) to control merging behavior
 
-## Implementation
+## 10.3 Implementation
 
 Details:
 - Pull requests (PRs) are a critical part of the GitHub workflow for team-based development
@@ -661,7 +701,7 @@ Details:
 https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4/pulls
 ```
 
-## Usage
+## 10.4 Usage
 
 Thorough Code Review
 
@@ -683,7 +723,7 @@ Select the merge option that best suits your project’s workflow.
 
 ![image](https://github.com/user-attachments/assets/b819ec4c-2ef7-4e92-ada6-35ef21ff7359)
 
-## Troubleshooting
+## 10.5 Troubleshooting
 
 Conflicts When Merging? Resolve conflicts in GitHub or locally before completing the merge
 Reviewer Notifications Missing? Ensure reviewers are assigned and have notifications enabled
