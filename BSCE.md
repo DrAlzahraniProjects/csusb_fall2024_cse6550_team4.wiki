@@ -15,7 +15,16 @@ Follow these steps to install Burp Suite Community Edition for web security test
 ### Download burp suite:
 
 1. Visit the [Burp Suite Downloads page](https://portswigger.net/burp/communitydownload) and select the appropriate version for your operating system (Windows, macOS, or Linux).
+
+![image](https://github.com/user-attachments/assets/8304f82e-3763-4885-a8c9-e71e643c9ddc)
+
 - For Windows: Download the .exe installer.
+
+![image](https://github.com/user-attachments/assets/0da1da01-9011-410b-bde8-a92c11af0161)
+
+![image](https://github.com/user-attachments/assets/a5297c49-0664-47d3-a4fe-346d89591085)
+
+
 - For macOS: Download the .dmg file.
 - For Linux: Download the appropriate .tar or .deb file.
 
