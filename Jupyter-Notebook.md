@@ -102,6 +102,9 @@ RUN mkdir -p /root/.jupyter && \
 ```
 Note: The above commands configure Jupyter Notebook to run without authentication and to listen on all network interfaces.
 
+
+<img width="636" alt="image" src="https://github.com/user-attachments/assets/ddf8b959-a66b-4fc5-96a9-9152461b2bd4">
+
 Creates a directory at `/root/.jupyter`. The -p option ensures that no error is thrown if the directory already exists, and it will also create any necessary parent directories
 
 This appends a configuration line to the `jupyter_notebook_config.py` file that allows the Jupyter notebook to be run as the root user
