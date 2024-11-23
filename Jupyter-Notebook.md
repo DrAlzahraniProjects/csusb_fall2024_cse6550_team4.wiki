@@ -300,6 +300,10 @@ Requirements file: Ensure the `requirements.txt` file is present and correctly s
 
 Dependency conflicts: Check for any `dependency conflicts` in the installed packages. Consider specifying compatible versions in the `requirements.txt`
 
+
+<img width="332" alt="image" src="https://github.com/user-attachments/assets/5a45079d-6790-441d-86aa-e58c92854f64">
+
+
 5.Configuration issues
 
 Jupyter config file: If Jupyter fails to start with the desired configurations, check the generated configuration file at for any misconfiguration.
@@ -307,3 +311,5 @@ Jupyter config file: If Jupyter fails to start with the desired configurations, 
 ```bash
 /root/.jupyter/jupyter_notebook_config.py
 ```
+
+<img width="665" alt="image" src="https://github.com/user-attachments/assets/f9a1a9ee-33da-49dc-8920-50298f316fd1">
