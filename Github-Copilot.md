@@ -170,12 +170,17 @@ Example: "Copilot can help format code by suggesting optimizations and refactori
 * Refining Suggestions with Context
 Objective: Show how providing detailed context improves suggestion accuracy.
 Example: "If you’re working with specific libraries, adding imports at the start of your file signals Copilot to suggest functions compatible with those libraries. For instance, importing pandas as pd will prompt Copilot to suggest pandas-related functions."
-Session Management:
+Session Management
+
+![WhatsApp Image 2024-11-22 at 9 56 07 PM](https://github.com/user-attachments/assets/b2be2414-e32d-45a0-94ef-6aa859de1f3e)
+  * "GitHub Copilot suggests refactoring `handle_feedback` with reusable helper functions for better readability"
 
 **The chatbot initializes a session state to store:** 
 
 * chat_history for tracking the conversation.feedback for storing user-provided feedback on bot responses.
 The initialize_milvus() function sets up a vector_store for conversational data.
+![WhatsApp Image 2024-11-22 at 9 56 07 PM](https://github.com/user-attachments/assets/0ac82572-0af3-43ea-869d-819841dfd25c)
+ * "GitHub Copilot offers quick fixes and explanations to enhance code functionality and clarity."
 
 * Message Rendering:
 
@@ -188,7 +193,12 @@ Feedback options (e.g., thumbs up/down, stars) are dynamically added for bot res
 Feedback is stored in session_state for future analysis and chatbot improvement.
 
 ![7259f6f1-b74c-4c81-9569-ae48f96f15da](https://github.com/user-attachments/assets/81576d0d-f934-4df1-9980-bd94f69c14be)
-    Below is a screenshot of the relevant code handling session management, message rendering, and the feedback system:
+    * Below is a screenshot of the relevant code handling session management, message rendering, and the feedback system
+
+![WhatsApp Image 2024-11-22 at 9 56 07 PM](https://github.com/user-attachments/assets/89df94b7-5008-4ac2-8c50-ff3c5a0a83bc)
+* GitHub Copilot suggests generating documentation, tests, or refactoring the `display_performance_metrics()` function
+  
+  
 
 # Usage
 
@@ -200,8 +210,15 @@ Feedback is stored in session_state for future analysis and chatbot improvement.
 - **Feedback:** Guidance on accepting, rejecting, or modifying suggestions to improve accuracy.
 - **Integration:** Suggestions for incorporating Copilot into various coding workflows.
 - **Advanced Features:** Information on multi-line code suggestions and automatic documentation generation.
+![WhatsApp Image 2024-11-22 at 9 56 07 PM](https://github.com/user-attachments/assets/009d9017-46ae-43d6-af49-0eb6ee79154c)
 
-### 1.3 Enabling gitHub copilot in your IDE
+  * We are receiving suggestions by using `@` in the code editor
+
+![WhatsApp Image 2024-11-22 at 9 56 07 PM (1)](https://github.com/user-attachments/assets/afc39dfe-d3c7-43a5-9ea7-c4ed7eb8bd44)
+
+  * We are receiving suggestions by using `/` in the code editor
+
+###  Enabling gitHub copilot in your IDE
 
 After installing, sign in to your GitHub account through the IDE when prompted.
 
@@ -209,7 +226,7 @@ After installing, sign in to your GitHub account through the IDE when prompted.
 * Authorize Copilot to access your account and repositories.
 * Follow the setup prompts to enable Copilot in your IDE.
 
-### 1.4 Using gitHub copilot
+### Using gitHub copilot
 
 * GitHub Copilot gives real-time code suggestions. Press **Tab** to accept or edit them as needed.
 * Type comments or function names, and Copilot will suggest matching code.
@@ -315,6 +332,9 @@ Common issues with GitHub Copilot and solutions:
 - **Issue: No Suggestions for Existing Code**
   - **Solution**: Modify or add new code to trigger suggestions.
 
+![WhatsApp Image 2024-11-22 at 9 56 07 PM (1)](https://github.com/user-attachments/assets/820fb9ff-4f4a-47b9-815f-baddf11c2888)
+  * i have not found any suggestion by the github copilot
+
 - **Issue: GitHub Copilot Crashing or Unresponsive**
   - **Solutions**:
     1. **Identify Extension Conflicts**: Open Command Palette > disable each extension individually to isolate conflicts.
@@ -322,6 +342,12 @@ Common issues with GitHub Copilot and solutions:
        - Windows: %APPDATA%\Code\User\globalStorage\github.copilot
        - Mac/Linux: ~/.config/Code/User/globalStorage/github.copilot
     3. **Reinstall GitHub Copilot** if issues persist.
+
+![WhatsApp Image 2024-11-22 at 9 56 07 PM](https://github.com/user-attachments/assets/8530402f-3d0e-41b5-a7be-feaa27451508)
+ * "I'm facing an issue with GitHub Copilot's suggestions not meeting my expectations
+
+![WhatsApp Image 2024-11-22 at 9 56 07 PM (1)](https://github.com/user-attachments/assets/acacec30-1709-4830-9a23-31c05ff2533c)
+ * facing error that no access for github copilot
 
 ---
 
