@@ -130,6 +130,11 @@ RUN /bin/bash -c "source ~/.bashrc && mamba install -c conda-forge jupyter ipyke
 
 `mamba install -c conda-forge jupyter ipykernel`: Installs both Jupyter Notebook and the IPython kernel (needed to run Python code in Jupyter) from the conda-forge channel. Mamba is used for faster package management
 
+<img width="689" alt="image" src="https://github.com/user-attachments/assets/ab43265b-eac6-42e0-bed2-2b3a2a9811f8">
+
+<img width="598" alt="image" src="https://github.com/user-attachments/assets/432989a4-2fe2-4eaa-8c99-994ebedf7825">
+
+
 2.Installing the kernel for the environment
 ```bash
 RUN /root/miniconda3/envs/team3_env/bin/python -m ipykernel install --name team4_env --display-name "Python (team4_env)"
@@ -166,17 +171,22 @@ RUN pip install jupyter
 COPY jupyter_notebook_config.json /root/.jupyter/jupyter_notebook_config.json
 EXPOSE 6004
 
+<img width="713" alt="image" src="https://github.com/user-attachments/assets/a5ce64ef-6b81-46fb-871b-5a5635ac39de">
+
 # Default command to run Jupyter Notebook
 CMD ["jupyter", "notebook", "--port=6004", "--no-browser", "--ip=0.0.0.0"]
 ```
+
+<img width="647" alt="image" src="https://github.com/user-attachments/assets/3e9d6522-a2df-42d1-b592-a5927c52922e">
+
 6.Port mapping: To make Jupyter accessible on a different port outside the container, use Docker’s -p flag
 ```bash
-docker run -d -p 5004:5004 -p 6004:6004 shaikmohammad/team3-app
+docker run -d -p 5004:5004 -p 6004:6004 shaik/team4-app
 ```
 7.Using Jupyter in Docker:
 Launching the Jupyter Container: Run the Docker container with Jupyter using:
 ```bash
-docker run -d -p 5004:5004 -p 6004:6004 shaikmohammad/team3-app
+docker run -d -p 5004:5004 -p 6004:6004 shaik/team3-app
 ```
 ### Usage
 
