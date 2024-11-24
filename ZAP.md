@@ -451,26 +451,26 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
 
 - **The official documentation offers comprehensive guidance on ZAP's features, configuration, and usage.**
 
-     https://www.zaproxy.org/docs/desktop/
+  [ZAP User Guide](https://www.zaproxy.org/docs/desktop/)
 
 ## Step 2: API documentation
 
 - **ZAP includes a robust REST API that supports automation and integration with other tools and workflows.**
     
-    https://www.zaproxy.org/docs/api/#introduction
+  [ZAP API Documentation](https://www.zaproxy.org/docs/api/#introduction)
 
 ## Step 3: Tutorials and Getting Started Guides
 
 - **The OWASP ZAP Quick Start Guide provides beginners with step-by-step instructions to set up ZAP, configure their browser, and initiate vulnerability 
     scans effectively.**
    
-    https://www.zaproxy.org/docs/desktop/addons/quick-start/
+  [OWASP ZAP Quick Start Guide](https://www.zaproxy.org/docs/desktop/addons/quick-start/)
 
 ## Step 4: ZAP Add-ons Marketplace
 
 - **ZAP has a built-in marketplace for add-ons to extend functionality, accessible from the ZAP UI under Manage Add-on.**
 
-    https://www.zaproxy.org/addons/
+   [ZAP Marketplace](https://www.zaproxy.org/addons/)
 - **Popular Extensions:**
 
    - **Advanced SQL Injection Scanner: Enhances testing capabilities for detecting SQL injection vulnerabilities with greater depth.**
