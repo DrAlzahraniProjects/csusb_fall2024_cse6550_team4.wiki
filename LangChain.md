@@ -69,47 +69,66 @@ RUN mamba install --name team4_env --yes --file requirements.txt && mamba clean 
 <img width="830" alt="Screenshot 2024-11-24 at 1 36 49 PM" src="https://github.com/user-attachments/assets/5508fb91-c787-4a2c-a49a-451881a52939">
 
 
-###  *Configuration*
-Environment Variables
-Store sensitive information securely using .env:
-``` plain text
-MISTRAL_API_KEY=<your-mistral-api-key>
+##  Configuration
+
+### 1.Import necessary library's
+```bash
+from langchain.chains.combine_documents import create_stuff_documents_chain
+from langchain.schema import Document
+from langchain_core.prompts import PromptTemplate
+from langchain_mistralai.chat_models import ChatMistralAI
+from langchain_milvus import Milvus
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain.chains import create_retrieval_chain
+from langchain_huggingface import HuggingFaceEmbeddings
 ```
-![Screenshot (107)](https://github.com/user-attachments/assets/672940d8-c88b-46af-9256-ba217194d191)
-### PDF File Processing
-The implementation processes PDFs in batches, extracts text from each page, and stores them as Document objects with metadata
-```python
-def load_pdfs_in_batches(data_dir, batch_size=20)
+<img width="714" alt="Screenshot 2024-11-24 at 1 55 23 PM" src="https://github.com/user-attachments/assets/aebd7775-d5a4-4dad-8336-a1dcd765414f">
+
+
+### 2.Set and Load enviornment variables
+```bash
+load_dotenv()
+MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
 ```
-![Screenshot (108)](https://github.com/user-attachments/assets/ba25980a-f2a4-4150-bdef-d25a18cbccff)
-### Milvus Vector Store Initialization
-Milvus stores embeddings for similarity searches
-``` python
-def initialize_milvus(uri: str=MILVUS_URI)
+<img width="641" alt="Screenshot 2024-11-24 at 1 55 30 PM" src="https://github.com/user-attachments/assets/231b448f-edb9-4958-8273-9543df71d870">
+
+### 3.Setting Up the Embedding Function
+```bash
+def get_embedding_function():
+    embedding_function = HuggingFaceEmbeddings(model_name=MODEL_NAME)
+    return embedding_function
 ```
-![Screenshot (109)](https://github.com/user-attachments/assets/effa52ca-f9c1-45f9-8d4f-d2c34c17d2fe)
-### Load Existing Vector Store
-Reuses an existing Milvus collection to avoid reprocessing
-``` python
-def load_exisiting_db(uri=MILVUS_URI)
+<img width="741" alt="Screenshot 2024-11-24 at 2 05 10 PM" src="https://github.com/user-attachments/assets/969d1133-c48e-41bb-8433-25d6fe0549f3">
+
+
+### 4.Setting Up Milvus for Vector Storage
+```bash
+def create_vector_store(docs, embeddings, uri):
+    # Create the directory if it does not exist
+    head = os.path.split(uri)
+    os.makedirs(head[0], exist_ok=True)
+
+    # Connect to the Milvus database
+    connections.connect("default",uri=uri)
+
+....
 ```
-![Screenshot (111)](https://github.com/user-attachments/assets/44148124-de44-4bb6-9d45-33b07c2d032b)
+<img width="777" alt="Screenshot 2024-11-24 at 2 04 49 PM" src="https://github.com/user-attachments/assets/f48526a8-41a2-4342-8e1a-c42814d7b2c3">
 
 
-### Custom Retriever with Score Normalization
-## A custom retriever filters documents based on a normalized similarity score
-``` python 
-class ScoreThresholdRetriever(BaseRetriever)
+### 5.Set up the Retriever and Chain
+```bash
+retriever = ScoreThresholdRetriever(
+    vector_store=vector_store,
+    score_threshold=0.2,  # Minimum score threshold
+    k=3  # Retrieve top 3 documents
+)
 ```
-![Screenshot (110)](https://github.com/user-attachments/assets/6240af12-50f8-4cf2-84a7-7c57d3f8392b)
+<img width="959" alt="Screenshot 2024-11-24 at 2 04 17 PM" src="https://github.com/user-attachments/assets/7baed56f-d952-4c1b-acc2-ef9ce0ea707d">
 
 
 
-
-
-
-
-## *Implementation*
+## Implementation
 ### ector Store Initialization
 ``` python
 from langchain_huggingface import HuggingFaceEmbeddings
