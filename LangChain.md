@@ -527,6 +527,13 @@ HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 curl -H "Authorization: Bearer <API_KEY>" https://mistral.ai/api/v1
 ```
 ![Screenshot (116)](https://github.com/user-attachments/assets/0d1cb3ac-fdac-4bfc-9dc7-5d47255717bd)
+ntent for doc in relevant_docs])
+### Check API Connectivity: Verify Mistral API key and connectivity
+``` bash
+curl -H "Authorization: Bearer <MISTRAL_API_KEY>" https://mistral.ai/api/v1
+```
+![Screenshot (117)](https://github.com/user-attachments/assets/60af32a9-0e83-41b1-bd68-9d64bc28f81c)
+
 
 
 ##### Common Errors and Solutions
