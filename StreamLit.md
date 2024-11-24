@@ -109,7 +109,8 @@ To implement a basic Streamlit application, create a new Python file, e.g., app.
 import streamlit as st
 
 ### Title of the app
-st.title("My First Streamlit App")
+st.set_page_config(page_title="Team4 Chatbot", layout="wide")
+
 
 ### User input
 name = st.set_page_config(page_title="Team4 Chatbot", layout="wide")
