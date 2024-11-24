@@ -6,7 +6,7 @@
  
 This document lists answerable and unanswerable chatbot questions
 
-# Answerable Questions
+# Answerable questions
 ```bash
  What is KnowLog?
 ```
@@ -39,7 +39,7 @@ This document lists answerable and unanswerable chatbot questions
 ```
 
 
-# Unanswerable Questions
+# Unanswerable questions
 ```bash
  ⁠ Who teaches independent study class?
 ```
