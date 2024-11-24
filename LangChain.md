@@ -103,40 +103,49 @@ class ScoreThresholdRetriever(BaseRetriever)
 
 
 
-Create a .env File: In your project directory, create a .env file to securely store your environment variables. This file should contain the following:
 
-``` text
-OPENAI_API_KEY=<your_openai_api_key>
-VECTOR_DB_URI=sqlite://langchain_vectors.db
-EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
-```
-### OPENAI_API_KEY <html>
-<body>
-<!--StartFragment-->
-API key for OpenAI GPT models
-OPENAI_API_KEY: This is your personal API key to access OpenAI models. You can obtain it by registering on [OpenAI’s platform](https://platform.openai.com/account/api-keys).
-VECTOR_DB_URI: This is the URI for the vector database you are using. By default, this points to a local SQLite database, but if you are using a different database (e.g., Milvus, FAISS), modify this URI accordingly.
-EMBEDDING_MODEL: The pre-trained embedding model used to convert text into vectors. Here, the example uses sentence-transformers/all-MiniLM-L6-v2, but you can choose another model depending on your needs.
-
---
-
-
-<!--EndFragment-->
-</body>
-</html>
-
-To connect with various language models, create a .env file in your project directory containing necessary environment variables:
- 
 ## *Implementation*
-#### Core Modules
-### Document Loader
-Load documents from the data/ directory. Supported formats include PDFs, text files, and web pages.
-Example:
-``` from langchain_community.document_loaders import PyPDFLoader
-loader = PyPDFLoader("./data/")
-documents = loader.load()
+### ector Store Initialization
+``` python
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_milvus import Milvus
+
+def initialize_milvus(uri, documents):
+    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    vector_store = Milvus.from_documents(
+        documents=documents,
+        embedding=embeddings,
+        collection_name="research_paper_chatbot",
+        connection_args={"uri": uri},
+    )
+    return vector_store
 ```
-Text Splitter
+![Screenshot (112)](https://github.com/user-attachments/assets/8e85f440-6d1c-4d12-806c-1e798fdfddcc)
+
+### Custom Retriever
+The ScoreThresholdRetriever filters documents based on a similarity score
+```python
+from langchain.schema import BaseRetriever
+from typing import List, Any
+
+class ScoreThresholdRetriever(BaseRetriever):
+    vector_store: Any
+    score_threshold: float = 0.1
+    k: int = 3
+
+    def get_relevant_documents(self, query: str) -> List[Any]:
+        docs_and_scores = self.vector_store.similarity_search_with_score(query, k=self.k)
+        relevant_docs = [doc for doc, score in docs_and_scores if self._normalize_score(score) >= self.score_threshold]
+        return relevant_docs
+
+    @staticmethod
+    def _normalize_score(score):
+        max_distance = 1.414  # Adjust based on your metric
+        return 1 - (score / max_distance)
+```
+![Screenshot (113)](https://github.com/user-attachments/assets/369d1ac0-067e-451e-9150-e97b8845f0ef)
+
+### Text Splitter
 Split documents into smaller, manageable chunks for efficient indexing.
 Example:
 
@@ -501,6 +510,24 @@ def load_exisiting_db(uri=MILVUS_URI):
 
   
 ### *Troubleshooting*
+### Document Retrieval Failures
+## Solutions
+Adjust Score Threshold: Lower or raise the threshold in the retriever
+``` python 
+retriever = ScoreThresholdRetriever(score_threshold=0.1)
+```
+![Screenshot (114)](https://github.com/user-attachments/assets/ae363f2d-ef53-4c0c-bfd0-9ccd733fa13a)
+### Check Embeddings: Ensure the embeddings function matches your model
+``` python
+HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+```
+![Screenshot (115)](https://github.com/user-attachments/assets/49ff099c-3bb4-48a0-86e6-cf3c464f72f3)
+### Check Mistral API: Test API connectivity and key validity
+```python
+curl -H "Authorization: Bearer <API_KEY>" https://mistral.ai/api/v1
+```
+![Screenshot (116)](https://github.com/user-attachments/assets/0d1cb3ac-fdac-4bfc-9dc7-5d47255717bd)
+
 
 ##### Common Errors and Solutions
 
