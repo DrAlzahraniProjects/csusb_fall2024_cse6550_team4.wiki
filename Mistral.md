@@ -51,11 +51,11 @@ python -c "from open_mistral import ChatMistralAI; print('Mistral is installed!'
 
 This should print "Mistral is installed!" confirming that Mistral is properly installed within the Docker container.
 
-![1](https://drive.google.com/uc?export=download&id=1iyi3YLfzeXJnBKhM0uLOia-iD3t6497G)
+![1](https://bit.ly/3ZizlDo)
 
 **Figure shows the mistral package that the docker file will run to install.**
 
-![5](https://drive.google.com/uc?export=download&id=1NWjLW0BgrBqCBoyMyPOyMTo1n9Uq4kJ1)
+![2](https://bit.ly/4fXK7EH)
 
 **Figure shows how the statement imports the ChatMistralAI class from the langchain_mistralai package.**
 
@@ -71,11 +71,11 @@ MISTRAL_API_KEY=your_api_key_here
 ```
 Note: Replace your_api_key_here with your actual Mistral API key.
 
-![2](https://drive.google.com/uc?export=download&id=1AdCJyArs9aiegLkXqrJfUjU0o8GPuF9n)
+![3](https://bit.ly/3CRcKVG)
 
 **Figure shows the API key configuration in the .env file.**
 
-![6](https://drive.google.com/uc?export=download&id=1_KcCZDJaMBsOETKBt9JJYaUxL99081ti)
+![4](https://bit.ly/4eMRfCG)
 
 **Figure shows loading of the API key.**
 
@@ -184,8 +184,9 @@ def query_rag(query):
 **Generate Response**: After retrieving the documents, the generate_response() function passes the query and documents to the Mistral model for response generation.
 **Source Links**: If relevant documents are used, the response is appended with source links to the documents for user reference.
 
-![3](https://drive.google.com/uc?export=download&id=12lBaykntwL0u3YN-w_yfKzwnCJ_XwB__)
-![4](https://drive.google.com/uc?export=download&id=1aHPsr0TCoDTfGdVAbbBwFuWcdZDHslvu)
+![5](https://bit.ly/4eKxT0Y)
+
+![6](https://bit.ly/4fZfZZr)
 
 **Figures show how query_rag() function uses mistral to take in queries and generate responses.**
 
