@@ -428,34 +428,26 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
 
 # Troubleshooting 
 
-#### Issue 1. For windows users
-**Common Errors**:
+## Issue 1. For windows users
+
 - **Access denied**:Right-click on the ZAP executable file and choose "Run as Administrator" from the context menu.
 
 - **Example**:
 
 ![ZAP screenshots](https://github.com/user-attachments/assets/cc9fa1b2-537d-4617-b4e4-6475417c9b61)
 
+## Issue 2. Check Windows Firewall Settings
 
-#### 2. API Integration Errors
-**Common Errors**:
-- **Invalid API Key**: The chatbot fails to authenticate with the API provider.
-- **Request Timeout**: API requests may time out if the server or internet connection is slow.
+- **If ZAP is unable to bind to a port or access specific resources, check whether Windows Firewall is blocking it. If needed, configure the firewall to allow ZAP**:
 
-**Troubleshooting Steps**:
-- **Verify API Key**: Ensure the key is correctly set in environment variables or configuration files.
-- **Check Rate Limits**: Review the API documentation for rate limits to avoid exceeding request quotas.
+- **Example**:
+
+![zap 2](https://github.com/user-attachments/assets/147d71f2-d4f3-4bc2-88e5-76e21a968884)
 
 
 
-#### 4. Deployment Problems
-**Common Errors**:
-- **Server Not Responding**: The server where the chatbot is deployed may go down or be unresponsive.
-- **Scaling Issues**: High traffic may cause slower response times.
 
-**Troubleshooting Steps**:
-- **Check Server Logs**: Inspect logs for errors in startup scripts or Docker.
-- **Monitor Resources**: Use tools like `htop` or cloud monitoring to ensure the server has sufficient resources.
+
 
 
 
