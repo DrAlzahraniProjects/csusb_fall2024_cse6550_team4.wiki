@@ -11,7 +11,7 @@
 To install Streamlit, you need Python installed on your machine. Streamlit supports Python 3.7 through 3.10. You can install Streamlit using pip:
 
 ```bash
-pip install streamlit
+RUN apt-get update && apt-get install
 ```
 ![Screenshot (82)](https://github.com/user-attachments/assets/259c1515-cf5b-4992-9425-647fc3a6daca)
 
@@ -19,7 +19,7 @@ pip install streamlit
 Ensure you have the latest version of pip:
 
 ```bash
-pip install --upgrade pip
+RUN apt-get update && apt-get install -y \
 ```
 ![Screenshot (84)](https://github.com/user-attachments/assets/4b2ba9b8-000c-4014-857d-fa39e4e268e0)
 ### Install Mamba
@@ -33,13 +33,6 @@ RUN conda install -c conda-forge mamba -y
 ### *Configuration*
 Streamlit can be configured using a config.toml file, allowing you to customize various settings. This file typically resides in the .streamlit directory in your project folder.
 
-### Example config.toml
-```bash
-[server]
-headless = true
-port = 5004
-enableCORS = false
-```
 
 Set environment variables for Streamlit to specify the port and base URL path
 ```bash
