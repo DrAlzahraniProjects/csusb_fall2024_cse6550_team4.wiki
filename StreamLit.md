@@ -102,6 +102,52 @@ CMD ["sh", "-c", "streamlit run app.py --server.port=5004 --server.address=0.0.0
 - enableCORS: Enables Cross-Origin Resource Sharing.
 
 ### Implementation
+### Performance Metrics Management
+Resetting Metrics
+``` python
+def reset_metrics():
+    if st.sidebar.button("Reset"):
+        try:
+            db_client.reset_performance_metrics()
+            st.success("Metrics reset successfully.")
+            st.rerun()
+        except Exception:
+            st.sidebar.error("Error resetting performance metrics.")
+```
+![Screenshot (118)](https://github.com/user-attachments/assets/cffaa840-9951-4817-b10f-156d7d2299e1)
+### Displaying Metrics
+#### Sidebar UI
+``` python 
+def create_sidebar(result):
+    st.sidebar.markdown(f"""
+        <div class='custom-container'>
+            <div class='keybox'>Sensitivity: {result['sensitivity']}</div>
+            ...
+    """, unsafe_allow_html=True)
+```
+![Screenshot (119)](https://github.com/user-attachments/assets/ab9c604b-38a9-45b2-a4fd-13902f956a7b)
+#### Metric Table
+``` python
+def create_table(result):
+    st.sidebar.markdown(f"""
+        <div class='custom-container'>
+            <table class='table-style'>...</table>
+        </div> """, unsafe_allow_html=True)
+```
+![Screenshot (120)](https://github.com/user-attachments/assets/a43a3dc1-0e3b-4fd7-b9c5-ae4376aa9507)
+### Bot Responses
+``` python
+def generate_bot_response(user_input, unique_id):
+    rag_output = query_rag(user_input)
+    bot_response = rag_output[0] if isinstance(rag_output, tuple) else str(rag_output)
+    cleaned_response = clean_repeated_text(bot_response)
+```
+![Screenshot (121)](https://github.com/user-attachments/assets/a72c4387-fc8b-4220-b321-c5ea212354d4)
+
+
+
+
+
 ### Basic Example
 To implement a basic Streamlit application, create a new Python file, e.g., app.py. Below is a simple example of a Streamlit application:
 
