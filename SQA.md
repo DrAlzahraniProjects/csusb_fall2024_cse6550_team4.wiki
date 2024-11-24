@@ -1,8 +1,8 @@
 # Software quality assurance for the research paper chatbot
 
- [Answerable questions](#answerable questions)
+ [Answerable questions](#answerablequestions)<br/>
 
- [Unanswerable questions](#unanswerable questions)
+ [Unanswerable questions](#unanswerablequestions)<br/>
  
 This document lists answerable and unanswerable chatbot questions
 
