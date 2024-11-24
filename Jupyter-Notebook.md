@@ -238,6 +238,10 @@ Helper Functions: Introduces similarity search and response generation methods f
 
 Prompt Engineering: Defines a structured system prompt for the chatbot to guide its behavior and response generation.
 
+
+![IMG-20241124-WA0091 1](https://github.com/user-attachments/assets/1d3442f1-752f-4a28-bbc5-a8c09e1a208c)
+
+
 <img width="587" alt="image" src="https://github.com/user-attachments/assets/f694ed99-93f7-4eb3-bb58-e857bfd203d0">
 
 5.Testing the Chatbot
