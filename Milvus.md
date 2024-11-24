@@ -34,7 +34,7 @@ This section outlines the steps to set up Milvus and the project environment usi
    docker build -t team4_chatbot . 
    ``` 
 
-   ![1](https://drive.google.com/uc?export=download&id=1bBiOt7rny9g9b9insBoBjDaKQ892OJmj)
+   ![1](http://bit.ly/4fGyDpc)
 
    **Figure shows the milvus installation command in the docker file.**
 
@@ -52,7 +52,7 @@ This section outlines the steps to set up Milvus and the project environment usi
    python -c "from pymilvus import connections; connections.connect(); print('Milvus connected')"  
    ```
 
-   ![5](https://drive.google.com/uc?export=download&id=1tE_3c_D7Na14HriYgbaPdhxQwAqyalei)
+   ![2](https://bit.ly/3CHLVn0)
    
    **Figure shows how the statement imports the Milvus integration module from the langchain-milvus package.**
 
@@ -100,7 +100,7 @@ The function sets up or retrieves the vector store used for managing document em
 **Confirmation:**
 A log message confirms successful initialization of the Milvus vector store.
 
-![4](https://drive.google.com/uc?export=download&id=1WJrSPsWYCCkwHKwHcZSzzKAI-zV1AIUW)
+![3](https://bit.ly/4i1YsBI)
 
 **Figure shows how Milvus is initialized and connection is established.**
 
@@ -149,7 +149,7 @@ def create_vector_store(docs, embeddings, uri):
 **Vector Store Creation**: If the collection (research_paper_chatbot) already exists, it loads the existing vector store. If not, it creates a new collection and stores the documents passed to it.
 **Collection Initialization**: The vector store is created by the Milvus.from_documents() method, which processes documents and stores them using the embeddings function.
 
-![2](https://drive.google.com/uc?export=download&id=1oGt0Mc-1RwOUqoXduOvcdTg5cFszRL4L)
+![4](https://bit.ly/3ZjMdJo)
 
 **Figure shows the creation of vector_store using Milvus.**
 
@@ -176,7 +176,7 @@ def load_exisiting_db(uri=MILVUS_URI):
     return vector_store
 ```
 
-![3](https://drive.google.com/uc?export=download&id=1gz-owGWx0W1wZWf_kmfy7ZngK7qcotEc)
+![5](http://bit.ly/4944P3n)
 
 **Figure shows loading of existing vector_store.**
 
