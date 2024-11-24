@@ -8,62 +8,67 @@
 4. [Usage](#Usage)
 5. [Troubleshooting](#Troubleshooting)
 
-### Detailed Sections
-
-### *Installation*
-   *Requirements*
-     - Ensure you have Python (3.7+) installed on your system.
-     - Check for necessary libraries and dependencies.
-   *Installation Steps* 
-### Clone the Repository
+## Installation
+### 1.Clone the Repository
 
   ```bash
 git clone https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4.git
 ```
-Set Up Python Environment
-###  Navigate to the Repository
+###  2.Navigate to the Repository
 Change directory to the cloned repository:
 ```bash
 cd csusb_fall2024_cse6550_team4
 ```
-### Get the latest version of our app by pulling the changes
-``` bash
-git pull origin main
-```
-### Build the Docker Image
-Build the Docker image using the following command
-```bash
-docker build -t team4-app .
-```
-### Run the Docker Container
-Run the Docker container with the following command:
-```bash
-docker run -p 5004:5004 -p 6004:6004 team4-app
-```
 
-### Install Dependencies
+In the repository open docker file to install LangChain
 
+### 3.Install mamba
+we are using mamba to install all the necessary packages 
 ```bash
-pip install -r requirements.txt##### Setting Up Environment Variables
+RUN conda install -c conda-forge mamba -y
 ```
-Configure Environment Variables
-Create a .env file with the following content:
+<img width="613" alt="Screenshot 2024-11-24 at 1 35 57 PM" src="https://github.com/user-attachments/assets/8693ac19-f1c9-4189-a595-1973a6c68fa0">
 
-```env
-OPENAI_API_KEY=<your_openai_api_key>
-VECTOR_DB_URI=sqlite://langchain_vectors.db
-EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
-```
-Set Up Vector Database (Optional)
-If using Milvus as the vector database:
 
-### Install Docker.
-Start Milvus using Docker:
+### 4.Create mamba enviornment
+create the mamba enviornment called team4_env using python 3.11
 ```bash
-docker run -d --name milvus -p 19530:19530 milvusdb/milvus
+RUN mamba create -n team4_env python=3.11 -y
 ```
-### Prepare Data Directory
-Add your documents (e.g., PDFs, text files) to the ./data/ directory for indexing. 
+<img width="623" alt="Screenshot 2024-11-24 at 1 36 14 PM" src="https://github.com/user-attachments/assets/f1e9033f-e291-4553-8d32-bb32c15bc65a">
+
+
+### 5.Create requirements.txt
+Add langchain and its packages into requirements file to install
+```bash
+langchain
+langchain-community
+langchain-huggingface
+langchain-text-splitters
+langchain-mistralai
+sentence-transformers
+transformers
+```
+<img width="507" alt="Screenshot 2024-11-24 at 1 37 06 PM" src="https://github.com/user-attachments/assets/67824dda-73a8-42f4-b00f-5923ef8f4aa6">
+
+
+
+### 6.Copy requirements
+The requirements.txt file is copied into the container, and all dependencies are installed using Mamba. 
+```
+COPY requirements.txt /app/requirements.txt
+```
+<img width="564" alt="Screenshot 2024-11-24 at 1 36 37 PM" src="https://github.com/user-attachments/assets/e5111ad1-2ddd-4aed-abc7-0cab14bc2c1b">
+
+
+### 7.Install
+mamba is used to install all the langchain and its dependencies
+```bash
+RUN mamba install --name team4_env --yes --file requirements.txt && mamba clean --all -f -y
+```
+<img width="830" alt="Screenshot 2024-11-24 at 1 36 49 PM" src="https://github.com/user-attachments/assets/5508fb91-c787-4a2c-a49a-451881a52939">
+
+
 ###  *Configuration*
 Environment Variables
 Store sensitive information securely using .env:
