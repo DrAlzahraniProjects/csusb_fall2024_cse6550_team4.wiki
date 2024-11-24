@@ -129,10 +129,8 @@ retriever = ScoreThresholdRetriever(
 
 
 ## Implementation
-### ector Store Initialization
+### Initialize milvus
 ``` python
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_milvus import Milvus
 
 def initialize_milvus(uri, documents):
     embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
@@ -144,66 +142,71 @@ def initialize_milvus(uri, documents):
     )
     return vector_store
 ```
-![Screenshot (112)](https://github.com/user-attachments/assets/8e85f440-6d1c-4d12-806c-1e798fdfddcc)
+<img width="671" alt="Screenshot 2024-11-24 at 2 53 57 PM" src="https://github.com/user-attachments/assets/26eb1999-7f84-4c0f-9cdf-e6f5d3f82edf">
 
-### Custom Retriever
-The ScoreThresholdRetriever filters documents based on a similarity score
-```python
-from langchain.schema import BaseRetriever
-from typing import List, Any
 
-class ScoreThresholdRetriever(BaseRetriever):
-    vector_store: Any
-    score_threshold: float = 0.1
-    k: int = 3
+### Create a prompt for the model
+```bash
+ROMPT_TEMPLATE = """
+    Human: You are an AI assistant, and provides answers to questions by using fact based and statistical information when possible.
+    Use the following pieces of information to provide a concise answer to the question enclosed in <question> tags.
+    Only use the information provided in the <context> tags.
+    If you don't know the answer, just say that you don't know, don't try to make up an answer.
+    <context>
+    {context}
+    </context>
 
-    def get_relevant_documents(self, query: str) -> List[Any]:
-        docs_and_scores = self.vector_store.similarity_search_with_score(query, k=self.k)
-        relevant_docs = [doc for doc, score in docs_and_scores if self._normalize_score(score) >= self.score_threshold]
-        return relevant_docs
+    <question>
+    {input}
+    </question>
 
-    @staticmethod
-    def _normalize_score(score):
-        max_distance = 1.414  # Adjust based on your metric
-        return 1 - (score / max_distance)
+    The response should be specific and use statistics or numbers when possible.
+
+    Assistant:"""
 ```
-![Screenshot (113)](https://github.com/user-attachments/assets/369d1ac0-067e-451e-9150-e97b8845f0ef)
+<img width="1024" alt="Screenshot 2024-11-24 at 2 57 48 PM" src="https://github.com/user-attachments/assets/e3a8829d-0b15-4184-a3b5-6a3116e8cbc8">
 
 ### Text Splitter
 Split documents into smaller, manageable chunks for efficient indexing.
 Example:
 
 ``` python
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
-chunks = splitter.split_documents(documents)
+text_splitter = RecursiveCharacterTextSplitter(
+        # Constants for embedding and chunking
+        chunk_size=2000,  # Split the text into chunks of 1000 characters
+        chunk_overlap=200,  # Overlap the chunks by 300 characters
+        is_separator_regex=False,  # Don't split on regex
+    )
 ```
 ![Screenshot (81)](https://github.com/user-attachments/assets/bfce4dc9-9795-452e-9e8b-54e4be592fe7)
 
-Embeddings and Vector Storage
-Create embeddings using a pre-trained model and store them in a vector database.
-Example:
+### Create the RAG chain
+```python
+document_chain = create_stuff_documents_chain(model, prompt)
+print("Document Chain Created")
+
+retrieval_chain = create_retrieval_chain(retriever, document_chain)
+print("Retrieval Chain Created")
+
+# Get relevant documents
+relevant_docs = retriever.get_relevant_documents(query)
+print(f"Relevant Documents: {relevant_docs}")
+
+# Generate response
+response = retrieval_chain.invoke({"input": query})
+response_text = response.get("answer", "No answer found.")
 ```
-from langchain.embeddings import HuggingFaceEmbeddings
-from langchain.vectorstores import Milvus
+<img width="865" alt="Screenshot 2024-11-24 at 2 57 30 PM" src="https://github.com/user-attachments/assets/cdcf6d54-e972-4d40-9328-5235f9e48ebd">
 
-embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-vector_store = Milvus.from_documents(docs=chunks, embedding=embeddings, collection_name="langchain_project")
+
+### Initialize mistral model
+``` python
+model = ChatMistralAI(model='open-mistral-7b', api_key=MISTRAL_API_KEY, temperature=0.2)
+print("Model Loaded")
+prompt = create_prompt()
 ```
-![Screenshot (79)](https://github.com/user-attachments/assets/f622077b-fa6d-47ac-aa09-af71502a50f0)
+<img width="914" alt="Screenshot 2024-11-24 at 2 57 06 PM" src="https://github.com/user-attachments/assets/28f5c8fb-5476-46d3-976d-0ea3983a1c76">
 
-Question Answering
-Retrieve relevant chunks and generate responses using an LLM.
-Example:
-```from langchain.chains import RetrievalQA
-from langchain.llms import OpenAI
-
-retriever = vector_store.as_retriever()
-qa_chain = RetrievalQA(llm=OpenAI(api_key=os.getenv("OPENAI_API_KEY")), retriever=retriever)
-response = qa_chain.run("What is the main topic of the document?")
-print(response)
-``` 
-![Screenshot (80)](https://github.com/user-attachments/assets/b4076ca4-7a40-42e0-9b0b-9be4d4cbc5db)
 
 ### Usage
 ### Step-by-Step Guide
