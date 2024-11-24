@@ -428,14 +428,14 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
 
 # Troubleshooting 
 
-#### 1. Initial Setup Issues
+#### Issue 1. For windows users
 **Common Errors**:
-- **Environment Setup Errors**: Missing dependencies or incorrect versions.
-- **File Not Found Errors**: Code cannot locate files or resources.
+- **Access denied**:Right-click on the ZAP executable file and choose "Run as Administrator" from the context menu.
 
-**Troubleshooting Steps**:
-- **Check Environment**: Ensure the correct Python environment is activated using `conda activate <env_name>` or `source venv/bin/activate`.
-- **Verify Dependencies**: Use `pip freeze` to confirm all required packages are installed.
+- **Example**:
+
+![ZAP screenshots](https://github.com/user-attachments/assets/cc9fa1b2-537d-4617-b4e4-6475417c9b61)
+
 
 #### 2. API Integration Errors
 **Common Errors**:
@@ -446,14 +446,7 @@ The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabi
 - **Verify API Key**: Ensure the key is correctly set in environment variables or configuration files.
 - **Check Rate Limits**: Review the API documentation for rate limits to avoid exceeding request quotas.
 
-#### 3. Model Training & Response Issues
-**Common Errors**:
-- **Poor Model Performance**: Responses may be irrelevant or incoherent.
-- **Training Errors**: Model fails to train due to incorrect data formats or missing files.
 
-**Troubleshooting Steps**:
-- **Check Data Quality**: Verify that the training data is clean and well-structured.
-- **Tune Hyperparameters**: Adjust learning rate, batch size, or epochs for better performance.
 
 #### 4. Deployment Problems
 **Common Errors**:
