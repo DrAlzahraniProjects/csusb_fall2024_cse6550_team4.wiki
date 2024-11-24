@@ -9,7 +9,7 @@
  
 ## Installation
 
-### seclecting Base Image
+### Seclecting Base Image
 
 The Dockerfile begins by specifying the base image, which acts as the foundation for your containerized environment. In this case, the base image is continuumio/miniconda3, which provides an efficient environment for managing packages and environments.
 
