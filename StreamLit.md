@@ -368,6 +368,48 @@ CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0
 
 ## Troubleshooting
 If you encounter issues while using Streamlit, consider the following solutions:
+### App Doesn't Load
+### Error: Browser shows "500 Internal Server Error" or "Unable to connect."
+#### Solution
+### Check if the app is running
+``` bash
+docker logs STREAMLIT_SERVER_BASEURLPATH=/team4
+```
+![Screenshot (102)](https://github.com/user-attachments/assets/3dbeffa8-1b60-4358-99a3-dc3ea6eeee9d)
+### Verify the Streamlit server settings in the configuration
+``` docker file
+ENV STREAMLIT_SERVER_PORT=5004
+ENV STREAMLIT_SERVER_BASEURLPATH=/team4
+```
+![Screenshot (102)](https://github.com/user-attachments/assets/720901bd-ce14-4c10-a38c-c3ae3a238aef)
+### Cannot Access App
+### Error: App doesn't open at http://localhost:5004
+## Solution
+### Ensure the container port is exposed
+``` docker file
+EXPOSE 5004
+```
+![Screenshot (104)](https://github.com/user-attachments/assets/4fa1cc85-2ffe-4ca8-b882-9804f6fee76f)
+### Run the container with port mapping
+``` bash 
+docker run -p 5004:5004
+```
+![Screenshot (105)](https://github.com/user-attachments/assets/d57dd7cb-69b6-45b8-961f-5aac1bda71ce)
+###  Reverse Proxy Misconfiguration 
+### Error: App doesn't load behind Nginx or other reverse proxies.
+#### Solution
+Verify the proxy settings. Ensure the proxy is forwarding requests to the correct port
+```bash
+ENV STREAMLIT_SERVER_BASEURLPATH=/team4
+```
+![Screenshot (106)](https://github.com/user-attachments/assets/9edb79e8-1ea0-4ea1-8aa4-b407182d499d)
+
+
+
+
+
+
+
 
 ### Common Issues and Solutions
 1. *Streamlit Not Found Error:*
