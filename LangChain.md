@@ -209,152 +209,9 @@ prompt = create_prompt()
 
 
 ### Usage
-### Step-by-Step Guide
-Start Vector Database
-If using a vector database like Milvus, ensure it is running:
-
-```bash
-docker start milvus
-```
-Index Documents
-Run the following script to process and index your documents:
-
-```bash
-python main.py --index
-```
-Query the System
-To interact with the chatbot, use the query functionality:
-
-```bash
-python main.py --query "Explain the findings of the first document."
-```
-
-
-python
-Copy code
-
-```
-
-##### Configuring Language Model Parameters
-
-You can adjust settings such as model size, temperature, and maximum tokens to optimize model performance according to your specific use case. For example:
- ```bash
-python
-model_parameters = {
-    "temperature": 0.7,
-    "max_length": 150,
-}
-```
-
-![Screenshot 2024-10-16 223934](https://github.com/user-attachments/assets/c133b185-77ff-47f7-8f01-ecb9070f2bbf)
-
-
-##### Customizing Prompt Templates
-
-Create and modify prompt templates to shape the responses of the language model. This allows for more controlled interactions:
- ```bash
-python
-from langchain.prompts import PromptTemplate
-
-template = PromptTemplate(input_variables=["input_text"], template="Explain the following concept: {input_text}")
-```
-
-![Screenshot 2024-10-16 224538](https://github.com/user-attachments/assets/78d1d637-6f12-4554-ab83-de0702407261)
-
-
-##### Creating a Basic Application
-
-Follow these steps to build a simple application using LangChain components:
-
-1. *Set Up the Language Model*:
- ```bash
-   python
-   from langchain import HuggingFacePipeline
-   from transformers import pipeline
-
-   generator = pipeline('text-generation', model='gpt2')
-   llm = HuggingFacePipeline(pipeline=generator)
-```   
-
-![Screenshot 2024-10-16 224734](https://github.com/user-attachments/assets/242def6b-ee48-4aab-8bc5-480047852021)
-
-
-2. *Define a Prompt Template*:
- ```bash
-   python
-   prompt = PromptTemplate(input_variables=["question"], template="You are an intelligent assistant. Answer: {question}")
-```   
-
-![Screenshot 2024-10-16 224927](https://github.com/user-attachments/assets/07ba7741-6b31-4354-a315-7dd85af39180)
-
-
-3. *Create an LLM Chain*:
- ```bash
-   python
-   from langchain.chains import LLMChain
-
-   llm_chain = LLMChain(llm=llm, prompt=prompt)
-```   
-![image](https://github.com/user-attachments/assets/edf186fe-fc54-4406-a50e-fdae9b7083fa)
-
-4. *Run a Query*:
- ```bash
-   python
-   question = "What is the difference between artificial intelligence and machine learning?"
-   response = llm_chain.run(question)
-   print(response)
-```   
-![WhatsApp Image 2024-10-14 at 12 47 17 PM](https://github.com/user-attachments/assets/293819e5-3603-4e4a-a0a8-58f8219e3258)
-
-##### Utilizing Chains and Agents
-
-Learn to create complex interactions by chaining multiple actions together. For instance, you can implement a sequence of responses based on user inputs.
-
-##### Integrating Data Sources
-
-LangChain allows for connection with various external data sources such as APIs and databases. This can significantly enhance the capabilities of your application by retrieving real-time data or storing conversation histories.
-
-
-### *Usage*
-
-##### Common Use Cases
-
-LangChain can be used for various applications, including:
-
-- *Chatbots*: Interactive systems that provide user support or information.
-- *Content Generation*: Automated writing tools for articles, blogs, and more.
-- *Data Analysis*: Extracting insights from large datasets using natural language queries.
-
-##### Sample Code Snippets
-
-Here are some ready-to-use examples demonstrating different functionalities:
-
-- *Basic Chatbot Example*:
-  python
-  # Code for your basic chatbot setup
-  
-
-- *Document Retrieval Example Using FAISS*:
- ```bash
-  python
-  from langchain.vectorstores import FAISS
-
-  faiss_index = FAISS(embedding_function=embeddings)
-  faiss_index.add_documents(["Document 1 content", "Document 2 content"])
- ``` 
-
-![Screenshot 2024-10-16 225111](https://github.com/user-attachments/assets/cce08489-7599-4f5b-b325-9f963b5aa223)
-
-
-##### Best Practices for Prompt Engineering
-
-- *Be Specific*: Clear and concise prompts yield better responses.
-- *Iterate*: Experiment with different prompt structures to find the most effective ones.
-- *Context Matters*: Providing sufficient context can help the model generate more relevant outputs.
    
 #### 1. Loading Environment Variables
-```bash
-python
+```python
 from dotenv import load_dotenv
 load_dotenv()
 MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
@@ -364,15 +221,13 @@ Usage: This section loads environment variables, which may include API keys or c
 ![Screenshot 2024-11-01 230639](https://github.com/user-attachments/assets/4e21f4f9-f11c-4b6b-a441-ba26700430a2)
 
 #### 2. Define Constants for Milvus and Model
-```bash
-python
+```python
 MILVUS_URI = "./milvus/milvus_vector.db"
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 ```
 
 #### 3. Creating Embeddings
-```bash
-python
+```python
 from langchain_huggingface import HuggingFaceEmbeddings
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
@@ -388,154 +243,60 @@ Usage: This code creates an embedding function using a pre-trained model from Hu
 ![Screenshot 2024-11-01 230713](https://github.com/user-attachments/assets/5ee13da4-4281-4551-bf0b-89cb9336448d)
 
 #### 4. Retrieval-Augmented Generation (RAG)
-```bash
-python
-from langchain.chains.combine_documents import create_stuff_documents_chain
-from langchain_mistralai.chat_models import ChatMistralAI
-
+```python
 def query_rag(query):
+    
     # Define the model
-    model = ChatMistralAI(model='open-mistral-7b')
-    ...
-    document_chain = create_stuff_documents_chain(model, prompt)
+    model = ChatMistralAI(model='open-mistral-7b', api_key=MISTRAL_API_KEY, temperature=0.2)
+    print("Model Loaded")
+    ....
 ```
+<img width="870" alt="Screenshot 2024-11-24 at 3 27 09 PM" src="https://github.com/user-attachments/assets/fd213f4f-2698-4122-a6b6-5e94ac12ac72">
+
 Usage: This initializes a conversational AI model and creates a document chain that combines the model with the defined prompt for generating answers.
 
-![Screenshot 2024-11-01 230927](https://github.com/user-attachments/assets/426f681c-a913-4132-89bd-4319cc56ab3b)
 
 #### 5. Create a Prompt Template
+```python
+ROMPT_TEMPLATE = """
+    Human: You are an AI assistant, and provides answers to questions by using fact based and statistical information when possible.
+    Use the following pieces of information to provide a concise answer to the question enclosed in <question> tags.
+    Only use the information provided in the <context> tags.
+    If you don't know the answer, just say that you don't know, don't try to make up an answer.
+    <context>
+    {context}
+    </context>
+
+    <question>
+    {input}
+    </question>
+
+    The response should be specific and use statistics or numbers when possible.
+
+    Assistant:"""
 ```
-python
-prompt = create_prompt()
-```
-*Usage*: Calls the create_prompt function to create a structured prompt template for the AI model.
+<img width="1024" alt="Screenshot 2024-11-24 at 2 57 48 PM" src="https://github.com/user-attachments/assets/dbd64c4e-d405-48cf-a625-042e1b83937f">
 
-![Screenshot 2024-11-01 232846](https://github.com/user-attachments/assets/852ba1c4-519b-40a6-a9b5-0680570f517a)
 
-#### 6. Load the Vector Store and Create the Retriever
-```bash
-python
-vector_store = load_exisiting_db(uri=MILVUS_URI)
-retriever = vector_store.as_retriever()
-```
-*Usage*: Loads an existing vector store from Milvus and creates a retriever to fetch relevant documents.
-
-![Screenshot 2024-11-01 232917](https://github.com/user-attachments/assets/675d18f4-5ca0-4223-b169-5501d9300e9b)
-
-#### 7. Create Document Chain
-```bash
-python
+#### 6. Create Document Chain
+```python
 document_chain = create_stuff_documents_chain(model, prompt)
 print("Document Chain Created")
 ```
-*Usage*: Combines the AI model and the prompt template to create a document chain for generating responses.
+
 
 ![Screenshot 2024-11-01 233003](https://github.com/user-attachments/assets/596a36c7-3e83-44e5-afdc-a9d7b8acb821)
+*Usage*: Combines the AI model and the prompt template to create a document chain for generating responses.
 
-#### 8. Create Retrieval Chain
-```bash
-python
+#### 7. Create Retrieval Chain
+```python
 retrieval_chain = create_retrieval_chain(retriever, document_chain)
 print("Retrieval Chain Created")
 ```
-*Usage*: Establishes a retrieval chain that connects the retriever with the document chain for effective document retrieval and answer generation.
-
 ![Screenshot 2024-11-01 233031](https://github.com/user-attachments/assets/1cddd37a-99e5-43a8-8015-c86938ceced6)
 
-#### 9. Invoke the Retrieval Chain
-```bash
-python
-response = retrieval_chain.invoke({"input": f"{query}"})
-```
-*Usage*: Executes the retrieval chain with the user query to generate a response based on retrieved context.
+*Usage*: Establishes a retrieval chain that connects the retriever with the document chain for effective document retrieval and answer generation.
 
-![Screenshot 2024-11-01 233604](https://github.com/user-attachments/assets/c9c21197-2e5c-4fcf-b450-6bc78463da29)
-
-#### 10. Extract and Format Sources
-```bash
-python
-for i in range(max_relevant_sources):
-    source = response["context"][i].metadata["source"]
-```
-*Usage*: Extracts metadata sources from the retrieved documents to enhance the response with references.
-
-![Screenshot 2024-11-01 233707](https://github.com/user-attachments/assets/cbfe7e17-a1a8-4b14-9924-75f62bfa5dd4)
-
-#### 11. Define the Prompt Template
-```bash
-python
-def create_prompt():
-    PROMPT_TEMPLATE = """
-    Human: You are an AI assistant...
-    """
-    prompt = PromptTemplate(
-        template=PROMPT_TEMPLATE, input_variables=["context", "question"]
-    )
-```
-*Usage*: Defines a prompt template for structuring responses from the AI assistant.
-
-![Screenshot 2024-11-01 233825](https://github.com/user-attachments/assets/8f3ecfe6-9e51-49a9-a639-15d929982d27)
-
-#### 12. Initialize Milvus Database
-```bash
-python
-def initialize_milvus(uri: str=MILVUS_URI):
-    embeddings = get_embedding_function()
-```
-*Usage*: Prepares to load documents and set up the Milvus database for storing embeddings.
-
-![Screenshot 2024-11-01 233915](https://github.com/user-attachments/assets/06b01eef-84bf-4ee9-ae75-b8b549837682)
-
-#### 13. Load Documents from the Web
-```bash
-python
-def load_documents_from_web():
-    for url in CORPUS_SOURCE:
-        loader = WebBaseLoader(url)
-```
-*Usage*: Uses WebBaseLoader to fetch documents from specified URLs for processing.
-
-![Screenshot 2024-11-01 234037](https://github.com/user-attachments/assets/a61ac9f1-6a84-468d-ab6b-e385cd41dd1f)
-
-#### 14. Split Documents into Chunks
-```bash
-python
-text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=2000,
-    chunk_overlap=200,
-)
-```
-*Usage*: Initializes a text splitter to divide documents into manageable chunks for better retrieval and processing.
-
-![Screenshot 2024-11-01 234130](https://github.com/user-attachments/assets/40da1186-953d-48a8-8027-d466078b0a5f)
-
-#### 15. Create or Load Vector Store
-```bash
-python
-def create_vector_store(docs, embeddings, uri):
-    vector_store = Milvus.from_documents(
-        documents=docs,
-        embedding=embeddings,
-        ...
-    )
-```
-*Usage*: Creates a new vector store from the provided documents or loads an existing one.
-
-#### 16. Load Existing Vector Store
-```bash
-python
-def load_exisiting_db(uri=MILVUS_URI):
-    vector_store = Milvus(
-        collection_name="research_paper_chatbot",
-        embedding_function=get_embedding_function(),
-        connection_args={"uri": uri},
-    )
-```
-*Usage*: Loads an existing vector store from the Milvus database to access previously stored embeddings.
-
-![Screenshot 2024-11-01 234321](https://github.com/user-attachments/assets/c2d83e95-beb7-4549-9594-bf17144a42f7)
-
-  
 ### *Troubleshooting*
 ### Document Retrieval Failures
 ## Solutions
