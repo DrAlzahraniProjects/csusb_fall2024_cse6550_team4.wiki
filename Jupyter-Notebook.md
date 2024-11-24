@@ -207,13 +207,17 @@ Purpose: Provides a high-level overview of the chatbot, designed as an education
 
 Details: Links to the textbook and highlights the use of Mistral 7B and LangChain libraries for a Retrieval-Augmented Generation (RAG) chatbot.
 
+![IMG-20241124-WA0098 1](https://github.com/user-attachments/assets/0f883ca1-5b1f-499e-89db-3e8410d22d50)
+
+
 2.Setup
 
 Environment Requirements: Specifies Python version and dependencies.
 
 Library Setup: Details the tools and libraries used, including LangChain modules and embedding models.
 
-<img width="734" alt="image" src="https://github.com/user-attachments/assets/4a679793-03f3-4a76-85dc-c0a651e1ecb9">
+
+![IMG-20241124-WA0094 1](https://github.com/user-attachments/assets/848ba7ea-fd64-48c0-b9c8-3d84e65e6651)
 
 
 3.Building the Chatbot
@@ -224,7 +228,8 @@ Embeddings: Outlines the process of generating vector embeddings using Alibabaâ€
 
 FAISS Vector Store: Details the storage and retrieval system for embedding vectors to enhance query efficiency.
 
-<img width="724" alt="image" src="https://github.com/user-attachments/assets/2ca482b4-9558-4846-bfe1-05c73df38a5d">
+![IMG-20241124-WA0097 1](https://github.com/user-attachments/assets/7bc9b6ff-5488-4ee2-baf0-8fbc56673e0c)
+
 
 
 4.Improvement of chatbot with Inference
@@ -241,13 +246,16 @@ Demonstrates the integration of interactive widgets to test user queries directl
 
 Highlights the ability to refine and debug chatbot interactions interactively. 
 
-<img width="901" alt="image" src="https://github.com/user-attachments/assets/8a9d19c5-13d0-4943-878a-27653f3dc3e2">
+![IMG-20241124-WA0080 1](https://github.com/user-attachments/assets/eddb18e3-93ac-4411-b9f4-aa0ffc7435f1)
+
 
 6.Conclusion
 
 Summarizes the steps taken to develop, test, and enhance the chatbot.
 
-<img width="919" alt="image" src="https://github.com/user-attachments/assets/6e614a57-08d2-4875-a07f-294e612bf24f">
+![IMG-20241124-WA0079 1](https://github.com/user-attachments/assets/24253fab-4b3c-480b-8097-d4ae7c3688b6)
+
+
 
 
 ## Troubleshooting
