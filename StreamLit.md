@@ -28,6 +28,37 @@ Install mamba (a faster package manager) via Conda
 RUN conda install -c conda-forge mamba -y
 ```
 ![Screenshot (89)](https://github.com/user-attachments/assets/0c6228f7-2a39-4bf5-86b0-5a389405fd44)
+###   Install Python Packages
+Copy the requirements.txt file and install listed packages using mamba:
+```dockerfile
+COPY requirements.txt /app/requirements.txt
+RUN mamba install --name team4_env --yes --file requirements.txt && mamba clean --all -f -y
+```
+![Screenshot (100)](https://github.com/user-attachments/assets/e4cc2eee-6c9d-4f93-a047-02dd77abc5f4)
+### For packages not available via Conda, use pip:
+```docker file
+RUN /opt/conda/envs/team4_env/bin/pip install huggingface-hub matplotlib scikit-learn
+```
+![Screenshot (100)](https://github.com/user-attachments/assets/4e822d39-898a-47b8-9446-6685055974c6)
+### Starting the Streamlit Server
+The CMD command starts the Streamlit server with the following options:
+
+``` dockerfile
+The CMD command starts the Streamlit server with the following options:
+```
+![Screenshot (101)](https://github.com/user-attachments/assets/95fb4c94-fb43-403f-8910-6a44b5f86c08)
+### Start the Streamlit Server
+The CMD section of the Dockerfile starts the Streamlit server. This command ensures that the app is ready to serve on the specified port and path.
+``` docker file
+CMD ["sh", "-c", "streamlit run app.py --server.port=5004 --server.address=0.0.0.0 --server.baseUrlPath=/team4 --logger.level=error > /dev/null 2>&1 & jupyter server --ip=0.0.0.0 --port=6004 --no-browser --allow-root --ServerApp.token='' --ServerApp.password='' --ServerApp.root_dir='/app/jupyter' --ServerApp.base_url='/team4/jupyter' > /dev/null 2>&1"]
+```
+![Screenshot (101)](https://github.com/user-attachments/assets/cb3a0287-0358-4732-8059-0f0b114a0518)
+
+
+
+
+
+
 
 
 ### *Configuration*
