@@ -66,6 +66,43 @@ docker run -d --name milvus -p 19530:19530 milvusdb/milvus
 Add your documents (e.g., PDFs, text files) to the ./data/ directory for indexing. 
 ###  *Configuration*
 Environment Variables
+Store sensitive information securely using .env:
+``` plain text
+MISTRAL_API_KEY=<your-mistral-api-key>
+```
+![Screenshot (107)](https://github.com/user-attachments/assets/672940d8-c88b-46af-9256-ba217194d191)
+### PDF File Processing
+The implementation processes PDFs in batches, extracts text from each page, and stores them as Document objects with metadata
+```python
+def load_pdfs_in_batches(data_dir, batch_size=20)
+```
+![Screenshot (108)](https://github.com/user-attachments/assets/ba25980a-f2a4-4150-bdef-d25a18cbccff)
+### Milvus Vector Store Initialization
+Milvus stores embeddings for similarity searches
+``` python
+def initialize_milvus(uri: str=MILVUS_URI)
+```
+![Screenshot (109)](https://github.com/user-attachments/assets/effa52ca-f9c1-45f9-8d4f-d2c34c17d2fe)
+### Load Existing Vector Store
+Reuses an existing Milvus collection to avoid reprocessing
+``` python
+def load_exisiting_db(uri=MILVUS_URI)
+```
+![Screenshot (111)](https://github.com/user-attachments/assets/44148124-de44-4bb6-9d45-33b07c2d032b)
+
+
+### Custom Retriever with Score Normalization
+## A custom retriever filters documents based on a normalized similarity score
+``` python 
+class ScoreThresholdRetriever(BaseRetriever)
+```
+![Screenshot (110)](https://github.com/user-attachments/assets/6240af12-50f8-4cf2-84a7-7c57d3f8392b)
+
+
+
+
+
+
 Create a .env File: In your project directory, create a .env file to securely store your environment variables. This file should contain the following:
 
 ``` text
