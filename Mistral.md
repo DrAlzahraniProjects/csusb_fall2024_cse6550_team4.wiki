@@ -229,6 +229,10 @@ def query_rag(query):
 
 **Figures show how query_rag() function uses mistral to take in queries and generate responses.**
 
+Fallback Context Implementation
+
+![Screenshot (56)](https://github.com/user-attachments/assets/afac4d19-c843-49b3-a22e-562abf65a491)
+
 ## 4. Usage
 ### Running the Application with Mistral Integration
 To run the application locally with Mistral integrated, follow these steps:
