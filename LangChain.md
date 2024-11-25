@@ -8,7 +8,7 @@
 4. [Usage](#Usage)
 5. [Troubleshooting](#Troubleshooting)
 
-## *Installation*
+## Installation
 ### 1.Clone the Repository
 
   ```bash
