@@ -77,6 +77,10 @@ Build the Docker image for the project:
 docker build -t team4_chatbot .
 ```
 
+![Figure shows docker being built successfully.](http://bit.ly/3B9g8L4)
+
+**Figure shows docker being built successfully.**
+
 ## 3. Implementation
 
 ### Step 1: Analyze the Image
