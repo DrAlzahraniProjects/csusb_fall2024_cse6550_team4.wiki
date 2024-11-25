@@ -39,49 +39,124 @@ Docker Scout is bundled with the latest versions of Docker Desktop. To ensure yo
 
 ---
 
-## 2. Configuration  
 
-### Setting Up the Project Environment  
-1. Navigate to the project directory:
-    ```bash
-    cd csusb_fall2024_cse6550_team4
-    ```
+## 2. Configuration
 
-2. Ensure all dependencies are installed (e.g., Milvus, LangChain, etc.) using the provided `requirements.txt` file:
-    ```bash
-    pip install -r requirements.txt
-    ```
+### Step 1: Authenticate with Docker Hub
+To analyze container images, authenticate Docker Scout with your Docker Hub account:
 
-### Docker Scout Integration  
-Docker Scout analyzes Docker images for vulnerabilities and provides security insights. Integrate Docker Scout into your workflow:
-1. Use the `docker scout` command to verify functionality:
-    ```bash
-    docker scout --help
-    ```
-2. Analyze vulnerabilities for your project image:
-    ```bash
-    docker scout cves team4_chatbot
-    ```
+```bash
+docker login
+```
 
----
+### Step 2: Define the Project Docker Image
+The project Dockerfile should look similar to this:
 
-## 3. Usage  
+```bash
+# Base image
+FROM python:3.11-slim
 
-### Analyzing Images with Docker Scout  
-Docker Scout provides a comprehensive list of vulnerabilities detected in Docker images. To analyze an image:
-1. Build the Docker image for the project:
-    ```bash
-    docker build -t team4_chatbot .
-    ```
+# Set working directory
+WORKDIR /app
 
-2. Run the `docker scout cves` command:
-    ```bash
-    docker scout cves team4_chatbot
-    ```
+# Install dependencies
+COPY requirements.txt .
+RUN pip install -r requirements.txt
 
-3. Review the vulnerability report for recommendations and critical CVEs.
+# Copy application files
+COPY . .
 
-### Getting Image Recommendations  
-Docker Scout can suggest base image updates to improve security. Use:
+# Run the application
+CMD ["python", "app.py"]
+```
+
+### Step 3: Build the Project Docker Image
+Build the Docker image for the project:
+
+```bash
+docker build -t team4_chatbot .
+```
+
+## 3. Implementation
+
+### Step 1: Analyze the Image
+Run Docker Scout to analyze the built image:
+
+```bash
+docker scout cves team4_chatbot
+```
+
+Example Output:
+
+```plain text
+Image: team4_chatbot:latest
+Vulnerabilities found:
+- CVE-2023-1234: Medium severity in 'libssl1.1'
+- CVE-2023-5678: High severity in 'libcurl4'
+Recommendations:
+- Upgrade 'libssl1.1' to version X.Y.Z
+- Upgrade 'libcurl4' to version A.B.C
+```plaintext
+
+### Step 2: Optimize the Image
+Use Docker Scout’s optimization suggestions to improve the image:
+
 ```bash
 docker scout recommendations team4_chatbot
+```
+
+Output may suggest:
+
+Using a slimmer base image (python:3.11-slim vs python:3.11).
+Removing unused dependencies in requirements.txt.
+
+### Step 3: Generate a Report
+Export the Docker Scout analysis as a report:
+
+```bash
+docker scout report team4_chatbot --format json > scout_report.json
+```
+
+## 4. Usage
+
+### Step 1: Security Checks for Milvus
+Run Docker Scout on Milvus container to check for vulnerabilities:
+
+```bash
+docker scout cves milvusdb/milvus:latest
+```
+
+### Step 2: Iterative Development
+Each time a change is made to the project, rebuild the image and rerun Docker Scout to ensure there are no regressions in security or efficiency:
+
+```bash
+docker build -t team4_chatbot .
+docker scout cves team4_chatbot
+```
+
+## 5. Troubleshooting
+
+## Common Issues and Fixes
+
+**Issue 1**: Docker Scout Command Not Found
+Ensure Docker CLI is up-to-date:
+
+```bash
+docker --version
+```
+
+If outdated, update Docker Desktop or Docker Engine to the latest version.
+
+**Issue 2**: Authentication Issues
+If Docker Scout cannot access Docker Hub images, ensure you are logged in:
+
+```bash
+docker login
+```
+
+**Issue 3**: Incomplete Recommendations
+Sometimes, Docker Scout may not analyze certain base images. In this case, manually check the base image's documentation for updates:
+
+```bash
+docker scout recommendations python:3.11-slim
+```
