@@ -169,7 +169,7 @@ name = st.set_page_config(page_title="Team4 Chatbot", layout="wide")
 streamlit run app.py
 ```
 
-This will start a local server, and you can access your app in your web browser at http://localhost:8501.
+This will start a local server, and you can access your app in your web browser at http://localhost:84/team4.
 
 
 ## Usage
