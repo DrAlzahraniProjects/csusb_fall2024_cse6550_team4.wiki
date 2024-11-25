@@ -152,15 +152,11 @@ application, configuration files, and dependencies, to keep everything organized
 available on port 5004 for Team 4's deployment and can support up to 100 users at once, with response times under 3 seconds. 
 For security, there’s Denial-of-Service (DoS) protection, which limits users to 10 queries per minute to prevent overloading the system.
  
-- **Natural Language Processing**: The chatbot uses AI models, including ChatGPT and LangChain, to handle natural 
-language queries. FAISS is used for fast document retrieval.
-- **Language Model**: Mistral 7b is employed to enhance the chatbot’s response quality.
-- **Dataset Management**: NeMo Curator manages large datasets that drive document retrieval.
-- **Safety and Interaction Guidelines**: NeMo Guardrails ensures the chatbot adheres to safety and content guidelines.
-- **Docker Deployment**: The chatbot is packaged in Docker containers, with components like `app.py`, `Dockerfile`, and `requirements.txt` ensuring consistent performance.
-- **Scalability**: The system supports up to 100 concurrent users and ensures a response time under 3 seconds. Port 5004 is used for Team 4’s deployment.
-- **DoS Protection**: To avoid overload, users are limited to 10 queries per minute.
-- **GitHub Features**: Various GitHub tools like **Pages**, **Wiki**, **Copilot**, **Projects**, **Issue Tracking**, and **Pull Requests** support development, documentation, and collaboration.
+The chatbot leverages advanced Natural Language Processing (NLP) capabilities using AI models such as ChatGPT and LangChain to effectively handle natural language queries. For efficient document retrieval, it employs FAISS. The language model, Mistral 7b, enhances the quality of the chatbot's responses, while NeMo Curator is utilized for managing the large datasets that underpin document retrieval. To ensure safety and compliance, NeMo Guardrails enforces interaction and content guidelines.
+
+The chatbot is deployed using Docker containers, incorporating components like app.py, Dockerfile, and requirements.txt to maintain consistent performance across environments. Designed for scalability, the system supports up to 100 concurrent users and delivers responses in under 3 seconds, with Team 4's deployment hosted on port 5004. To prevent denial-of-service (DoS) attacks, users are restricted to 10 queries per minute.
+
+Development, documentation, and collaboration are facilitated through GitHub features, including Pages, Wiki, Copilot, Projects, Issue Tracking, and Pull Requests. These tools streamline workflows and support the project's overall progress.
 
 ### 2.6 User Documentation  
 The SE paper chatbot project offers detailed documentation to help both developers and users understand and work with the system. The README file covers the project’s goals, how to install it, and how to deploy the chatbot using Docker. It also gives a quick overview of the main technologies the chatbot uses, like ChatGPT, FAISS, LangChain, and Mistral 7b.
@@ -257,16 +253,15 @@ Any updates or changes to the chatbot need to be thoroughly tested in a staging 
 
 ### Appendix A: Glossary  
 
-- **RAG (Retrieval-Augmented Generation)**: A method that combines document retrieval and AI-generated responses to answer queries using existing documents.  
-- **LangChain**: A framework for building applications powered by large language models, such as ChatGPT, facilitating advanced natural language processing.    
-- **Docker**: A platform that packages applications and their dependencies into containers for easy deployment and scalability across environments.  
-- **StreamLit**: A Python-based framework for building interactive web applications, often used in data science and machine learning. It powers the chatbot's frontend interface.  
-- **NeMo Guardrails**: A tool ensuring AI systems adhere to predefined safety and interaction rules, providing appropriate responses.    
-- **Jupyter Notebook**: An interactive development environment that allows developers to create and share live code, visualizations, and documentation. It helps document and test the chatbot’s functionalities.  
-- **DoS Protection (Denial-of-Service Protection)**: A security measure that limits the number of queries a user can submit in a short period to prevent server overload.  
-- **Python**: A high-level programming language used to develop the chatbot, known for its simplicity and extensive libraries for machine learning, AI, and web development.  
-- **Visual Studio Code (IDE)**: An integrated development environment (IDE) popular with developers for writing, debugging, and managing the chatbot’s code, supporting Python and other languages with features like version control and code completion.  
-- **GitHub**: A version control platform that allows teams to track changes, collaborate on code, and manage the development process. GitHub also hosts the project's source code, documentation, and project management resources like issues, pull requests, and workflows.  
+Retrieval-Augmented Generation (RAG) combines document retrieval with AI-generated responses, enabling the chatbot to answer queries by utilizing existing documents. LangChain, a robust framework for building applications powered by large language models such as ChatGPT, plays a pivotal role in enhancing the chatbot’s natural language processing capabilities.
+
+The deployment and scalability of the chatbot are streamlined using Docker, a platform that packages applications and their dependencies into portable containers. The frontend interface is built with Streamlit, a Python-based framework ideal for creating interactive web applications, particularly in data science and machine learning
+
+To ensure safe and controlled interactions, the chatbot leverages NeMo Guardrails, a tool designed to enforce predefined safety and interaction rules. Developers document and test the chatbot’s functionalities using Jupyter Notebook, an interactive development environment that supports live code, visualizations, and collaborative documentation.
+
+Security is a priority, with Denial-of-Service (DoS) Protection implemented to prevent server overload by limiting the number of queries a user can submit within a specific timeframe. The chatbot is developed in Python, a versatile programming language known for its simplicity and extensive support for AI, machine learning, and web development.
+
+Visual Studio Code serves as the Integrated Development Environment (IDE) of choice, offering features like debugging, version control, and code completion to streamline development. GitHub acts as the central platform for version control, collaboration, and project management, hosting the project’s source code, documentation, and resources such as issues, pull requests, and workflows. 
 
 
 ### Appendix B: Analysis Models  
@@ -282,9 +277,8 @@ Security is a key part of the chatbot’s design. To prevent overload and ensure
 
 Key metrics tracked include:
 
-- **chatbotResponseTime**: Measures response time (target: <3 seconds).
-- **concurrentUsers**: Tracks system load (up to 100 users).
-- **feedbackRating**: User feedback on response quality.
-- **DoSProtection**: Prevents system overload by limiting queries.
-- **citationList**: Stores research paper citations retrieved for each query.
-- **userEngagementMetrics**: Data collected to analyze user interactions, including the number of questions asked, user satisfaction ratings, and response accuracy over time.
+The system includes several key performance and functionality metrics to ensure optimal operation and user satisfaction. chatbotResponseTime measures the chatbot's response speed, with a target of less than 3 seconds to maintain a seamless user experience. concurrentUsers monitors system load, supporting up to 100 users simultaneously without compromising performance.
+
+To gather insights into user satisfaction, feedbackRating collects feedback on response quality. Additionally, DoSProtection safeguards against system overload by limiting the number of queries a user can submit in a short period.
+
+For research-focused queries, citationList maintains a repository of research paper citations retrieved for each query. Lastly, userEngagementMetrics collects data on user interactions, including the number of questions asked, satisfaction ratings, and response accuracy, enabling analysis and continuous improvement of the chatbot’s performance.
