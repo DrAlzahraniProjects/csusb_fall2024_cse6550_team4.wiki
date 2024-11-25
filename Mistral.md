@@ -77,8 +77,6 @@ RUN mamba create -n team2_env python=3.10 -y
 SHELL ["mamba", "run", "-n", "team2_env", "/bin/bash", "-c"]
 ```
 
-
-
 Step 2: Add Command for Mistral AI Installation
 In your Dockerfile, add:
 ```
@@ -92,6 +90,13 @@ transformers>=4.0
 Note: If using GPUs, ensure Docker has GPU support configured for performance optimization.
 
 ## 2. Configuration
+
+Configuring Mistral involves setting up environment variables and preparing the connection to your vector store. Here’s how you can do that:
+
+Environment Variables: Create a .env file in your project directory to store sensitive information such as your Mistral API key.
+
+![Screenshot (53)](https://github.com/user-attachments/assets/a460fe3b-6d2d-49b1-90a4-2b7de0a0d679)
+
 ### API Key for Mistral
 Mistral requires an API key for interaction. Ensure you have your key and configure it as follows:
 
@@ -110,6 +115,7 @@ Note: Replace your_api_key_here with your actual Mistral API key.
 ![4](https://bit.ly/4eMRfCG)
 
 **Figure shows loading of the API key.**
+![Screenshot (54)](https://github.com/user-attachments/assets/4f305281-9992-4618-a0a7-746151835df6)
 
 ### Connecting to Mistral
 ```python
@@ -121,6 +127,7 @@ def initialize_mistral(api_key: str = MISTRAL_API_KEY):
 
     Args:
         api_key (str): The API key for Mistral.
+![Screenshot (55)](https://github.com/user-attachments/assets/de3fa084-0ed1-4b64-8e76-32c3f72efa62)
 
     Returns:
         model: The Mistral model initialized for use.
