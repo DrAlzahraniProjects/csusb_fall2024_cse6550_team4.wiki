@@ -88,7 +88,7 @@ docker scout cves team4_chatbot
 
 Example Output:
 
-```plain text
+```bash
 Image: team4_chatbot:latest
 Vulnerabilities found:
 - CVE-2023-1234: Medium severity in 'libssl1.1'
@@ -96,7 +96,7 @@ Vulnerabilities found:
 Recommendations:
 - Upgrade 'libssl1.1' to version X.Y.Z
 - Upgrade 'libcurl4' to version A.B.C
-```plaintext
+```
 
 ### Step 2: Optimize the Image
 Use Docker Scout’s optimization suggestions to improve the image:
