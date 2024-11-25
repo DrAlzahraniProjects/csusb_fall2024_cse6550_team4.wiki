@@ -11,7 +11,8 @@
 To install Streamlit, you need Python installed on your machine. Streamlit supports Python 3.7 through 3.10. You can install Streamlit using pip:
 
 ```bash
-RUN apt-get update && apt-get install
+RUN pip install --no-cache-dir streamlit matplotlib
+
 ```
 ![Screenshot (82)](https://github.com/user-attachments/assets/259c1515-cf5b-4992-9425-647fc3a6daca)
 
@@ -154,7 +155,7 @@ To implement a basic Streamlit application, create a new Python file, e.g., app.
 ```bash
 import streamlit as st
 
-### Title of the app
+### db_client = DatabaseClient()
 st.set_page_config(page_title="Team4 Chatbot", layout="wide")
 
 
@@ -170,74 +171,6 @@ streamlit run app.py
 
 This will start a local server, and you can access your app in your web browser at http://localhost:8501.
 
-### Advanced Features
-Streamlit offers various advanced features to enhance your application:
-
-#### 1. *Session State*
-Managing user input and state across different interactions is essential for interactive applications. Streamlit provides a session state that you can use to store variables.
-
-```bash
-import streamlit as st
-
-if "counter" not in st.session_state:
-    st.session_state.counter = 0
-
-def increment_counter():
-    st.session_state.counter += 1
-
-st.button("Increment", on_click=increment_counter)
-st.write("Counter value:", st.session_state.counter)
-```
-![Screenshot (78)](https://github.com/user-attachments/assets/be7e73a0-92a2-41a4-9aff-4861f3f7c4d5)
-
-#### 2. *File Uploads*
-You can allow users to upload files using the st.file_uploader widget.
-
-```bash
-uploaded_file = st.file_uploader("Choose a file")
-
-if uploaded_file is not None:
-    import pandas as pd
-    df = pd.read_csv(uploaded_file)
-    st.write(df)
-```
-![Screenshot 2024-10-28 015652](https://github.com/user-attachments/assets/79d83366-7c50-467c-a6c0-c3be325a2233)
-
-#### 3. *Charts and Visualization*
-Streamlit supports various types of visualizations. Here’s how to create a simple line chart.
-
-```bash
-import numpy as np
-import streamlit as st
-
-### Create data
-x = np.linspace(0, 10, 100)
-y = np.sin(x)
-
-### Display line chart
-st.line_chart(y)
-```
-![Screenshot 2024-10-28 015527](https://github.com/user-attachments/assets/f6856eef-a179-4da9-a2a0-1f15eaddcc26)
-
-### Layout and Sidebar
-You can organize your app layout using columns and sidebars.
-
-```bash
-import streamlit as st
-
-### Sidebar
-
-st.sidebar.title("Sidebar Title")
-option = st.sidebar.selectbox("Select an option", ["Option 1", "Option 2"])
-
-### Main area
-st.title("Main Area")
-if option == "Option 1":
-    st.write("You selected Option 1")
-else:
-    st.write("You selected Option 2")
-```
-![Screenshot 2024-10-28 015340](https://github.com/user-attachments/assets/7fe0eccf-9ade-4e62-ba91-088b3871ab08)
 
 ## Usage
 Streamlit provides a wide range of functionalities for building interactive web applications. Here are some key components you can use:
