@@ -15,6 +15,9 @@ _Last edited by csusb_fall2024_cse6550_team4_
 
 ## 1. Installation
 This section outlines the steps to set up Mistral and integrate it into the project environment using Docker.
+And we have to check the python version first
+
+![Screenshot (50)](https://github.com/user-attachments/assets/8af15176-b831-4d4e-800e-d29b5d871fe1)
 
 ### Step 1: **Build and Deploy the Mistral Environment**
 Navigate to the Project Repository:
@@ -49,6 +52,15 @@ docker exec -it chatbot bash
 python -c "from open_mistral import ChatMistralAI; print('Mistral is installed!')"  
 ```
 
+**Required python packages**
+
+you can use this prompt in the command line if your system has python installed
+
+pip install langchain langchain-mistralai python-dotenv pymilvus
+
+![Screenshot (51)](https://github.com/user-attachments/assets/cbc48b50-364d-426a-bb9d-547405f4c92f)
+
+
 This should print "Mistral is installed!" confirming that Mistral is properly installed within the Docker container.
 
 ![1](https://bit.ly/3ZizlDo)
@@ -58,6 +70,26 @@ This should print "Mistral is installed!" confirming that Mistral is properly in
 ![2](https://bit.ly/4fXK7EH)
 
 **Figure shows how the statement imports the ChatMistralAI class from the langchain_mistralai package.**
+
+**Step 1: Create a new Mamba Environment**
+```
+RUN mamba create -n team2_env python=3.10 -y
+SHELL ["mamba", "run", "-n", "team2_env", "/bin/bash", "-c"]
+```
+
+
+
+Step 2: Add Command for Mistral AI Installation
+In your Dockerfile, add:
+```
+RUN /bin/bash -c "source ~/.bashrc && mamba install mistral -c conda-forge"
+```
+Step 3: Update requirements.txt for Hugging Face Transformers
+Ensure your requirements.txt file includes:
+```
+transformers>=4.0
+```
+Note: If using GPUs, ensure Docker has GPU support configured for performance optimization.
 
 ## 2. Configuration
 ### API Key for Mistral
