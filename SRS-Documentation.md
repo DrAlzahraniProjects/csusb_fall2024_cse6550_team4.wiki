@@ -277,8 +277,8 @@ Security is a key part of the chatbot’s design. To prevent overload and ensure
 
 Key metrics tracked include:
 
-The system includes several key performance and functionality metrics to ensure optimal operation and user satisfaction. chatbotResponseTime measures the chatbot's response speed, with a target of less than 3 seconds to maintain a seamless user experience. concurrentUsers monitors system load, supporting up to 100 users simultaneously without compromising performance.
+The system includes several key performance and functionality metrics to ensure optimal operation and user satisfaction. chatbotResponseTime measures the chatbot's response speed, with a target of less than 3 seconds to maintain a seamless user experience. concurrent users monitors system load, supporting up to 100 users simultaneously without compromising performance.
 
 To gather insights into user satisfaction, feedbackRating collects feedback on response quality. Additionally, DoSProtection safeguards against system overload by limiting the number of queries a user can submit in a short period.
 
-For research-focused queries, citationList maintains a repository of research paper citations retrieved for each query. Lastly, userEngagementMetrics collects data on user interactions, including the number of questions asked, satisfaction ratings, and response accuracy, enabling analysis and continuous improvement of the chatbot’s performance.
+For research-focused queries, citation list maintains a repository of research paper citations retrieved for each query. Lastly, user engagement metrics collects data on user interactions, including the number of questions asked, satisfaction ratings, and response accuracy, enabling analysis and continuous improvement of the chatbot’s performance.
