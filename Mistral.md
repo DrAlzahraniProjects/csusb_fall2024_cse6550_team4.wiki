@@ -93,6 +93,10 @@ Note: If using GPUs, ensure Docker has GPU support configured for performance op
 
 Configuring Mistral involves setting up environment variables and preparing the connection to your vector store. Here’s how you can do that:
 
+![Screenshot (64)](https://github.com/user-attachments/assets/2f2ad6ee-1006-4560-9670-7e719ba04a01)
+
+FAISS Vector Store Setup - This figure illustrates the creation of a FAISS vector store from loaded documents. The vector store is essential for fast document retrieval based on semantic similarity.
+
 Environment Variables: Create a .env file in your project directory to store sensitive information such as your Mistral API key.
 
 ![Screenshot (53)](https://github.com/user-attachments/assets/a460fe3b-6d2d-49b1-90a4-2b7de0a0d679)
@@ -108,8 +112,7 @@ MISTRAL_API_KEY=your_api_key_here
 ```
 Note: Replace your_api_key_here with your actual Mistral API key.
 
-![3](https://bit.ly/3CRcKVG)
-
+![Screenshot (63)](https://github.com/user-attachments/assets/6112efa0-1665-4f76-be92-7f6b861016f9)
 **Figure shows the API key configuration in the .env file.**
 
 
@@ -165,6 +168,11 @@ def initialize_mistral(api_key: str = MISTRAL_API_KEY):
     """
     Initialize the Mistral model for generating responses.
 
+![Screenshot (62)](https://github.com/user-attachments/assets/89d06788-4477-4b35-9f2d-dcf12b435a40)
+
+
+Hybrid Retriever Setup - This figure demonstrates the setup of a hybrid retriever that combines document retrieval from the FAISS vector store and user input for enhanced information retrieval.
+
     Args:
         api_key (str): The API key for Mistral.
 
@@ -175,6 +183,18 @@ def initialize_mistral(api_key: str = MISTRAL_API_KEY):
     print("Mistral model initialized.")
     return model
 ```
+
+* In this implementation:
+
+create_stuff_documents_chain: This function sets up a chain that combines document retrieval with answer generation.
+System Prompt: The AI is guided to use the context provided in the retrieved documents to formulate answers. This approach is crucial for providing relevant and contextually accurate responses
+
+
+![Screenshot (61)](https://github.com/user-attachments/assets/1f1bca44-5ec4-4478-a6ae-9a09a6b8833a)
+
+
+Mistral Model Chain Setup - This figure illustrates the setup of the model chain that integrates document retrieval with the Mistral AI to generate accurate answers based on user queries.
+
 
 **Functionality**:
 **API Key Configuration**: The function takes the API key as an argument, which is required to interact with the Mistral model. This key is stored in the .env file.
@@ -201,6 +221,11 @@ def generate_response(query, model):
 
 ### 3. Integrating with Retrieval-Augmented Generation (RAG)
 In the context of this project, Mistral is part of a Retrieval-Augmented Generation (RAG) pipeline. This means that, before generating a response, relevant documents are retrieved from Milvus (vector store). The documents are then passed to Mistral for generating context-aware responses. Below is the integration code:
+
+Fallback Context Implementation
+
+![Screenshot (68)](https://github.com/user-attachments/assets/268ea27f-6de2-4513-a797-266872ef6705)
+
 
 ```python
 def query_rag(query):
@@ -241,6 +266,18 @@ Fallback Context Implementation
 ### Running the Application with Mistral Integration
 To run the application locally with Mistral integrated, follow these steps:
 
+![maxresdefault](https://github.com/user-attachments/assets/606fdc88-694e-40cc-99dc-f222a43e43c4)
+
+ **Tabnine Chat Overview**
+
+**Tabnine Chat** is an AI-powered coding assistant integrated into IDEs like Visual Studio Code. It enhances productivity by offering features such as:  
+- **Explain Code**: Understand selected code snippets.  
+- **Generate Tests**: Automate unit test creation.  
+- **Write Docstrings**: Create detailed code documentation.  
+- **Fix Code**: Debug and optimize code.  
+- **Onboard Projects**: Assist in setting up new coding environments.  
+
+The image shows Tabnine's interface, with features on the left panel and a coding workspace on the right (`run.py`). Tabnine simplifies code reviews, documentation, debugging, and onboarding processes for developers.
 **Clone the Repository**:
 
 ```bash
@@ -282,8 +319,26 @@ Here's an example of how the chatbot processes a query and generates a response:
 **Source Links**:
 If relevant documents were used to generate the answer, source links (e.g., links to PDFs) would be appended.
 
+The run_query() function is responsible for orchestrating the entire process of handling a user's query, retrieving the relevant documents, and generating a response using Mistral. This is the function called when a user interacts with the chatbot interface.
+
+![Screenshot (66)](https://github.com/user-attachments/assets/93949a55-cf55-4a45-a536-e965b53a1f85)
+
+prompt: The query provided by the user.
+
+Return Value: This function returns a tuple containing: The generated response (response). The retrieved documents (retrieved_docs), which are used as context for generating the answer.
+
+Retrieve Documents: The first step in RAG is to fetch the most relevant documents from the knowledge base, which is stored in Milvus (a vector database). The retrieve_documents() function is responsible for performing the document retrieval:
+
+
 ### Integrating Mistral into RAG Workflow
 Mistral is used in the Retrieval-Augmented Generation (RAG) workflow, where relevant documents are retrieved based on the user query, and Mistral is used to generate responses using those documents.
+
+Milvus Initialization: If the vector store hasn't been initialized, it proceeds with the setup. This involves connecting to Milvus and loading the embeddings of the knowledge base into memory, so that the chatbot can use it for retrieving relevant documents during query processing.
+
+Initialization Function:
+
+![Screenshot (67)](https://github.com/user-attachments/assets/bd0886a5-cc10-4eee-a751-b801a2137299)
+
 
 **Document Retrieval:** The first step is retrieving the most relevant documents from a vector store (such as Milvus) based on the query.
 
