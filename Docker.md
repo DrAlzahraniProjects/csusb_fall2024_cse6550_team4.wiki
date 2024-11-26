@@ -27,6 +27,8 @@ Verify Installation:
 ```bash
 docker --version
 ```
+![image](https://github.com/user-attachments/assets/51270657-f2e7-48cf-b301-c3635f495f0b)
+
 Linux:
 Update your package index:
 ```bash
