@@ -78,6 +78,7 @@ Located in the app.py:
 ``` python
 css_file_path = os.path.join(os.path.dirname(__file__), 'styles', 'styles.css')
 ```
+
 ![Screenshot (122)](https://github.com/user-attachments/assets/22e616ff-33c0-481f-b895-f2814bf93915)
 
 
