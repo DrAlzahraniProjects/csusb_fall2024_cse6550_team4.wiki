@@ -179,7 +179,7 @@ CMD ["jupyter", "notebook", "--port=6004", "--no-browser", "--ip=0.0.0.0"]
 
 <img width="647" alt="image" src="https://github.com/user-attachments/assets/3e9d6522-a2df-42d1-b592-a5927c52922e">
 
-6.Port mapping: To make Jupyter accessible on a different port outside the container, use Docker’s -p flag
+5.Port mapping: To make Jupyter accessible on a different port outside the container, use Docker’s -p flag
 ```bash
 docker run -d -p 5004:5004 -p 6004:6004 shaik/team4-app
 ```
