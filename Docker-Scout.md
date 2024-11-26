@@ -27,6 +27,9 @@ Ensure that Docker and Docker Desktop are installed and functioning properly on 
     ```bash
     docker scout
     ```
+![](https://drive.google.com/uc?export=download&id=105UpYFmEb_7P7tbW8ITqWEmczC6yE3kh)
+
+**Figure shows the docker version used in the project setup.**
 
 ### Install or Update Docker Scout  
 Docker Scout is bundled with the latest versions of Docker Desktop. To ensure you have the latest version:
@@ -39,6 +42,9 @@ Docker Scout is bundled with the latest versions of Docker Desktop. To ensure yo
 
 ---
 
+![](https://drive.google.com/uc?export=download&id=1Lvbiqnv0_JOzidajCESvV_1U3HzOdXp1)
+
+**Figure shows the docker scout version used in the project setup.**
 
 ## 2. Configuration
 
@@ -69,6 +75,10 @@ COPY . .
 # Run the application
 CMD ["python", "app.py"]
 ```
+
+![](https://drive.google.com/uc?export=download&id=1lgWnX2_dDT87mMG9j9mQvdIurrhIE0F4)
+
+**Figure shows a snippet of the docker file used in the project**
 
 ### Step 3: Build the Project Docker Image
 Build the Docker image for the project:
@@ -108,7 +118,9 @@ Recommendations:
 
 ![](https://drive.google.com/uc?export=download&id=1ML5585OcXIqeTr3869UHlBjslpihXFVM)
 
-**Figure shows the output after analyzing the image, the overview of the run.**![](https://drive.google.com/uc?export=download&id=1dCyc6R-nbpe8gmCQFiX7_Z4b4een8XKM)**Following figures are also part of the output but it showcases each vulnerability in detail.**
+**Figure shows the output after analyzing the image, the overview of the run.**
+
+**Following figures are also part of the output but it showcases each vulnerability in detail.**
 
 ![](https://drive.google.com/uc?export=download&id=18ict317PX5c68wQl4iDIFNvkQtaLQjA-)
 
@@ -181,6 +193,10 @@ docker scout cves milvusdb/milvus:latest
 ![](https://drive.google.com/uc?export=download&id=1Loll6yCHH_Y-bH9jpzr1dNvggUD4MfGJ)
 
 ![](https://drive.google.com/file/d/1zagehXlFq28tWDC5QqqNMvyyFE8mDwck/view?usp=sharing)
+
+![](https://drive.google.com/uc?export=download&id=13tEAf6L3xfD09m9JUEPd3yAJq7SAIDDP)
+
+**Figure shows the output after analyzing the image, the overview of the run.**
 
 ### Step 2: Iterative Development
 Each time a change is made to the project, rebuild the image and rerun Docker Scout to ensure there are no regressions in security or efficiency:
