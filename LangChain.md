@@ -321,6 +321,16 @@ ntent for doc in relevant_docs])
 curl -H "Authorization: Bearer <MISTRAL_API_KEY>" https://mistral.ai/api/v1
 ```
 ![Screenshot (117)](https://github.com/user-attachments/assets/60af32a9-0e83-41b1-bd68-9d64bc28f81c)
+### Problem: Similarity Search Fails
+Symptom: Errors like Error during similarity search
+Cause: Issues with embeddings or document structure
+### Solution:
+### Confirm the embedding function is initialized correctly
+``` python
+embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+```
+![Screenshot (123)](https://github.com/user-attachments/assets/225c95bd-35d8-4fe6-993d-15139ae2b678)
+
 
 
 
