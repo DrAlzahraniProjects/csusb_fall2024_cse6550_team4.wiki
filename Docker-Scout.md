@@ -180,13 +180,15 @@ docker scout cves milvusdb/milvus:latest
 
 **Figure shows milvus-server container is up and running.**
 
+![](https://drive.google.com/uc?export=download&id=1LACN0S_-puCrwSgfbBehEdkOIWy5XdpM)
+
+**Figure shows running of the scout command on the milvus-server container**
+
 ![](https://drive.google.com/uc?export=download&id=1bGYOtIAWmkziqZyR7iB0CZe9BaYGxQME)
 
-**Figure shows the overview o of the vulnerabilities on the milvus-server container after analyzing it.**
+**Figure shows the overview of the vulnerabilities on the milvus-server container after analyzing it.**
 
 **The following figures shows each vulnerability in more detail.**
-
-![](https://drive.google.com/uc?export=download&id=1LACN0S_-puCrwSgfbBehEdkOIWy5XdpM)
 
 ![](https://drive.google.com/uc?export=download&id=1CDKNDUf0nyc7EiWY5QktyPFwtsv2O9rB)
 
@@ -196,7 +198,7 @@ docker scout cves milvusdb/milvus:latest
 
 ![](https://drive.google.com/uc?export=download&id=13tEAf6L3xfD09m9JUEPd3yAJq7SAIDDP)
 
-**Figure shows the output after analyzing the image, the overview of the run.**
+**Figure shows the end output after analyzing the image, number of vulnerabilities and the degree of vulnerability.**
 
 ### Step 2: Iterative Development
 Each time a change is made to the project, rebuild the image and rerun Docker Scout to ensure there are no regressions in security or efficiency:
