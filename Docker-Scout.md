@@ -102,6 +102,28 @@ Recommendations:
 - Upgrade 'libcurl4' to version A.B.C
 ```
 
+![](https://drive.google.com/uc?export=download&id=1PukHb0GYaxYPnLUTjC6MDfio_vS_e0YV)
+
+**Figure shows running the scout command to analyze the image.**
+
+![](https://drive.google.com/uc?export=download&id=1ML5585OcXIqeTr3869UHlBjslpihXFVM)
+
+**Figure shows the output after analyzing the image, the overview of the run.**![](https://drive.google.com/uc?export=download&id=1dCyc6R-nbpe8gmCQFiX7_Z4b4een8XKM)**Following figures are also part of the output but it showcases each vulnerability in detail.**
+
+![](https://drive.google.com/uc?export=download&id=18ict317PX5c68wQl4iDIFNvkQtaLQjA-)
+
+![](https://drive.google.com/uc?export=download&id=1hcZ3MjyeY3UPudvLcrkuytfVb287YNpn)
+
+![](https://drive.google.com/uc?export=download&id=1DGWSwEh7p1mS9aSRTm8EkAesU39ccx_h)
+
+![](https://drive.google.com/uc?export=download&id=1c5xjfuJ52CVqGK5GbiqciJc1sN5DgXIT)
+
+![](https://drive.google.com/uc?export=download&id=1RB3m9kUINJtnTYwPuu98GgrMlKFA723d)
+
+![](https://drive.google.com/uc?export=download&id=1dCyc6R-nbpe8gmCQFiX7_Z4b4een8XKM)
+
+**Figure shows the last section of output where it lists out all vulnerabilities and the degree of vulnerability**
+
 ### Step 2: Optimize the Image
 Use Docker Scout’s optimization suggestions to improve the image:
 
@@ -114,12 +136,24 @@ Output may suggest:
 Using a slimmer base image (python:3.11-slim vs python:3.11).
 Removing unused dependencies in requirements.txt.
 
+![](https://drive.google.com/uc?export=download&id=105Uz5grX4cCKig1ElTT363zXXRaYLyqF)
+
+**Figure shows the output for the scout recommendations command on the project image.**
+
 ### Step 3: Generate a Report
 Export the Docker Scout analysis as a report:
 
 ```bash
-docker scout report team4_chatbot --format json > scout_report.json
+docker scout quickview team4_chatbot:latest format plain > scout_quickview.txt
 ```
+
+![](https://drive.google.com/uc?export=download&id=1VGF_-xyXjsmRbnnG7RoTZ_T9Xmp4DRLx)
+
+**Figure shows a new file is created for the report in the project directory.**
+
+![](https://drive.google.com/uc?export=download&id=1WCnkbDrSwUu-WeXyghjgzKcYuEyVgQvY)
+
+**Figure shows the report built using the docker scout command.**
 
 ## 4. Usage
 
@@ -129,6 +163,24 @@ Run Docker Scout on Milvus container to check for vulnerabilities:
 ```bash
 docker scout cves milvusdb/milvus:latest
 ```
+
+![](https://drive.google.com/uc?export=download&id=1ogXmZzVIVsrxI91P6jtac1x-UBSb79-A)
+
+**Figure shows milvus-server container is up and running.**
+
+![](https://drive.google.com/uc?export=download&id=1bGYOtIAWmkziqZyR7iB0CZe9BaYGxQME)
+
+**Figure shows the overview o of the vulnerabilities on the milvus-server container after analyzing it.**
+
+**The following figures shows each vulnerability in more detail.**
+
+![](https://drive.google.com/uc?export=download&id=1LACN0S_-puCrwSgfbBehEdkOIWy5XdpM)
+
+![](https://drive.google.com/uc?export=download&id=1CDKNDUf0nyc7EiWY5QktyPFwtsv2O9rB)
+
+![](https://drive.google.com/uc?export=download&id=1Loll6yCHH_Y-bH9jpzr1dNvggUD4MfGJ)
+
+![](https://drive.google.com/file/d/1zagehXlFq28tWDC5QqqNMvyyFE8mDwck/view?usp=sharing)
 
 ### Step 2: Iterative Development
 Each time a change is made to the project, rebuild the image and rerun Docker Scout to ensure there are no regressions in security or efficiency:
