@@ -112,9 +112,13 @@ Note: Replace your_api_key_here with your actual Mistral API key.
 
 **Figure shows the API key configuration in the .env file.**
 
+
 ![4](https://bit.ly/4eMRfCG)
 
+
 **Figure shows loading of the API key.**
+
+
 ![Screenshot (54)](https://github.com/user-attachments/assets/4f305281-9992-4618-a0a7-746151835df6)
 
 ### Connecting to Mistral
@@ -285,86 +289,55 @@ Mistral is used in the Retrieval-Augmented Generation (RAG) workflow, where rele
 
 **Generate Response:** Once relevant context is retrieved, the generate_response() function generates a response using Mistral. The response can be enhanced by providing context from these documents.
 
-## 5. Troubleshooting  
+## Troubleshooting
 
-### 1. API Key Issues
-If you encounter errors related to the API key, ensure that:
+### Common Issues:
 
-You have a valid API key.
-The key is correctly set in the .env file under MISTRAL_API_KEY.
-Check the environment variable with the following command:
+While working with Mistral, you may encounter several common issues. Here’s how to address them:
 
-```bash
-echo $MISTRAL_API_KEY
-```
+-   *Missing API Key*: If you forget to add your API key to the  .env  file, you will encounter an error when trying to run your application.
 
-### 2. Model Initialization Errors
-If the Mistral model fails to load or you encounter an error during initialization:
-
-Ensure the open-mistral package is installed.
-Verify your API key is valid and properly set in the .env file.
+ValueError: "MISTRAL_API_KEY not found in .env"
 
 
-### 3. Mistral Model Not Loading
-Sometimes, the model may fail to load properly due to issues with the API connection or the model configuration.
+Ensure that your  .env  file is correctly set up and contains the necessary API key for authentication.
 
-**Symptoms**:
+-   *Document Retrieval Fails*: If the FAISS index is not created properly or the documents are not loaded as expected, check the following:
+    
+    -   Verify that the  document_path  is correct and points to a valid directory containing your documents.
+                
 
-Error: Failed to load the Mistral model
+![image](https://github.com/user-attachments/assets/6169c1e2-c768-4152-b1b5-9857d15b1d10)
 
-Error: Connection error with Mistral API
+Figure 7: Highlighted line shows the document path.
 
-Log Output: Mistral model initialization failed
+   -   Make sure that all required packages, including FAISS, are listed in your requirements.txt file, as mentioned earlier.
 
-**Solution**:
+![Package Installation Screenshot](https://github.com/user-attachments/assets/f783cddb-cd1f-4359-8e7a-f3510d621526)
 
-**Check Network Connection**: Ensure that your system has an active internet connection, as Mistral relies on external API calls.
+Figure 8: This image shows the requirements.txt file including FAISS.
+-   *API Key Authentication Fails*: If your API key is not working, double-check its validity by logging into the Mistral platform. Ensure that the key you’re using matches the one provided in your Mistral account settings.
 
-**Verify API URL**: Check if the correct API endpoint URL is being used for Mistral, especially if you're using a custom endpoint or proxy.
+![API Key Authentication Fail Screenshot](https://github.com/user-attachments/assets/1bcc1304-74b7-447d-850f-e0905dfa13a1)
 
-**Check for Downtime**: Mistral's API might be down temporarily. Check their service status or wait for a few minutes and retry.
+Figure 9: API Key Authentication Fail - This figure shows an authentication failure due to an invalid API key, stressing the need for accurate credentials.
 
-**Test API Key**: Ensure the API key is not restricted to certain IPs or regions. Test the key in a simple script to ensure it works.
+### Debugging:
 
-### 4. No Response from Mistral
-If Mistral generates no output or an empty response, it might be due to improper query formatting, timeout issues, or a misconfigured model.
+When working with the Mistral framework, you may encounter various issues that can impede the functionality of your application. Implementing effective debugging strategies can help identify and resolve these problems efficiently. Here are some recommended approaches:
 
-**Symptoms**:
+Logging Output: One of the most effective ways to debug your application is by incorporating logging or print statements within the chat_completion function. This allows you to capture real-time interactions between different components, specifically during the retrieval and generation processes. By logging key variables and outputs at various stages of execution, you can gain insight into the flow of data and pinpoint where issues may arise. For instance, logging the retrieved documents and the generated responses can help you identify if the issue lies in the document retrieval step or in the model’s response generation. Additionally, consider using Python’s built-in logging module instead of print statements, as it offers more flexibility and control over logging levels and outputs.
 
-Error: Empty response ({})
+Token Limits: The max_tokens parameter plays a crucial role in determining the length of the generated responses. If this parameter is set too low, it can result in incomplete or truncated answers, which may lead to user dissatisfaction. Therefore, it is essential to adjust this parameter based on the expected length of the responses for different queries. For example, if your application frequently deals with complex questions requiring detailed answers, consider increasing the max_tokens limit to accommodate longer outputs. Monitor the responses closely; if you notice frequent truncation, increasing this limit is advisable. Additionally, keep in mind that excessively high token limits may lead to longer processing times, so finding a balance based on your application’s needs is key.
 
-Log Output: Response generation failed
+Environment Verification: It is also beneficial to verify that your Python environment is set up correctly and that all required dependencies are installed without conflicts. Use tools like pip list to check installed packages and their versions. Incompatible library versions can lead to unexpected behaviors, so ensuring that your environment is clean and properly configured is critical for smooth operation.
 
-Error: Timeout exceeded
+By implementing these debugging strategies, you can effectively troubleshoot issues within the Mistral framework, leading to more reliable and robust application performance.
 
-**Solution**:
+![Token Limit Adjustment Screenshot](https://github.com/user-attachments/assets/daa27660-3488-4e7a-9842-fa35771f4652)
 
-**Check Query Length**: Ensure that the input query is properly formatted and not too long. Mistral might fail to process excessively long inputs.
+Figure 10: Token Limit Adjustment - This figure highlights how to adjust the max_tokens parameter to prevent truncated responses, ensuring that the AI generates complete answers.
 
-**Check Model Parameters**: Verify that the temperature and other model parameters are properly set. Extremely high or low temperatures can result in less meaningful responses.
+-   *Environment Verification*: Confirm that your Python environment is set up correctly and that all dependencies are installed as expected. Sometimes, conflicts in packages can lead to unexpected behavior.
 
-**API Timeout**: If the query is too complex or the model is overloaded, the request might time out. You can try:
-
-Lowering the complexity of the query.
-
-Increasing the timeout setting, if configurable in your API integration.
-
-### 5. API Rate Limiting
-Mistral has rate limits on how many requests can be made within a specific time frame. If you exceed these limits, Mistral may return errors.
-
-**Symptoms**:
-
-Error: Rate limit exceeded
-
-Response: “Too many requests in a given time.”
-
-**Solution**:
-
-**Rate Limiting**: Check Mistral’s documentation for rate limits. If your application exceeds the limit, implement rate-limiting logic or use exponential backoff to retry requests after a short delay.
-
-**Reduce Requests**: Try to optimize how often the application sends requests to Mistral, especially if it’s making multiple queries in a short period.
-
-### 6. Debugging Tips
-**Model Response Not Generating**: If the response isn't generated, check for network connectivity issues or API key validity.
-
-**Error Logs**: Always check the logs for specific error messages related to Mistral, which will help identify configuration or network issues.
+----------
