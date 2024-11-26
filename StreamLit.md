@@ -72,6 +72,15 @@ ENV STREAMLIT_SERVER_BASEURLPATH=/team4
 ENV STREAMLIT_SERVER_PORT=5004
 ```
 ![Screenshot (86)](https://github.com/user-attachments/assets/7554eb4d-5894-4e16-8a73-3758e1493934)
+ ### File Paths
+CSS File for Custom Styling
+Located in the app.py:
+``` python
+css_file_path = os.path.join(os.path.dirname(__file__), 'styles', 'styles.css')
+```
+![Screenshot (122)](https://github.com/user-attachments/assets/22e616ff-33c0-481f-b895-f2814bf93915)
+
+
 
 ### Disable Streamlit usage statistics
 ```bash
