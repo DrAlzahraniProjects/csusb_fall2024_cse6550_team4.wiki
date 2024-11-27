@@ -276,34 +276,23 @@ ZAP can be controlled using its REST API, allowing you to integrate it into auto
 
 The Zed Attack Proxy (ZAP) is an open-source tool for finding security vulnerabilities in web applications. Implementing ZAP involves several key steps, from installation to testing. Here's a guide on how to implement ZAP in a typical penetration testing or security assessment workflow:
 
-**1. Install ZAP**
 
-* **Option 1: GUI Version**
-
-    * Download ZAP from the official OWASP website: OWASP ZAP.
-
-    * Choose the appropriate version for your operating system (Windows, macOS, Linux).
-
-    * Install the application and launch the graphical user interface (GUI).
-
-* **Option 2: Docker Installation (Headless)**
-
-    * Run the following command to pull the ZAP Docker image:
-
-     ```
-      docker pull owasp/zap2docker-stable
-     ```
-    * You can use this for automation, scripting, or integrating ZAP into CI/CD pipelines.
-
-**2. Configure ZAP**
+**1. Configure ZAP**
 
 * Proxy Setup:
 
   * Set ZAP as a proxy for your browser. ZAP intercepts and analyzes traffic.
-  
-  * Change your browser's proxy settings to point to ZAP, usually at localhost:8080 (this may vary depending on your configuration).
 
   * You may also use browser add-ons like ZAP HUD for better integration.
+  
+  * Open Firefox and visit a test website (e.g.,https://sec.cse.csusb.edu/team4)
+  
+  * In ZAP, go to Sites or History tab to see traffic being intercepted.
+
+    ### Example
+
+    ![image](https://github.com/user-attachments/assets/f461a9e9-6314-4253-b70f-08bd272edd7a)
+
 
 * **SSL/TLS Setup:**
 
