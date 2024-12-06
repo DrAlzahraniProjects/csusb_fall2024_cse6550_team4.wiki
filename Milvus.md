@@ -274,6 +274,9 @@ def create_vector_store(docs, embeddings, uri):
 It connects to the Milvus instance and checks if the collection (research_paper_chatbot) exists. If not, it creates a new collection and inserts the provided documents (docs), which are processed into embeddings.
 Important: Make sure your documents are converted into embeddings before passing them to this function.
 
+![Screenshot 2024-12-05 190524](https://github.com/user-attachments/assets/028cdad2-7c59-45f9-8a4b-29698fa0eb01)
+
+
 ### Querying Data from Milvus
 Once data is inserted into the collection, you can query Milvus for relevant documents based on the user's input. Below is the code for querying data from the Milvus collection:
 
@@ -350,55 +353,8 @@ The function first retrieves relevant documents from Milvus based on the query i
 The ScoreThresholdRetriever is used to filter out documents that don’t meet the relevance score.
 After retrieving the documents, the chatbot generates a response using the ChatMistralAI model and appends unique source links (e.g., PDF document references) to the response.
 
-### Running the Application
-To run the application locally, follow these steps:
+![Screenshot 2024-12-05 190554](https://github.com/user-attachments/assets/4f1852cc-437a-44da-b26d-b45ecf774c2b)
 
-**Clone the Repository**:
-```bash
-git clone https://github.com/DrAlzahraniProjects/csusb_fall2024_cse6550_team4.git
-cd csusb_fall2024_cse6550_team4
-```
-
-**Build the Docker Image**: Build the Docker image using the provided Dockerfile:
-```bash
-docker build -t team4_chatbot .
-```
-**Run the Docker Container**: After building the image, run the Docker container to start the app:
-
-```bash
-docker run -d -p 19530:19530 -p 5004:5004 -p 6004:6004 --name chatbot team4_chatbot
-```
-
-**Access the Streamlit Interface**: Open your browser and go to http://localhost:5004 to interact with the chatbot interface.
-
-The Streamlit app will display a text input box where you can type your queries.
-
-### Interacting with the Chatbot
-Once the application is running, you can interact with the chatbot by typing your queries into the provided input box.
-
-Example Queries:
-"What is software engineering?"
-"How does ChatGPT work?"
-"What is modular training?"
-The chatbot will process the input, search for relevant documents in the Milvus vector store, and generate a response based on the retrieved documents.
-
-Sample Output:
-User Query: "What is software engineering?"
-Bot Response: "Software engineering is the application of engineering principles to software development..."
-
-### Querying Process
-**Document Retrieval**:
-When a query is submitted, the chatbot generates a query vector and uses the ScoreThresholdRetriever to search for the most relevant documents from the Milvus vector store.
-
-**Generating the Response**:
-The chatbot uses the ChatMistralAI model to generate a concise answer based on the retrieved documents.
-
-**Feedback and Metrics**:
-The system allows users to provide feedback on answers. You can rate the response with "like" or "dislike". This feedback helps improve the performance metrics of the model.
-
-Like: Increases the accuracy metrics.
-
-Dislike: Decreases accuracy and triggers adjustments to the performance metrics.
 
 ## 5. Troubleshooting  
 
