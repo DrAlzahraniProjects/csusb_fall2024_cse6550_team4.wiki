@@ -97,12 +97,19 @@ def initialize_milvus(uri: str = MILVUS_URI):
 ### Key Steps:
 **Establishing the Connection:**
 The connections.connect method connects to the Milvus server using the URI defined in the environment (MILVUS_URI).
+![Screenshot 2024-12-05 185711](https://github.com/user-attachments/assets/9342c1cb-3358-4560-91b1-ff0b5ec68d95)
+
 
 **Embedding Initialization:**
 The function calls get_embedding_function() to configure embeddings for vector storage.
+![Screenshot 2024-12-05 185753](https://github.com/user-attachments/assets/f71d912f-cbaf-4509-9046-bdd0a1d3aa63)
+
 
 **Vector Store Handling:**
 The function sets up or retrieves the vector store used for managing document embeddings.
+
+![Screenshot 2024-12-05 185814](https://github.com/user-attachments/assets/0375333d-3a8d-4ae8-aa6b-9f2cbb389491)
+
 
 **Confirmation:**
 A log message confirms successful initialization of the Milvus vector store.
@@ -115,6 +122,8 @@ A log message confirms successful initialization of the Milvus vector store.
 
 ### 1. Creating the Collection and Embedding Setup:
 The initialize_milvus function initializes the vector store for the chatbot, which includes the collection setup and document insertion. It connects to the Milvus database, checks if the collection exists, and either loads it or creates a new one.
+
+![Screenshot 2024-12-05 190652](https://github.com/user-attachments/assets/4c558701-d9f8-40b8-9770-ee601fcefd53)
 
 ```python
 def create_vector_store(docs, embeddings, uri):
@@ -154,6 +163,11 @@ def create_vector_store(docs, embeddings, uri):
 ```
 ### Functionality:
 **Vector Store Creation**: If the collection (research_paper_chatbot) already exists, it loads the existing vector store. If not, it creates a new collection and stores the documents passed to it.
+
+
+![Screenshot 2024-12-05 190542](https://github.com/user-attachments/assets/2e37c7d7-7489-48b4-89ca-f2121c84d352)
+
+
 **Collection Initialization**: The vector store is created by the Milvus.from_documents() method, which processes documents and stores them using the embeddings function.
 
 ![4](https://bit.ly/3ZjMdJo)
