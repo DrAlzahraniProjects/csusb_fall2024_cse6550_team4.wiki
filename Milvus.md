@@ -275,6 +275,7 @@ It connects to the Milvus instance and checks if the collection (research_paper_
 Important: Make sure your documents are converted into embeddings before passing them to this function.
 
 ![Screenshot 2024-12-05 190524](https://github.com/user-attachments/assets/028cdad2-7c59-45f9-8a4b-29698fa0eb01)
+![Screenshot 2024-12-05 194136](https://github.com/user-attachments/assets/6210595f-b297-458f-8cb1-58a6c1e6a633)
 
 
 ### Querying Data from Milvus
@@ -354,6 +355,7 @@ The ScoreThresholdRetriever is used to filter out documents that don’t meet th
 After retrieving the documents, the chatbot generates a response using the ChatMistralAI model and appends unique source links (e.g., PDF document references) to the response.
 
 ![Screenshot 2024-12-05 190554](https://github.com/user-attachments/assets/4f1852cc-437a-44da-b26d-b45ecf774c2b)
+![Screenshot 2024-12-05 195538](https://github.com/user-attachments/assets/9c369a74-ae90-42be-a7aa-5da038b3b876)
 
 
 ## 5. Troubleshooting  
