@@ -37,6 +37,8 @@ This section outlines the steps to set up Milvus and the project environment usi
    ![1](http://bit.ly/4fGyDpc)
 
    **Figure shows the milvus installation command in the docker file.**
+![Screenshot 2024-12-05 183515](https://github.com/user-attachments/assets/57375094-a373-483c-ae35-f9c74ad3716f)
+ 
 
 3. **Run the Docker Container**:
    Start the container with the following command:
@@ -44,16 +46,21 @@ This section outlines the steps to set up Milvus and the project environment usi
    ```bash
    docker run -d -p 19530:19530 -p 5004:5004 -p 6004:6004 --name chatbot team4_chatbot
    ```
-4. **Verify Milvus Deployment**:
-   Ensure Milvus is active by executing the following command inside the container:
+![2](https://bit.ly/3CHLVn0)
 
+
+4. **Verify Milvus Deployment**:
+
+   Ensure Milvus is active by executing the following command inside the container:
+  
    ```bash
    docker exec -it chatbot bash  
    python -c "from pymilvus import connections; connections.connect(); print('Milvus connected')"  
    ```
-
-   ![2](https://bit.ly/3CHLVn0)
    
+![Screenshot 2024-12-05 183840](https://github.com/user-attachments/assets/0d867ef1-53f9-4a83-94b6-d70ae72ad77f)
+![Screenshot 2024-12-05 183928](https://github.com/user-attachments/assets/a31ba3fa-1c68-43ce-a9e1-7c93c9f4261e)
+
    **Figure shows how the statement imports the Milvus integration module from the langchain-milvus package.**
 
 ## 2. Configuration
