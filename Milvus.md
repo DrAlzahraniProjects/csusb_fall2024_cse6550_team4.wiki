@@ -363,14 +363,20 @@ After retrieving the documents, the chatbot generates a response using the ChatM
 ### Connection Issues  
 If you encounter connection errors, confirm that the Milvus server is running and accessible at the specified host and port. You can verify this with the following command:
 
-![Screenshot 2024-12-05 200206](https://github.com/user-attachments/assets/7402503f-897e-46ec-9a4b-318de201e235)
-
-
 ```bash
 docker ps
 ```
 
+![Screenshot 2024-12-05 200206](https://github.com/user-attachments/assets/7402503f-897e-46ec-9a4b-318de201e235)
+
+
 This command checks if the Milvus container is active. Ensure that the container’s status and port mappings are correct.
+
+
+Milvus Error When Using Collection Search: Connection Refused and Collection Not Loaded
+![Screenshot 2024-12-05 201916](https://github.com/user-attachments/assets/f4af9f81-86c2-4d39-97c0-6bc03c6109c4)
+
+
 
 ### Import Errors
 If you experience import errors with pymilvus, make sure it is correctly installed:
