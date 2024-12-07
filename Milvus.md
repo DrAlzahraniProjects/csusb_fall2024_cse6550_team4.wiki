@@ -384,6 +384,9 @@ Unable to load the milvus database locally
 
 ![Screenshot 2024-12-06 175848](https://github.com/user-attachments/assets/58d59ec5-b1e5-4f64-a997-90c7a022024b)
 
+Milvus search failed raise error:"syncTimestamp Failed"
+
+![Screenshot 2024-12-06 180820](https://github.com/user-attachments/assets/94b2d56f-f02f-4110-aaa3-8f900e1786e8)
 
 
 ### Connection Issues  
