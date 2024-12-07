@@ -118,6 +118,11 @@ A log message confirms successful initialization of the Milvus vector store.
 
 **Figure shows how Milvus is initialized and connection is established.**
 
+Connection of milvus in jupyter notebook
+
+![Screenshot 2024-12-06 173619](https://github.com/user-attachments/assets/babcd448-a7be-45f3-b76d-ac6a6281d78d)
+
+
 ## 3. Implementation  
 
 ### 1. Creating the Collection and Embedding Setup:
