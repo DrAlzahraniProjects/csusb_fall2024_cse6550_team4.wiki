@@ -231,6 +231,12 @@ def split_documents(documents):
 
 This function ensures that documents are processed in manageable chunks and then stored in Milvus for efficient retrieval.
 
+Milvus folder in our repository
+
+![Screenshot 2024-12-05 195538](https://github.com/user-attachments/assets/59e74081-2544-4b5d-9f80-4a36aabdd039)
+
+
+
 ## 4. Usage
 ### Inserting Data into Milvus
 Inserting data into the Milvus vector store is done after generating document embeddings. Below is the code snippet used in the project for inserting data into the vector store:
