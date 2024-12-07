@@ -288,6 +288,10 @@ Important: Make sure your documents are converted into embeddings before passing
 ![Screenshot 2024-12-05 190524](https://github.com/user-attachments/assets/028cdad2-7c59-45f9-8a4b-29698fa0eb01)
 ![Screenshot 2024-12-05 194136](https://github.com/user-attachments/assets/6210595f-b297-458f-8cb1-58a6c1e6a633)
 
+Used milvus in docker file to have milvus ready and build inside the docker image
+
+![Screenshot 2024-12-06 174236](https://github.com/user-attachments/assets/ecd7a4c1-81e5-42aa-9547-7f36b2514d6a)
+
 
 ### Querying Data from Milvus
 Once data is inserted into the collection, you can query Milvus for relevant documents based on the user's input. Below is the code for querying data from the Milvus collection:
