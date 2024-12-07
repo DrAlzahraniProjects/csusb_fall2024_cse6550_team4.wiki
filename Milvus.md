@@ -375,6 +375,17 @@ After retrieving the documents, the chatbot generates a response using the ChatM
 
 ## 5. Troubleshooting  
 
+Faced problem while connecting to milvus vector database
+
+![Screenshot 2024-12-06 175515](https://github.com/user-attachments/assets/e10baafe-7d24-4c66-8ffe-7768752a97c6)
+
+
+Unable to load the milvus database locally
+
+![Screenshot 2024-12-06 175848](https://github.com/user-attachments/assets/58d59ec5-b1e5-4f64-a997-90c7a022024b)
+
+
+
 ### Connection Issues  
 If you encounter connection errors, confirm that the Milvus server is running and accessible at the specified host and port. You can verify this with the following command:
 
